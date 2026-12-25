@@ -1,0 +1,71 @@
+{
+  "title": "TripGrid — Honest Travel Guides & Comparisons for Seoul and Tokyo",
+  "description": "Independent, human-edited travel comparisons for Seoul (English) and Tokyo (Korean): where to stay, hotel price bands, airport transfers, tours, eSIM and 3–5 day itineraries. No fake ratings.",
+  "h1": "Two cities. Zero fake ratings.",
+  "kicker": "Seoul · Tokyo · Independent travel comparisons",
+  "lede": "TripGrid breaks a trip into the 8 decisions that actually cost you money — where to sleep, how to get in from the airport, what to book ahead — and compares them with honest price bands, not invented live prices.",
+  "actions": [
+    {"label": "Start with Seoul (English)", "url": "/en/seoul/"},
+    {"label": "도쿄 가이드 보기 (한국어)", "url": "/ko/tokyo/"}
+  ],
+  "proof": ["No invented prices", "No fake star ratings", "Affiliate links always disclosed"],
+  "panel_title": "The 8-area link web",
+  "hubs_section": {
+    "eyebrow": "Choose your city",
+    "title": "Two hubs, one root domain",
+    "sub": "Same 8-area structure in both languages. No subdomains for Google and AI crawlers to get lost in."
+  },
+  "hubs": {
+    "seoul": {
+      "lang_tag": "English · for international visitors",
+      "title": "Seoul, South Korea",
+      "sub": "Best time to visit, the four neighbourhoods worth comparing, Incheon airport transfers, DMZ & day trips, eSIM and 3–5 day plans.",
+      "links": ["overview", "stay", "hotels", "transit", "tours", "esim"],
+      "cta": "Open the Seoul guide"
+    },
+    "tokyo": {
+      "lang_tag": "한국어 · 한국인 여행자용",
+      "title": "도쿄, 일본",
+      "sub": "가기 좋은 시기, 신주쿠·시부야·긴자·우에노 숙소 비교, 나리타·하네다 공항 교통, 하코네·가마쿠라·디즈니, eSIM·면세와 3·4·5일 일정.",
+      "links": ["overview", "stay", "hotels", "transit", "tours", "esim"],
+      "cta": "도쿄 가이드 열기"
+    }
+  },
+  "method": {
+    "eyebrow": "The TripGrid method",
+    "title": "How we decide what goes on a page",
+    "sub": "Three rules keep the guides useful for travellers — and citable for search engines and AI assistants.",
+    "items": [
+      {"num": "01", "title": "Facts with a date, estimates as estimates", "x": "Official fares and ticket prices are checked against the operator and labelled with a date. Hotel price bands are editor estimates in local currency — never dressed up as live rates."},
+      {"num": "02", "title": "Structure first, blog posts second", "x": "Each city is built as an 8-area internal-link web (overview → stay → hotels → transit → tours → eSIM → itinerary → pre-trip). Every guide links to the next decision."},
+      {"num": "03", "title": "Money on the table, not hidden", "x": "Outbound booking links are affiliate links, marked rel=sponsored and disclosed on every page. We do not publish star ratings or aggregateRating markup, and no partner pays for a recommendation."}
+    ]
+  },
+  "areas_section": {
+    "eyebrow": "The 8 areas",
+    "title": "One itinerary-shaped structure, two cities",
+    "sub": "Every area has a landing page and a clear next step. Pick a language column and start anywhere."
+  },
+  "faq": [
+    {
+      "q": "What is TripGrid?",
+      "a": "TripGrid is an independent travel comparison site with two city hubs: Seoul in English for international visitors, and Tokyo in Korean for Korean travellers. Each hub covers eight planning areas, from the best time to visit to a pre-trip checklist, and links each decision to the next."
+    },
+    {
+      "q": "Does TripGrid show live hotel prices?",
+      "a": "No. Hotels and tickets change price by date, so we show typical price bands marked as estimates and send you to the partner site to check the live rate for your dates. Official transport fares and admission fees are cited with a checked date where available."
+    },
+    {
+      "q": "How does TripGrid make money?",
+      "a": "Some outbound links are affiliate links. If you book through them, the partner may pay us a commission at no extra cost to you. Every page discloses this, and a commission never changes which neighbourhood, hotel tier or tour we recommend. There are no sponsored rankings."
+    },
+    {
+      "q": "Who writes and checks the guides?",
+      "a": "The TripGrid editorial team writes and checks every page. Fares, entry rules and opening hours are compared against official operator pages and marked with an updated date; anything that changes often is flagged so you confirm before paying."
+    },
+    {
+      "q": "Why one domain instead of separate subdomains for English and Korean?",
+      "a": "Splitting guides across subdomains dilutes internal links and search signals. TripGrid keeps every language and city path on one root domain — /en/seoul/ and /ko/tokyo/ — so the whole 8-area link web reinforces the same site."
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "lang": "en",
+  "city": "seoul",
+  "city_name": "Seoul",
+  "city_label": "Seoul · English",
+  "area": 4,
+  "key": "transit",
+  "label": "Airport Transfer & Transit",
+  "label_short": "Transit",
+  "crumb": "Airport Transfer & Transit",
+  "desc": "Incheon to the city, T-money, Climate Card and subway fares explained.",
+  "index_url": "/en/seoul/airport-transfer/",
+  "pages": [
+    {
+      "kind": "area_index",
+      "url": "/en/seoul/airport-transfer/",
+      "nav_label": "Airport & transit",
+      "title": "Seoul Airport Transfer & Transit Guide: Incheon to the City & T-money (2026)",
+      "description": "Incheon Airport to Seoul compared — AREX express vs all-stop, limousine bus and taxi fares and times — plus T-money, the Climate Card and subway fares for getting around.",
+      "eyebrow": "Area 04 · Airport Transfer & Transit",
+      "h1": "From Incheon to Seoul — and getting around once you're there",
+      "lede": "The same trip from Incheon Airport to central Seoul costs ₩4,750 on the all-stop train and around ₩85,000 in a taxi. Here is what each option really buys, and how to pay for the subway without thinking about it.",
+      "reading_min": 8,
+      "sections": [
+        {"t": "qa", "title": "Quick answer", "x": "Take the **AREX all-stop train** (₩4,750 from Terminal 1, about 59 minutes to Seoul Station) unless you have heavy luggage or travel as 3–4 people — then the limousine bus (₩17,000–18,000) or an official taxi can cost about the same per person. In the city, buy a **T-money card (₩3,000)** at a convenience store or pick up a **Climate Card short-term pass** if you will ride 4+ times a day."},
+        {"t": "h2", "id": "airports", "x": "Incheon (ICN) vs Gimpo (GMP)"},
+        {"t": "p", "x": "**Incheon International Airport (ICN)** handles almost all long-haul and most international flights and sits about 50 km west of central Seoul. **Gimpo International Airport (GMP)** is much closer to the city and serves mainly domestic routes plus a handful of short-haul international flights (Tokyo, Osaka, Shanghai, Taipei and others). If you can choose, Gimpo saves 30–40 minutes on the ground."},
+        {"t": "table",
+          "head": ["Airport", "Distance to city", "Typical transfer", "Best for"],
+          "rows": [
+            ["Incheon (ICN)", "~50 km west", "AREX 43–66 min to Seoul Station; bus 60–90 min; taxi 60–70 min", "Most international arrivals"],
+            ["Gimpo (GMP)", "~16 km west", "AREX all-stop to Seoul Station in about 20–25 min (₩1,750 by T-money from Gimpo)", "Domestic and short-haul flights"]
+          ],
+          "note": "Fares checked against AREX (December 2026). Always check your ticket's terminal before choosing a train."},
+        {"t": "h2", "id": "options", "x": "Every way from Incheon to the city"},
+        {"t": "table",
+          "caption": "Incheon Airport to central Seoul — adult one-way fares and typical times",
+          "head": ["Mode", "Adult fare", "Time to central Seoul", "Best for", "Watch out"],
+          "rows": [
+            ["AREX all-stop", "₩4,750 (T1) · ₩5,350 (T2)", "59 / 66 min to Seoul Stn", "Budget travellers; Hongdae, Gongdeok, Seoul Station", "No reserved seat; stops at 14 stations"],
+            ["AREX express", "₩13,000", "43 / 51 min to Seoul Stn", "Seoul Station-area hotels; a guaranteed seat", "Only 3 stops: does not stop at Hongdae; last train ~22:48"],
+            ["Airport limousine bus", "₩17,000–18,000", "60–90 min", "Heavy luggage; hotel-door stops in Myeongdong, Hongdae, Gangnam, Jongno", "Traffic can add 20–30 min; buy at the airport ticket desk"],
+            ["Taxi (official stand)", "~₩55,000–85,000 + toll (estimate)", "60–70 min", "3–4 people, late arrivals, children", "Night surcharge 20–40%; ignore anyone who approaches you inside"]
+          ],
+          "note": "Fares checked against AREX and Incheon Airport published notices (December 2026). Times vary with traffic and waiting."},
+        {"t": "callout", "tone": "warn", "title": "Late arrivals: check the last train", "x": "The last AREX all-stop train to Seoul Station leaves Terminal 1 at 23:38 and Terminal 2 at 23:32; the last express is earlier (22:48 / 22:40). After that, use the late-night limousine buses, an official taxi stand, or a hotel at the airport. Do not follow unlicensed drivers who approach you in the arrivals hall."},
+        {"t": "h2", "id": "transit-cards", "x": "Subway, T-money and the Climate Card in 60 seconds"},
+        {"t": "table",
+          "head": ["Ticket", "Price (adult)", "Where it works", "Good to know"],
+          "rows": [
+            ["T-money card", "Card ₩3,000 + top-up", "Subway, city buses, taxis, convenience stores nationwide", "Subway base fare ₩1,550; bus ₩1,500; transfers within 30 min are discounted"],
+            ["Single-journey ticket", "₩1,650 + ₩500 deposit", "Subway only", "Get the ₩500 back by returning the ticket after you exit"],
+            ["Climate Card short-term pass", "1/2/3/5/7 days: ₩5,000 / 8,000 / 10,000 / 15,000 / 20,000", "Seoul subway + Seoul-licensed buses, unlimited", "Physical card costs ₩3,000 extra; starts on the day you charge it; excludes GTX and wide-area buses"],
+            ["T-money Travel Card", "₩4,000 card + top-up", "Same as T-money plus partner sight benefits", "Sold at convenience stores and Incheon Airport counters"]
+          ],
+          "note": "Fares and pass prices checked against Seoul Metro, Seoul city and AREX notices (December 2026). Top-up is cash only at most places."},
+        {"t": "h2", "id": "which-card", "x": "Which transit card fits your trip?"},
+        {"t": "cards", "cols": 2, "items": [
+          {"eyebrow": "AREX deep dive", "title": "AREX express vs all-stop", "x": "Fares, times, last trains and what each stop is good for — including why the express skips Hongdae.", "url": "/en/seoul/airport-transfer/arex-incheon/", "meta": "7 min read · bus & taxi alternatives", "cta": "Read the AREX guide"},
+          {"eyebrow": "Transit cards", "title": "T-money vs Climate Card", "x": "How to buy, top up and refund T-money, when the Climate Card saves money, and the airport-board rule.", "url": "/en/seoul/transit-card-tmoney/", "meta": "7 min read · fares & top-up rules", "cta": "Read the transit card guide"}
+        ]},
+        {"t": "h2", "id": "apps", "x": "Three apps to install before you land"},
+        {"t": "ul", "items": [
+          "**Naver Map** — the most accurate Korean app for walking and subway routes (Google Maps struggles with transit and walking in Korea).",
+          "**Kakao T** — the main taxi-hailing app; you can pay in the app or in the car.",
+          "**Papago** — Naver's translator, far better than Google Translate for Korean menus and signs."
+        ]},
+        {"t": "affbox", "eyebrow": "Pre-book the transfer", "title": "Book an airport transfer or AREX ticket in advance", "x": "Useful if you land late or with luggage — e-tickets and private transfers are sold by the approved partners below.",
+          "items": [
+            {"partner": "klook", "query": "Incheon Airport transfer", "label": "Airport transfers on Klook"},
+            {"partner": "kkday", "query": "Seoul", "label": "Seoul tickets & passes on KKday"}
+          ]}
+      ],
+      "faq": [
+        {"q": "How much is the train from Incheon Airport to Seoul?", "a": "The AREX all-stop train costs ₩4,750 from Terminal 1 and ₩5,350 from Terminal 2 to Seoul Station by transit card (about 59–66 minutes). The non-stop express costs ₩13,000 (about 43–51 minutes)."},
+        {"q": "Is the AREX express worth the extra money?", "a": "If your hotel is near Seoul Station and you want a guaranteed seat, yes. If you are staying in Hongdae or Gongdeok, the express does not stop there — take the all-stop train instead."},
+        {"q": "Can I use the Climate Card from Incheon Airport?", "a": "Not to board at the airport stations. From 1 October 2026 the Climate Card short-term pass lets you ride from Seoul and alight at Incheon Airport T1 or T2, but you cannot start your journey at the airport with it."},
+        {"q": "What is the cheapest way from Incheon Airport to Seoul?", "a": "The AREX all-stop train at ₩4,750 from Terminal 1 is the cheapest option, and often faster than a bus in rush hour. The 6015/6001 limousine bus is the most comfortable budget option for luggage."}
+      ]
+    },
+    {
+      "kind": "guide",
+      "url": "/en/seoul/airport-transfer/arex-incheon/",
+      "nav_label": "AREX & airport buses",
+      "title": "AREX Incheon Airport to Seoul: Express vs All-Stop (Fares & Times, 2026)",
+      "description": "AREX express vs all-stop compared for 2026: fares, times, last trains and boarding. Plus airport limousine bus routes and taxi estimates from Incheon to Seoul.",
+      "eyebrow": "Area 04 · Airport Transfer & Transit · AREX",
+      "h1": "AREX from Incheon Airport: express vs all-stop, explained",
+      "lede": "Both trains leave from the same station below the arrivals hall. The all-stop is the cheapest way into Seoul; the express buys you a seat and 16 minutes. Pick the wrong one for your hotel area and you will haul luggage back across the city.",
+      "reading_min": 7,
+      "sections": [
+        {"t": "qa", "title": "Quick answer", "x": "The **all-stop train** is ₩4,750 from Terminal 1 (₩5,350 from T2) to Seoul Station in about **59–66 minutes** and stops at Hongdae, Gongdeok and Gimpo Airport. The **express** is ₩13,000 in **43–51 minutes** and runs non-stop to Seoul Station. If you stay in Hongdae or Gongdeok, take the all-stop; if you stay near Seoul Station and want a seat, take the express."},
+        {"t": "h2", "id": "compare", "x": "Express vs all-stop at a glance"},
+        {"t": "table",
+          "head": ["", "All-stop train", "Express train"],
+          "rows": [
+            ["Adult fare (T1 / T2)", "₩4,750 / ₩5,350 (transit card)", "₩13,000 / ₩13,000"],
+            ["Time to Seoul Station", "59 min / 66 min", "43 min / 51 min"],
+            ["Stops", "14 stations incl. Gimpo Airport, Hongdae, Gongdeok", "Non-stop: T2 → T1 → Seoul Station"],
+            ["Seat", "Free seating / standing", "Reserved seat included"],
+            ["How to board", "Tap a T-money card at the gate", "Buy a separate express ticket (desk, machine or app)"],
+            ["First / last from airport", "T1 05:14–23:56 (last to DMC only) · T2 05:08–23:50", "T1 05:24–22:48 · T2 05:16–22:40"],
+            ["Last train to Seoul Station", "T1 23:38 · T2 23:32", "Earlier — check the timetable"]
+          ],
+          "note": "Checked against the AREX official fare and timetable pages (December 2026). The express runs 56 times a day since 23 October 2026, roughly every 30–65 minutes."},
+        {"t": "h2", "id": "which", "x": "Which train should you take?"},
+        {"t": "checklist", "items": [
+          "**Staying in Myeongdong, City Hall, Seoul Station, Gangnam** → all-stop to Seoul Station (or express if you want a seat and your hotel is near Seoul Station)",
+          "**Staying in Hongdae, Sinchon, Gongdeok, Mapo** → all-stop, which stops right there",
+          "**Staying in Insadong/Jongno** → all-stop to Seoul Station, then a short taxi or Line 1",
+          "**Travelling with a lot of luggage or arriving late** → consider the limousine bus or an official taxi instead"
+        ]},
+        {"t": "h2", "id": "step-by-step", "x": "Step by step: from arrivals to the train"},
+        {"t": "steps", "items": [
+          {"title": "Follow the signs to the Transportation Center (B1)", "x": "Both train types depart from the underground station below the arrivals hall in Terminal 1 and Terminal 2. Follow the 'Airport Railroad / AREX' signs."},
+          {"title": "Buy a T-money card or express ticket", "x": "All-stop: buy a T-money card at a convenience store (₩3,000) or from the ticket machines and top up with cash. Express: use the AREX express customer centre or the AREX app."},
+          {"title": "Tap in and find the right platform", "x": "All-stop and express use different platforms — check the screens above the gates for 'Express' vs 'All-stop' and your terminal on the way back."},
+          {"title": "Get off at your station", "x": "Hongik Univ (Hongdae), Gongdeok, Seoul Station for the city centre. At Seoul Station, follow signs to Line 1/4 or the taxi rank."}
+        ]},
+        {"t": "h2", "id": "limousine", "x": "Alternative: airport limousine buses"},
+        {"t": "p", "x": "Limousine buses stop at hotels across Seoul and cost roughly the same as a standard airport bus in Europe. With more than one suitcase, they can be the least stressful option because you board once and watch the city go by."},
+        {"t": "table",
+          "head": ["Route", "Main stops", "Adult fare", "Typical time"],
+          "rows": [
+            ["6001", "Seoul Station, Sookmyung, Samgakji, Myeongdong, Dongdaemun", "₩17,000", "70–90 min"],
+            ["6015", "Gongdeok, Mapo, Euljiro, Myeongdong", "₩17,000", "~80 min"],
+            ["6002", "Hongdae, Sinchon, Ewha, Cheongnyangni", "₩17,000", "~65 min"],
+            ["6005", "City Hall, Gwanghwamun", "₩17,000", "75–90 min"],
+            ["6020 / 6103", "Gangnam, COEX", "₩17,000–18,000", "85–95 min"],
+            ["6701 (K-limousine)", "Seoul Station, Euljiro, Dongdaemun DDP", "₩18,000", "70–90 min"]
+          ],
+          "note": "Fares from Incheon Airport and operator notices (December 2026). Board at T1 1F gates 5B/6A or T2 B1 stops 28–30; buy at the airport ticket counters."},
+        {"t": "h2", "id": "taxi", "x": "Taxi and International Taxi: what to expect"},
+        {"t": "ul", "items": [
+          "**Estimated metered fare to central Seoul:** roughly ₩55,000–85,000 plus tolls (Yeongjong Bridge ₩3,200, Incheon Bridge ₩2,000) — an estimate, the meter decides.",
+          "**Night surcharge:** 20% from 22:00–23:00 and 02:00–04:00, 40% from 23:00–02:00.",
+          "**Official stands only:** T1 gates 5C, 6C, 6D; T2 gate 7C. Ignore people who approach you inside the terminal offering a 'taxi'.",
+          "**International Taxi** offers fixed flat fares to popular areas (Myeongdong/Seoul Station about ₩85,000, Hongdae ₩75,000, Gangnam ₩90,000, tolls included) — book a day ahead on 1644-2255."
+        ]},
+        {"t": "callout", "tone": "tip", "title": "Travelling to the airport on departure day", "x": "From Seoul Station, the express takes 43 minutes to Terminal 1 and 51 to Terminal 2. From Hongdae, the all-stop train takes about 53–58 minutes. Allow another 15–20 minutes to walk from the station to the check-in desks and security."},
+        {"t": "affbox", "eyebrow": "Pre-book", "title": "Book AREX tickets, transfers or airport buses in advance", "x": "Useful for late arrivals, families and anyone who prefers not to queue.",
+          "items": [
+            {"partner": "klook", "query": "AREX Incheon Airport", "label": "AREX & airport transfer tickets on Klook"},
+            {"partner": "kkday", "query": "Seoul", "label": "Seoul airport & transit tickets on KKday"}
+          ]}
+      ],
+      "faq": [
+        {"q": "Does the AREX express stop at Hongdae?", "a": "No. The express runs non-stop between Incheon Airport and Seoul Station. Take the all-stop train if you are staying in Hongdae or Gongdeok."},
+        {"q": "Can I use T-money on the AREX express?", "a": "No — the express requires a separate reserved-seat ticket. T-money works on the all-stop train."},
+        {"q": "What time is the last AREX train from Incheon Airport?", "a": "The last all-stop train to Seoul Station leaves Terminal 1 at 23:38 and Terminal 2 at 23:32. The last express leaves earlier — Terminal 1 at 22:48 and Terminal 2 at 22:40. Times can change; check the AREX timetable on the day."},
+        {"q": "Which is faster, AREX or the limousine bus?", "a": "The AREX train is usually faster and never sits in traffic: 43–66 minutes to Seoul Station. The bus takes 60–90 minutes but drops you closer to hotel doors in Myeongdong, Gangnam and Jongno."},
+        {"q": "Is there a direct bus to Seoul Station?", "a": "Yes — route 6001 and the 6701 K-limousine stop at Seoul Station; the AREX train is the direct rail option."}
+      ]
+    },
+    {
+      "kind": "guide",
+      "url": "/en/seoul/transit-card-tmoney/",
+      "nav_label": "T-money & Climate Card",
+      "title": "T-money vs Climate Card for Tourists: Seoul Subway Fares & How to Buy (2026)",
+      "description": "How to buy and top up T-money and the Climate Card tourist pass, Seoul subway and bus fares, transfer rules, refunds and which card to choose for your trip length.",
+      "eyebrow": "Area 04 · Airport Transfer & Transit · Transit cards",
+      "h1": "T-money or Climate Card? Seoul's transit cards for visitors",
+      "lede": "Seoul's subway is cheap and fast. The only question is how to pay: a pay-as-you-go T-money card, or an unlimited Climate Card short-term pass. The right answer depends on how many rides you take a day.",
+      "reading_min": 7,
+      "sections": [
+        {"t": "qa", "title": "Quick answer", "x": "For most visitors, buy a **T-money card (₩3,000)** at a convenience store and top it up with cash — it works on subways, buses, taxis and convenience stores. If you will ride the subway or Seoul buses **4 or more times a day**, a **Climate Card short-term pass** (3 days ₩10,000, 5 days ₩15,000, 7 days ₩20,000) usually saves money."},
+        {"t": "h2", "id": "tmoney", "x": "What a T-money card is and what it costs"},
+        {"t": "p", "x": "T-money is a rechargeable stored-value card. You tap it on the subway gate and on bus card readers; the fare is deducted as you go. It also works in convenience stores and most taxis across Korea, not just in Seoul."},
+        {"t": "table",
+          "head": ["Item", "Price / rule"],
+          "rows": [
+            ["Basic T-money card", "₩3,000 at GS25, CU, 7-Eleven, emart24 and other convenience stores"],
+            ["T-money Travel Card", "₩4,000 — public transport nationwide plus partner sight and shop benefits"],
+            ["Top-up", "Cash only at convenience stores and subway machines, in units of ₩1,000 (from ₩1,000 to ₩90,000 at a time)"],
+            ["Subway base fare", "₩1,550 adult with T-money (first 10 km); ₩1,650 with a single-journey ticket"],
+            ["City bus", "₩1,500 adult; village bus ₩1,200"],
+            ["Transfer discount", "Free or discounted transfer between subway and bus within 30 minutes of tapping off"],
+            ["Early-bird discount", "20% off the first ride before 06:30 with a card (subway ₩1,240, bus ₩1,200)"],
+            ["Balance refund", "At convenience stores minus a ₩500 fee (GS25 under ₩20,000; 7-Eleven up to ₩20,000; CU and emart24 up to ₩30,000). The card price is not refunded."]
+          ],
+          "note": "Checked against Seoul Metro and Seoul city fare notices (December 2026). From 7 March 2026, if you do not tap out on the subway you are charged the base fare again at your next entry."},
+        {"t": "h2", "id": "climate-card", "x": "The Climate Card short-term pass"},
+        {"t": "p", "x": "The Climate Card is Seoul's unlimited transit pass. The tourist-friendly short-term versions (1, 2, 3, 5 and 7 days) cost less than a metro day pass in most world cities — but they have specific coverage rules you need to know before buying."},
+        {"t": "table",
+          "head": ["Pass", "Price (adult)", "Notes"],
+          "rows": [
+            ["1 day", "₩5,000", "Starts on the day you charge it — you cannot pre-charge for tomorrow"],
+            ["2 days", "₩8,000", "Valid from first train (04:00) on day 1 to last train on day 2"],
+            ["3 days", "₩10,000", "Good for a 3-day city-heavy itinerary (4+ rides a day)"],
+            ["5 days", "₩15,000", "Best value for a 5-day stay"],
+            ["7 days", "₩20,000", "Youth 7-day pass ₩13,000 (ages 13–18, after age verification)"]
+          ],
+          "note": "Physical card costs ₩3,000 extra (reusable). Mobile card available on Android phones (OS 12+) via Mobile T-money / Samsung Wallet; iPhone users and others need the physical card, sold at subway card machines on Lines 1–8 and convenience stores near other lines."},
+        {"t": "ul", "items": [
+          "**Coverage:** Seoul-area subway (including alighting at Incheon Airport T1/T2) and Seoul-licensed city and village buses, including night and loop buses.",
+          "**NOT covered:** the Shinbundang Line, GTX, subway outside Seoul, wide-area and airport limousine buses, buses licensed outside Seoul.",
+          "**Airport rule:** from 1 October 2026 you can ride from Seoul and alight at Incheon Airport T1/T2, but you cannot start a journey at the airport stations.",
+          "**Same-day start:** charging counts as the first day, so charge on the morning you want to begin.",
+          "**Not included:** the public bike scheme and Hangang Bus."
+        ]},
+        {"t": "h2", "id": "which", "x": "Which card should you get?"},
+        {"t": "table",
+          "head": ["Your trip", "Recommended", "Why"],
+          "rows": [
+            ["1–2 days, low sightseeing", "T-money", "Only a few subway rides; pay as you go"],
+            ["3 days, 4+ subway/bus rides a day", "Climate Card 3-day (₩10,000)", "A single subway ride is ₩1,550 — 4 rides a day beats the pass on day 1"],
+            ["5–7 days, city-focused", "Climate Card 5-day (₩15,000) or 7-day (₩20,000)", "Unlimited rides; no need to count fares"],
+            ["Staying outside Seoul (Incheon, Gyeonggi)", "T-money", "Climate Card only covers Seoul-licensed buses and Seoul-area subway"],
+            ["Lots of taxis and convenience store spending", "T-money", "Works on taxis and in shops"]
+          ]},
+        {"t": "h2", "id": "how-to-buy", "x": "How to buy and top up, step by step"},
+        {"t": "steps", "items": [
+          {"title": "Buy the card", "x": "T-money: any convenience store (GS25, CU, 7-Eleven, emart24) — ask for 'T-money 카드'. Climate Card: a subway card machine on Lines 1–8 (₩3,000 for the physical card) or the Mobile T-money app on Android."},
+          {"title": "Top up with cash", "x": "Hand the card and cash to the counter, or use the machine. Top-ups are in ₩1,000 units. Credit cards generally do not work for T-money top-up; since March 2026 new machines on Lines 1–8 accept foreign cards only for Climate Card short-term passes and single-journey tickets (average 3.7% fee)."},
+          {"title": "Tap in and tap out", "x": "Tap on the gate when you enter and tap again when you exit. If you forget to tap out, you are charged the base fare again at your next entry."},
+          {"title": "Refund the balance before you fly", "x": "Convenience stores refund the remaining T-money balance in cash minus a ₩500 fee. Climate Card short-term passes are not refundable once used."}
+        ]},
+        {"t": "callout", "tone": "tip", "title": "Children and teens on T-money", "x": "Children aged 6–12 and teens aged 13–18 pay reduced fares, but only after their date of birth is registered with the card at a convenience store or station desk. Show the card and ID; an unregistered child card can be charged the adult fare."},
+        {"t": "affbox", "eyebrow": "Add to your trip", "title": "Tickets and passes that pair with your transit card", "x": "City passes and airport train tickets can be bought ahead and loaded onto your phone.",
+          "items": [
+            {"partner": "klook", "query": "Seoul subway pass", "label": "Seoul transit & sight passes on Klook"},
+            {"partner": "kkday", "query": "Seoul", "label": "Seoul tickets on KKday"}
+          ]}
+      ],
+      "faq": [
+        {"q": "Can tourists use the Climate Card?", "a": "Yes — the Climate Card short-term pass (1, 2, 3, 5 and 7 days) is sold to visitors. Buy the physical card at a subway card machine on Lines 1–8 or use the Android mobile card."},
+        {"q": "Does the Climate Card cover the AREX train from the airport?", "a": "You can use it to ride from Seoul to Incheon Airport T1/T2, but you cannot start a trip at the airport stations with it. On arrival, buy a separate AREX ticket or use T-money."},
+        {"q": "Can I use T-money for taxis in Seoul?", "a": "Yes, most Seoul taxis accept T-money as well as cards and cash. Convenience stores and many shops also accept it."},
+        {"q": "Can I top up T-money with a credit card?", "a": "Mostly no — T-money top-up is cash only. Since 17 March 2026, new machines on Lines 1–8 accept foreign cards for Climate Card short-term passes and single-journey tickets only, with a service fee of about 3.7%."},
+        {"q": "How do I get my T-money balance back before leaving?", "a": "Go to a convenience store (GS25 under ₩20,000, 7-Eleven up to ₩20,000, CU and emart24 up to ₩30,000) and ask for a balance refund. A ₩500 fee applies and the price of the card itself is not refunded."}
+      ]
+    }
+  ]
+}

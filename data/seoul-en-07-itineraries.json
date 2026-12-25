@@ -1,0 +1,206 @@
+{
+  "lang": "en",
+  "city": "seoul",
+  "city_name": "Seoul",
+  "city_label": "Seoul · English",
+  "area": 7,
+  "key": "itinerary",
+  "label": "3/4/5-Day Itineraries",
+  "label_short": "Itineraries",
+  "crumb": "Itineraries",
+  "desc": "Day-by-day 3, 4 and 5-day plans that link straight into bookings.",
+  "index_url": "/en/seoul/itineraries/3-days/",
+  "pages": [
+    {
+      "kind": "area_index",
+      "url": "/en/seoul/itineraries/3-days/",
+      "nav_label": "3-day itinerary",
+      "title": "3 Days in Seoul: First-Timer Itinerary (Day-by-Day, 2026)",
+      "description": "A first-timer's 3-day Seoul itinerary: palaces, Myeongdong, modern Seoul, Hongdae and the Han River — with links straight to hotels, transit, tours and eSIM.",
+      "eyebrow": "Area 07 · 3/4/5-Day Itineraries · 3-Day",
+      "h1": "Seoul in 3 days: the first-timer's itinerary",
+      "lede": "Three days is enough to see old Seoul, modern Seoul and one sunny afternoon by the river — if you keep each day to one area and book only what actually sells out. Every step links straight to the guide you need.",
+      "reading_min": 9,
+      "sections": [
+        {"t": "qa", "title": "Quick answer", "x": "**Day 1** old Seoul — Gyeongbokgung, Bukchon, Insadong, Myeongdong. **Day 2** modern Seoul — Seongsu, COEX and Gangnam. **Day 3** Hongdae, Yeonnam-dong and the Han River, or a DMZ tour if you prefer history. Sleep in **Myeongdong or Insadong**, and pre-book only the DMZ and Secret Garden."},
+        {"t": "h2", "id": "before", "x": "Before you start (and before you land)"},
+        {"t": "checklist", "items": [
+          "Book a hotel in [Myeongdong](/en/seoul/where-to-stay/myeongdong/) or [Insadong/Jongno](/en/seoul/where-to-stay/insadong/) — central for this route",
+          "Sort your [airport transfer](/en/seoul/airport-transfer/): AREX all-stop ₩4,750 from T1, or the 6015/6001 bus to Myeongdong",
+          "Buy a [T-money card](/en/seoul/transit-card-tmoney/) at the airport convenience store (₩3,000) and load ₩20,000",
+          "Install a [Korea eSIM](/en/seoul/esim-wifi/) before you fly and install Naver Map + Kakao T",
+          "Book Changdeokgung's Secret Garden session and, if you want it, the [DMZ tour](/en/seoul/tours/dmz-tour/) 1–2 weeks ahead"
+        ]},
+        {"t": "h2", "id": "day1", "x": "Day 1 — Palaces, hanok and street food"},
+        {"t": "table",
+          "head": ["Time", "Plan", "How to get there", "Book / link"],
+          "rows": [
+            ["09:00", "Gyeongbokgung (₩3,000; closed Tuesdays; free in hanbok) and the 10:00 guard ceremony", "Line 3 Gyeongbokgung station, Exit 5", "[Palace & hanbok guide](/en/seoul/tours/palace-hanbok/)"],
+            ["11:00", "Bukchon Hanok Village lanes (visitor hours 10:00–17:00)", "10 min walk east from the palace", "—"],
+            ["12:30", "Lunch in Insadong", "15 min walk", "[Where to stay in Insadong](/en/seoul/where-to-stay/insadong/)"],
+            ["14:00", "Changdeokgung & Secret Garden (extra ₩5,000, capped at 100 per session)", "10 min walk", "Book the Secret Garden session"],
+            ["16:30", "Ikseon-dong coffee, then Gwangjang Market street food for dinner", "Walk or short taxi", "—"],
+            ["20:00", "Myeongdong shopping street and Namsan night view (optional)", "Line 4 to Myeongdong", "[Myeongdong guide](/en/seoul/where-to-stay/myeongdong/)"]
+          ],
+          "note": "Gyeongbokgung closes Tuesdays, Changdeokgung closes Mondays. Swap the day if your dates land on a closure."},
+        {"t": "h2", "id": "day2", "x": "Day 2 — Modern Seoul: Seongsu, COEX and Gangnam"},
+        {"t": "table",
+          "head": ["Time", "Plan", "How to get there", "Book / link"],
+          "rows": [
+            ["09:30", "Seongsu-dong cafes, concept stores and the old shoe-factory streets", "Line 2 to Seongsu", "—"],
+            ["12:30", "Lunch in Seongsu or move to Samseong", "Line 2 to Samseong", "—"],
+            ["14:00", "COEX Mall, Starfield Library and Bongeunsa temple", "Line 2 Samseong station", "—"],
+            ["16:30", "Gangnam: Garosu-gil or Cheongdam boutiques", "Line 2 → Line 3 Sinsa, or taxi", "[Gangnam guide](/en/seoul/where-to-stay/gangnam/)"],
+            ["19:00", "Dinner in Gangnam or a Han River park picnic", "Line 2 / taxi", "[Stays in Gangnam](/en/seoul/where-to-stay/gangnam/)"]
+          ]},
+        {"t": "h2", "id": "day3", "x": "Day 3 — Hongdae, the Han River or the DMZ"},
+        {"t": "p", "x": "Pick one of two shapes for your last day — a relaxed city day or a history-heavy half-day tour."},
+        {"t": "cards", "cols": 2, "items": [
+          {"eyebrow": "City day", "title": "Hongdae + Yeonnam-dong + Han River", "x": "Morning cafes on the Gyeongui Line Forest Park, afternoon shopping in Hongdae, sunset at Mangwon or Yeouido Hangang Park. Take the AREX or Line 2 straight to Hongik Univ.", "url": "/en/seoul/where-to-stay/hongdae/", "cta": "Hongdae guide"},
+          {"eyebrow": "History day", "title": "DMZ half-day tour + Hongdae evening", "x": "A licensed DMZ tour leaves around 07:00 and returns to Myeongdong by early afternoon — then an easy evening in Hongdae. Bring your passport.", "url": "/en/seoul/tours/dmz-tour/", "cta": "DMZ tour guide"}
+        ]},
+        {"t": "h2", "id": "sleep", "x": "Where to sleep for this route"},
+        {"t": "p", "x": "Myeongdong and Insadong are the best bases for days 1–3: both are central and on the subway lines that link the old town to Gangnam and Hongdae. Compare the four neighbourhoods in the [Where to Stay guide](/en/seoul/where-to-stay/), or go straight to the [hotel comparison guides](/en/seoul/hotels/budget/)."},
+        {"t": "h2", "id": "book", "x": "If you only pre-book two things"},
+        {"t": "affbox", "eyebrow": "Lock in the essentials", "title": "Hotel, tours and data for this route", "x": "These are the three bookings that make the 3-day plan work. Live prices are shown on the partner site.",
+          "items": [
+            {"partner": "agoda", "query": "Seoul hotels", "label": "Seoul hotels on Agoda"},
+            {"partner": "klook", "query": "Seoul tours", "label": "Seoul tours on Klook"},
+            {"partner": "klook", "query": "Korea eSIM", "label": "Korea eSIM on Klook"}
+          ]},
+        {"t": "callout", "tone": "tip", "title": "Want one more day?", "x": "The [4-day itinerary](/en/seoul/itineraries/4-days/) adds one big day trip — the DMZ, Nami Island or Busan by KTX — and the [5-day itinerary](/en/seoul/itineraries/5-days/) adds both a day trip and a slower river-and-market day."}
+      ],
+      "faq": [
+        {"q": "Is 3 days enough for Seoul?", "a": "Yes for a first visit — three days covers old Seoul, modern Seoul and one riverside or nightlife day. Add a fourth day if you want a DMZ, Nami Island or Busan day trip."},
+        {"q": "What should I book before a 3-day Seoul trip?", "a": "Your hotel (Myeongdong or Insadong), the Changdeokgung Secret Garden session, the DMZ tour if you want it, and a Korea eSIM. Everything else can be booked on the day."},
+        {"q": "Which day of the week should I start the itinerary?", "a": "Start on a Wednesday or Thursday if you can: Gyeongbokgung closes Tuesdays and Changdeokgung and most other palaces close Mondays, so a midweek start avoids both."},
+        {"q": "How much will 3 days in Seoul cost?", "a": "Excluding flights and hotel, a mid-range traveller typically spends around ₩120,000–250,000 a day on food, transit and attractions (an estimate). The 3-day route here needs only a few paid tickets."}
+      ]
+    },
+    {
+      "kind": "guide",
+      "url": "/en/seoul/itineraries/4-days/",
+      "nav_label": "4-day itinerary",
+      "title": "4 Days in Seoul: Itinerary with Nami Island or DMZ (2026)",
+      "description": "A 4-day Seoul itinerary for first-timers: the 3-day city core plus one big day trip — DMZ, Nami Island or Busan by KTX — with booking order and links to guides.",
+      "eyebrow": "Area 07 · 3/4/5-Day Itineraries · 4-Day",
+      "h1": "Seoul in 4 days: add one big day trip",
+      "lede": "The fourth day is where a good Seoul trip becomes a great one. Keep the 3-day city core, then use day 4 for the DMZ, Nami Island or Busan — pick by weather and how far you want to travel.",
+      "reading_min": 7,
+      "sections": [
+        {"t": "qa", "title": "Quick answer", "x": "Keep days 1–3 as the [3-day city itinerary](/en/seoul/itineraries/3-days/), then make **day 4** a day trip: the **DMZ** for history (half day), **Nami Island** for autumn colour (full day) or **Busan by KTX** for a long but memorable day (₩54,400 each way). Put the day trip in the middle of your stay — not on your arrival or departure day."},
+        {"t": "h2", "id": "shape", "x": "The 4-day shape at a glance"},
+        {"t": "table",
+          "head": ["Day", "Theme", "Must-book", "Guide"],
+          "rows": [
+            ["Day 1", "Old Seoul — palaces, hanok, Myeongdong", "Secret Garden session, hanbok rental (weekends)", "[3-day itinerary, Day 1](/en/seoul/itineraries/3-days/)"],
+            ["Day 2", "Modern Seoul — Seongsu, COEX, Gangnam", "—", "[3-day itinerary, Day 2](/en/seoul/itineraries/3-days/)"],
+            ["Day 3", "Hongdae, Han River or DMZ", "DMZ tour (if chosen)", "[Hongdae](/en/seoul/where-to-stay/hongdae/) · [DMZ](/en/seoul/tours/dmz-tour/)"],
+            ["Day 4", "Big day trip — DMZ, Nami Island or Busan", "Tour or KTX seats", "See the day-trip options below"]
+          ]},
+        {"t": "h2", "id": "day4-options", "x": "Day 4 — pick your day trip"},
+        {"t": "cards", "cols": 3, "items": [
+          {"eyebrow": "History · half day", "title": "DMZ tour", "x": "6–7 hours incl. transfer, around $45–90; back in Seoul by mid-afternoon. Passport required.", "url": "/en/seoul/tours/dmz-tour/", "cta": "DMZ guide"},
+          {"eyebrow": "Nature · full day", "title": "Nami Island", "x": "₩19,000 admission incl. ferry; about an hour by ITX train, or a $50–90 day tour with nearby gardens.", "url": "/en/seoul/tours/nami-island/", "cta": "Nami Island guide"},
+          {"eyebrow": "City · long day", "title": "Busan by KTX", "x": "₩54,400 each way and about 2h15m. Haeundae, Gamcheon and Jagalchi in one long day — or stay a night.", "url": "/en/seoul/tours/busan-ktx-day-trip/", "cta": "Busan guide"}
+        ]},
+        {"t": "h2", "id": "when", "x": "Which day trip, and when to slot it in"},
+        {"t": "table",
+          "head": ["If you...", "Choose", "Best day"],
+          "rows": [
+            ["Love modern history and want to be back early", "DMZ tour", "Middle day of the trip, not a weekend if possible"],
+            ["Visit in mid-October to early November", "Nami Island", "A weekday morning"],
+            ["Want the most different second city in one day", "Busan by KTX", "A Tuesday–Thursday with a 07:00 departure"],
+            ["Travel with young children or limited mobility", "Nami Island (flat walking)", "Weekday — the DMZ tunnel is steep"]
+          ]},
+        {"t": "h2", "id": "moving-days", "x": "Keep arrival and departure days light"},
+        {"t": "p", "x": "Don't put a day trip on the day you land or fly home. If you arrive late on day 1, move the old-town day to day 2 and the day trip to day 3 — the [3-day route](/en/seoul/itineraries/3-days/) works in any order as long as you avoid palace closure days (Gyeongbokgung closed Tuesdays; Changdeokgung and most others closed Mondays)."},
+        {"t": "h2", "id": "book", "x": "Book the skeleton first"},
+        {"t": "steps", "items": [
+          {"title": "Hotel for 4 nights in Myeongdong or Insadong", "x": "Check [where to stay](/en/seoul/where-to-stay/) and [hotel price bands](/en/seoul/hotels/budget/), then book a free-cancellation rate."},
+          {"title": "Day-4 transport or tour", "x": "Book the [DMZ tour](/en/seoul/tours/dmz-tour/), [Nami Island tour](/en/seoul/tours/nami-island/) or KTX seats as soon as dates are fixed."},
+          {"title": "Secret Garden and any hanbok rental", "x": "Only 100 visitors per Secret Garden session; weekend hanbok shops sell out."},
+          {"title": "Airport transfer and eSIM", "x": "AREX or limousine bus, plus a [Korea eSIM](/en/seoul/esim-wifi/) installed before you fly."}
+        ]},
+        {"t": "affbox", "eyebrow": "Book the day trip", "title": "Tours and seats for day 4", "x": "Compare DMZ, Nami Island and Busan options on the approved partners.",
+          "items": [
+            {"partner": "klook", "query": "Seoul day trip", "label": "Seoul day trips on Klook"},
+            {"partner": "kkday", "query": "Nami Island", "label": "Nami Island tours on KKday"}
+          ]},
+        {"t": "p", "x": "Adding a fifth day? See the [5-day itinerary](/en/seoul/itineraries/5-days/)."}
+      ],
+      "faq": [
+        {"q": "Is a fourth day in Seoul worth it?", "a": "Yes — the fourth day lets you add one big day trip (DMZ, Nami Island or Busan) without cramming the city core. It is the step most first-timers remember most."},
+        {"q": "Should I do the DMZ or Nami Island on day 4?", "a": "Choose the DMZ for history and a half-day schedule, and Nami Island for nature and autumn colour. Both need advance booking; Nami Island is easier with children."},
+        {"q": "Can I do Busan as a day trip on day 4?", "a": "Yes, but it is a long day — around 07:00 departure and 19:30–20:00 return. Do not schedule a Busan day trip the day before an early flight."},
+        {"q": "What day of the week should the day trip be on?", "a": "Tuesday to Thursday is best: weekend KTX seats, DMZ slots and Nami Island ferries are the first to sell out."}
+      ]
+    },
+    {
+      "kind": "guide",
+      "url": "/en/seoul/itineraries/5-days/",
+      "nav_label": "5-day itinerary",
+      "title": "5 Days in Seoul: The Complete First-Timer Itinerary (2026)",
+      "description": "A relaxed 5-day Seoul itinerary: the city core, one big day trip, a Han River and market day, plus booking order, budget estimates and links to every guide.",
+      "eyebrow": "Area 07 · 3/4/5-Day Itineraries · 5-Day",
+      "h1": "Seoul in 5 days: pace it like a local",
+      "lede": "With five days you stop rushing. See the big sights, take one day trip, spend a day on the river and in the markets, and still leave room for a slow breakfast or a second visit to a favourite neighbourhood.",
+      "reading_min": 8,
+      "sections": [
+        {"t": "qa", "title": "Quick answer", "x": "**Day 1** arrival + Myeongdong. **Day 2** palaces, Bukchon and Insadong. **Day 3** Seongsu, COEX and Gangnam. **Day 4** day trip — DMZ, Nami Island or Busan. **Day 5** Han River, markets and Hongdae, with a buffer for shopping and your flight."},
+        {"t": "h2", "id": "plan", "x": "5-day plan at a glance"},
+        {"t": "table",
+          "head": ["Day", "Morning", "Afternoon", "Evening", "Book / link"],
+          "rows": [
+            ["Day 1", "Land, AREX or limousine bus to the hotel", "Check in, Myeongdong street food", "Namsan Tower or a quiet dinner", "[Airport transfer](/en/seoul/airport-transfer/) · [Myeongdong](/en/seoul/where-to-stay/myeongdong/)"],
+            ["Day 2", "Gyeongbokgung + guard ceremony", "Bukchon, Insadong, Secret Garden", "Gwangjang Market", "[Palaces & hanbok](/en/seoul/tours/palace-hanbok/)"],
+            ["Day 3", "Seongsu cafes and concept stores", "COEX, Starfield Library, Bongeunsa", "Gangnam dinner or Han River park", "[Gangnam](/en/seoul/where-to-stay/gangnam/)"],
+            ["Day 4", "Day trip: DMZ / Nami Island / Busan", "Day trip continues", "Easy dinner near the hotel", "[Day trips](/en/seoul/tours/)"],
+            ["Day 5", "Han River park walk or a market", "Hongdae and Yeonnam-dong", "Last shopping, head to the airport", "[Hongdae](/en/seoul/where-to-stay/hongdae/) · [Itineraries](/en/seoul/itineraries/3-days/)"]
+          ]},
+        {"t": "h2", "id": "detail", "x": "Day by day in detail"},
+        {"t": "h3", "x": "Day 1 — Land and settle in"},
+        {"t": "p", "x": "Take the AREX all-stop train (₩4,750 from T1) or the limousine bus to your hotel, get a T-money card at the convenience store and take a first walk around Myeongdong. If you land in the morning, add Namsan Seoul Tower for sunset — the cable car is a short walk from Myeongdong."},
+        {"t": "h3", "x": "Day 2 — Old Seoul"},
+        {"t": "p", "x": "The full palace day from the [3-day itinerary](/en/seoul/itineraries/3-days/): Gyeongbokgung for the 10:00 guard ceremony, Bukchon's hanok lanes, lunch in Insadong, then Changdeokgung's Secret Garden and Gwangjang Market. Book the Secret Garden session in advance and wear comfortable shoes."},
+        {"t": "h3", "x": "Day 3 — Modern Seoul"},
+        {"t": "p", "x": "Seongsu-dong in the morning (cafes, concept stores and the old factory streets), COEX and Starfield Library in the afternoon, Bongeunsa temple across the road, then dinner in Gangnam or a riverside picnic at a Han River park."},
+        {"t": "h3", "x": "Day 4 — The day trip"},
+        {"t": "p", "x": "Choose one: the [DMZ tour](/en/seoul/tours/dmz-tour/) (half day, history), [Nami Island](/en/seoul/tours/nami-island/) (full day, nature — best in autumn) or [Busan by KTX](/en/seoul/tours/busan-ktx-day-trip/) (a long but memorable day, ₩54,400 each way). The [4-day itinerary](/en/seoul/itineraries/4-days/) compares them in detail."},
+        {"t": "h3", "x": "Day 5 — River, markets and Hongdae"},
+        {"t": "p", "x": "A slower last day: a morning walk along the Han River or a market breakfast, Hongdae and Yeonnam-dong in the afternoon, and last-minute shopping before an evening flight. If you fly early the next morning, stay central and take the AREX express from Seoul Station (43 minutes to Terminal 1)."},
+        {"t": "h2", "id": "booking-order", "x": "Booking order"},
+        {"t": "steps", "items": [
+          {"title": "Hotel first (4–8 weeks ahead in spring and autumn)", "x": "Central Myeongdong or Insadong for the whole stay — moving hotels rarely pays in Seoul. Compare [budget](/en/seoul/hotels/budget/), [mid-range](/en/seoul/hotels/mid-range/) and [family](/en/seoul/hotels/family/) options."},
+          {"title": "Day-4 tour or KTX tickets", "x": "DMZ slots and Nami Island tours sell out first on weekends; KTX opens about two months ahead."},
+          {"title": "Secret Garden session and hanbok", "x": "Capped at 100 per session; weekend hanbok rental should be reserved."},
+          {"title": "Airport transfer, eSIM, transit card", "x": "Pre-book if you land late; otherwise buy on arrival."}
+        ]},
+        {"t": "h2", "id": "budget", "x": "What five days cost (estimates)"},
+        {"t": "table",
+          "head": ["Item", "Typical range (estimate)", "Notes"],
+          "rows": [
+            ["Hotel, 4 nights (mid-range double)", "₩640,000–1,200,000", "₩160,000–300,000 per night"],
+            ["Food & drink, 5 days", "₩250,000–500,000", "₩50,000–100,000 per day"],
+            ["Transit in Seoul", "₩15,000–30,000", "T-money or a Climate Card 5-day pass (₩15,000)"],
+            ["Airport transfers (return)", "₩10,000–36,000", "AREX all-stop or limousine bus"],
+            ["Attractions & one day trip", "₩50,000–250,000", "Palaces, DMZ tour, Nami Island or KTX"],
+            ["eSIM", "$5–20", "Data-only plan"]
+          ],
+          "note": "Editor estimates in KRW unless stated — not live prices. Flights excluded."},
+        {"t": "affbox", "eyebrow": "Lock in the essentials", "title": "Hotel, tours and data for five days", "x": "Live prices are shown on the partner site.",
+          "items": [
+            {"partner": "agoda", "query": "Seoul hotels", "label": "Seoul hotels on Agoda"},
+            {"partner": "klook", "query": "Seoul tours", "label": "Seoul tours on Klook"},
+            {"partner": "klook", "query": "Korea eSIM", "label": "Korea eSIM on Klook"}
+          ]}
+      ],
+      "faq": [
+        {"q": "Is 5 days too long for Seoul?", "a": "No — five days lets you see the city without rushing and add one day trip. If you have more time, add an overnight in Busan or Gyeongju rather than more Seoul days."},
+        {"q": "What is the best 5-day itinerary for first-timers?", "a": "Days 1–3 cover arrival, old Seoul and modern Seoul; day 4 is a day trip (DMZ, Nami Island or Busan); day 5 is a slower river, market and Hongdae day before departure."},
+        {"q": "How much money should I budget for 5 days in Seoul?", "a": "Excluding flights, mid-range travellers typically spend around ₩120,000–250,000 a day plus the hotel (an estimate). Five days with a mid-range hotel and one paid day trip lands roughly in the ₩1–2 million range per person."},
+        {"q": "Should I change hotels during a 5-day trip?", "a": "Usually no. Central Myeongdong or Insadong works for every day of this plan, and moving hotels costs half a day."}
+      ]
+    }
+  ]
+}

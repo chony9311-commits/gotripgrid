@@ -1,0 +1,325 @@
+{
+  "lang": "en",
+  "city": "seoul",
+  "city_name": "Seoul",
+  "city_label": "Seoul · English",
+  "area": 5,
+  "key": "tours",
+  "label": "Tours, Passes & Day Trips",
+  "label_short": "Tours",
+  "crumb": "Tours & Day Trips",
+  "desc": "DMZ, palaces & hanbok, Busan by KTX and Nami Island — what's worth booking.",
+  "index_url": "/en/seoul/tours/",
+  "pages": [
+    {
+      "kind": "area_index",
+      "url": "/en/seoul/tours/",
+      "nav_label": "Tours & day trips",
+      "title": "Best Tours, Passes & Day Trips from Seoul (2026): DMZ, Palaces, Busan, Nami",
+      "description": "What's worth booking in Seoul — DMZ, palace and hanbok, Busan by KTX, Nami Island — plus when to book ahead and how booking platforms compare.",
+      "eyebrow": "Area 05 · Tours, Passes & Day Trips",
+      "h1": "Tours, passes and day trips: what's worth booking in Seoul",
+      "lede": "Most of Seoul can be done without a ticket. The exceptions are the experiences that run on fixed slots or limited permits — the DMZ, Secret Garden sessions, Nami Island day tours and KTX day trips to Busan. Here is what to book and what to simply walk into.",
+      "reading_min": 7,
+      "sections": [
+        {"t": "qa", "title": "Quick answer", "x": "**Book ahead:** the DMZ tour, Changdeokgung's Secret Garden session, weekend hanbok rentals and any Busan KTX seat for a holiday weekend. **Walk in:** Gyeongbokgung, palaces, markets and neighbourhoods. Use **Klook** or **KKday** for tours and tickets; official operator sites are usually cheapest for trains."},
+        {"t": "h2", "id": "book-vs-walk", "x": "What to book vs what to do yourself"},
+        {"t": "table",
+          "head": ["Experience", "Book ahead?", "DIY or tour?", "Typical price (estimate)"],
+          "rows": [
+            ["DMZ half-day tour", "Yes — 1–2 weeks ahead", "Licensed tour only", "$45–90 per person shared tour"],
+            ["Gyeongbokgung + hanbok", "Hanbok rental: weekend yes", "DIY — palace entry is ₩3,000", "₩3,000 entry (free in hanbok) + ₩15,000–40,000 hanbok rental"],
+            ["Changdeokgung Secret Garden", "Yes — capped at 100 per session", "Official palace ticket", "₩3,000 palace + ₩5,000 garden"],
+            ["Busan by KTX day trip", "Yes — holidays and weekends", "DIY train, or full-day tour", "₩54,400 KTX each way"],
+            ["Nami Island day trip", "Weekends yes", "DIY train + ferry, or day tour", "₩19,000 admission (incl. ferry) or $50–90 tour"],
+            ["Palace night views / concerts", "Yes", "Official ticket sites", "Varies"]
+          ],
+          "note": "Tour prices are typical estimates for a shared half-day or full-day group tour, not live quotes. Official admission fees checked against palace and Nami Island notices (December 2026)."},
+        {"t": "h2", "id": "platforms", "x": "Booking platforms compared"},
+        {"t": "table",
+          "head": ["Platform", "Best for", "Cancellation"],
+          "rows": [
+            ["Klook", "Tours, attraction tickets, airport transfers, eSIM and rail passes — strong in Asia", "Many activities offer free cancellation up to 24 hours before; check each listing"],
+            ["KKday", "Similar catalogue to Klook; good for DMZ, Nami Island and palace tours", "Varies by product; check the listing"],
+            ["Official operator sites", "Trains (Korail), palace tickets (Secret Garden) and national parks", "Official refund rules — often cheaper than resellers"]
+          ],
+          "note": "Cancellation terms are set by the seller and can differ between identical tours. Read the policy on the booking page."},
+        {"t": "h2", "id": "guides", "x": "The four day trips and tours worth your time"},
+        {"t": "cards", "cols": 2, "items": [
+          {"eyebrow": "05.1 · Half-day", "title": "DMZ tour from Seoul", "x": "What you see, typical prices, passport rules and how close the border actually gets.", "url": "/en/seoul/tours/dmz-tour/", "meta": "7 min read · half-day & full-day options", "cta": "Read the DMZ guide"},
+          {"eyebrow": "05.2 · Culture", "title": "Palaces & hanbok", "x": "Gyeongbokgung, Changdeokgung's Secret Garden, ticket rules and the free-entry hanbok trick.", "url": "/en/seoul/tours/palace-hanbok/", "meta": "7 min read · tickets & 1-day route", "cta": "Read the palace guide"},
+          {"eyebrow": "05.3 · Day trip", "title": "Busan by KTX", "x": "₩54,400 each way and about 2h15m — a busy but doable day trip, with a sample timetable.", "url": "/en/seoul/tours/busan-ktx-day-trip/", "meta": "7 min read · fares & timeline", "cta": "Read the Busan guide"},
+          {"eyebrow": "05.4 · Day trip", "title": "Nami Island & Gapyeong", "x": "Admission, the ITX train, and whether a tour beats doing it yourself.", "url": "/en/seoul/tours/nami-island/", "meta": "6 min read · costs & route", "cta": "Read the Nami Island guide"}
+        ]},
+        {"t": "h2", "id": "passes", "x": "Passes worth knowing"},
+        {"t": "ul", "items": [
+          "**Integrated palace ticket — ₩6,000:** covers Gyeongbokgung, Changdeokgung, Changgyeonggung, Deoksugung and Jongmyo once each within six months (the Secret Garden is extra). Worth it if you plan to see two palaces or more.",
+          "**Free palace entry in hanbok:** wearing a full hanbok (top and bottom) gets you free admission to the four main palaces.",
+          "**Climate Card short-term pass:** unlimited Seoul subway and bus rides for 1–7 days — see the [transit card guide](/en/seoul/transit-card-tmoney/).",
+          "**Skip city sightseeing-bus passes** unless you only have one day; the subway covers the same sights faster."
+        ]},
+        {"t": "h2", "id": "tips", "x": "Booking tips"},
+        {"t": "checklist", "items": [
+          "Check which day of the week your palace or museum closes — most palaces close on Monday or Tuesday",
+          "For the DMZ, bring your physical passport on the day — the tour cannot enter without it",
+          "Book Secret Garden sessions early; only 100 people are admitted per session",
+          "Book KTX tickets for holidays and weekends as soon as the two-month window opens",
+          "Compare Klook and KKday for the same tour — prices and cancellation terms differ"
+        ]},
+        {"t": "affbox", "eyebrow": "Book tours", "title": "Browse Seoul tours and tickets", "x": "Search opens on the partner site with Seoul tours filled in.",
+          "items": [
+            {"partner": "klook", "query": "Seoul tours", "label": "Seoul tours & passes on Klook"},
+            {"partner": "kkday", "query": "Seoul", "label": "Seoul tours & tickets on KKday"}
+          ]}
+      ],
+      "faq": [
+        {"q": "Which Seoul tours are actually worth paying for?", "a": "The DMZ tour (you cannot visit independently), a Nami Island day tour if you don't want to plan trains and buses, and guided palace or hanbok experiences if you want context. Most of central Seoul is walkable without a tour."},
+        {"q": "Do I need to book palaces in advance?", "a": "No — Gyeongbokgung and most palaces sell tickets at the gate. The exception is Changdeokgung's Secret Garden, which is capped at 100 visitors per session and should be booked online."},
+        {"q": "What is the best platform for Seoul tours?", "a": "Klook and KKday both have a wide catalogue of Seoul tours and tickets and accept international cards. Official operator sites are usually cheapest for trains and Secret Garden tickets. Compare prices and cancellation terms before booking."},
+        {"q": "Can I visit the DMZ without a tour?", "a": "No. The DMZ area is a restricted military zone and visitors must join a licensed tour operator with a passport. Access can be limited at short notice if the security situation changes."}
+      ]
+    },
+    {
+      "kind": "guide",
+      "url": "/en/seoul/tours/dmz-tour/",
+      "nav_label": "DMZ tour",
+      "title": "DMZ Tour from Seoul (2026): What You See, Prices & How to Book",
+      "description": "A practical DMZ tour guide from Seoul: what a half-day or full-day tour includes, typical prices, passport rules and how to book with a licensed operator.",
+      "eyebrow": "Area 05 · Tours & Day Trips · DMZ",
+      "h1": "DMZ tour from Seoul: is it worth it, and how does it work?",
+      "lede": "The Korean Demilitarized Zone is one of the few places where you can stand metres from the world's most heavily guarded border. It is also the one Seoul experience you cannot do independently — here is how the tours actually work.",
+      "reading_min": 7,
+      "sections": [
+        {"t": "qa", "title": "Quick answer", "x": "Yes, if the history of the Korean War interests you. A **shared half-day DMZ tour** costs roughly **$45–90 per person** (estimate), includes transport from central Seoul and a guide, and takes about 6–7 hours. Bring your **passport**; access is by licensed tour only and parts of the site can close at short notice."},
+        {"t": "h2", "id": "what-included", "x": "What a DMZ tour includes"},
+        {"t": "ul", "items": [
+          "**Imjingak Peace Park** — the last civilian point before the civilian control line, with the Freedom Bridge and memorials.",
+          "**Dora Observatory** — telescopes over the DMZ toward North Korea; on clear days you can see Kaesong and the propaganda village.",
+          "**The 3rd Infiltration Tunnel** — a steep walk down (and back up) in a helmet; wear proper shoes and expect a workout.",
+          "**Dorasan Station** — the last station of the South Korean railway, pointing toward Pyongyang.",
+          "**Unification Village** — a short stop for souvenirs (ginseng, local goods) before the drive back."
+        ]},
+        {"t": "h2", "id": "half-vs-full", "x": "Half-day vs full-day tours"},
+        {"t": "table",
+          "head": ["Option", "Duration", "What you see", "Typical price (estimate)"],
+          "rows": [
+            ["Standard half-day", "~6–7 hours incl. transfer", "DMZ core sites: Imjingak, Dora Observatory, 3rd Tunnel", "$45–70 per person, shared"],
+            ["Extended / combined", "8–10 hours", "DMZ plus JSA (when open) or Nami Island / Imjin River", "$70–110 per person, shared"],
+            ["Private half-day", "Flexible 5–7 hours", "DMZ at your own pace with a private car", "From around $250–400 per group"]
+          ],
+          "note": "Typical operator estimates, not live quotes. Availability of specific sites (especially the JSA) depends on the security situation and is announced by the tour operator."},
+        {"t": "h2", "id": "book", "x": "How to book and what you need on the day"},
+        {"t": "steps", "items": [
+          {"title": "Choose a licensed operator", "x": "Pick a tour listed by a recognised operator on Klook or KKday, or book on the operator's official site. Third-party resellers at street stalls are best avoided."},
+          {"title": "Book 1–2 weeks ahead in busy months", "x": "DMZ tours have fixed departure slots and vehicle limits. Weekends, national holidays and spring/autumn peaks sell out first."},
+          {"title": "Confirm your pickup point", "x": "Most shared tours pick up from fixed points in Myeongdong, Seoul Station, City Hall or Hongdae. Check the confirmation for the exact spot and time."},
+          {"title": "Bring your physical passport", "x": "The passport is checked at the control line. It must be the physical document — a photo on your phone is not accepted."},
+          {"title": "Dress for a military site", "x": "Closed shoes for the tunnel walk, and casual, neutral clothing. Some sites restrict photography — your guide will tell you where."}
+        ]},
+        {"t": "callout", "tone": "warn", "title": "Access can change with the security situation", "x": "DMZ tours are run near a live military border. Tour operators may substitute sites or cancel with short notice if access is restricted. Check the latest tour details when you book and keep your day flexible."},
+        {"t": "h2", "id": "worth-it", "x": "Is the DMZ tour worth it?"},
+        {"t": "p", "x": "If you have three or more days in Seoul and an interest in modern history, it is one of the most memorable half-days you can spend — the tunnel and the observatory give context you can't get in a museum. If your trip is short, or you're travelling with very young children or someone with knee problems (the tunnel slope is steep), skip it and spend the day at the palaces and hanok villages instead."},
+        {"t": "affbox", "eyebrow": "Book the DMZ", "title": "Compare DMZ tours on the approved partners", "x": "Search opens with DMZ tour filled in — compare groups, pickup points and cancellation terms.",
+          "items": [
+            {"partner": "klook", "query": "DMZ tour Seoul", "label": "DMZ tours on Klook"},
+            {"partner": "kkday", "query": "DMZ Seoul", "label": "DMZ tours on KKday"}
+          ]}
+      ],
+      "faq": [
+        {"q": "How much does a DMZ tour from Seoul cost?", "a": "A shared half-day tour typically costs around $45–90 per person, including transport and a guide (an estimate, not a live quote). Private tours and full-day combinations cost more."},
+        {"q": "Do I need a passport for the DMZ tour?", "a": "Yes — the physical passport is required for the security check at the control line. Bring it on the day of the tour."},
+        {"q": "Is the DMZ tour suitable for children?", "a": "Older children usually find it fascinating. Very young children may struggle with the long bus ride and the steep tunnel walk. Check the operator's age guidance."},
+        {"q": "Can the DMZ tour be cancelled?", "a": "Tours can be cancelled or altered by the operator if military access is restricted. Most operators offer a refund or an alternative itinerary in that case — check the booking terms."}
+      ]
+    },
+    {
+      "kind": "guide",
+      "url": "/en/seoul/tours/palace-hanbok/",
+      "nav_label": "Palaces & hanbok",
+      "title": "Seoul Palaces & Hanbok Guide: Tickets, Free Entry Rules & Best Route",
+      "description": "Gyeongbokgung, Changdeokgung and Seoul's four main palaces: ticket prices, closed days, the free hanbok entry rule, Secret Garden booking and a one-day route.",
+      "eyebrow": "Area 05 · Tours & Day Trips · Palaces & hanbok",
+      "h1": "Gyeongbokgung, Changdeokgung and the hanbok trick",
+      "lede": "Seoul's palaces are cheap, central and easily combined into one walking day — if you check the closed days and book the Secret Garden in time. Wearing a full hanbok gets you in free.",
+      "reading_min": 7,
+      "sections": [
+        {"t": "qa", "title": "Quick answer", "x": "Start at **Gyeongbokgung** (₩3,000, closed Tuesdays) for the changing-of-the-guard ceremony, walk through **Bukchon** to **Changdeokgung** (₩3,000, closed Mondays) and book its **Secret Garden** session (extra ₩5,000, capped at 100 people). Wear a **full hanbok** and the four main palaces are free. The **₩6,000 integrated palace ticket** covers four palaces plus Jongmyo."},
+        {"t": "h2", "id": "tickets", "x": "Palace tickets at a glance"},
+        {"t": "table",
+          "head": ["Palace", "Adult admission", "Closed", "Free / discounts"],
+          "rows": [
+            ["Gyeongbokgung", "₩3,000", "Tuesdays", "Free with hanbok; 18 and under free"],
+            ["Changdeokgung", "₩3,000 (+ ₩5,000 Secret Garden)", "Mondays", "Free with hanbok; Secret Garden capped at 100 per session"],
+            ["Changgyeonggung", "₩1,000", "Mondays", "Free on Wednesdays (Culture Day); free with hanbok"],
+            ["Deoksugung", "₩1,000", "Mondays", "Free on Wednesdays; free with hanbok"],
+            ["Jongmyo Shrine", "₩1,000", "Tuesdays", "Free on Wednesdays; free with hanbok"],
+            ["Integrated ticket", "₩6,000", "—", "Covers Gyeongbokgung, Changdeokgung, Changgyeonggung, Deoksugung and Jongmyo once each within 6 months (Secret Garden not included)"]
+          ],
+          "note": "Fares checked against palace notices (December 2026). Closed days can change around holidays — confirm before visiting."},
+        {"t": "h2", "id": "guard", "x": "The changing of the royal guard"},
+        {"t": "p", "x": "The royal guard ceremony takes place in front of Gyeongbokgung's Heungnyemun Gate at **10:00 and 14:00** (about 20 minutes; check the palace schedule on the day). Arrive 15 minutes early for a spot near the gate."},
+        {"t": "h2", "id": "hanbok", "x": "The hanbok loophole: free palace entry"},
+        {"t": "ul", "items": [
+          "**The rule:** visitors wearing a full hanbok — top and bottom, not just a skirt or accessory — get free admission to the four main palaces. Tourists are included.",
+          "**Rental cost (estimate):** ₩15,000–40,000 for 2–4 hours depending on style, extras (hair styling, handbag) and how close you are to the palace.",
+          "**Where to rent:** the streets around Anguk station and Gyeongbokgung's east gate are packed with rental shops. Book online for weekends and cherry blossom season.",
+          "**Good to know:** rental shops can store your bags; wear comfortable shoes — the palace grounds are large and mostly stone-paved."
+        ]},
+        {"t": "h2", "id": "route", "x": "The best one-day palace route"},
+        {"t": "steps", "items": [
+          {"title": "09:30 — Gyeongbokgung", "x": "Enter before the 10:00 guard ceremony. Walk through the main halls and out to the east gate toward Samcheong-dong."},
+          {"title": "11:00 — Bukchon Hanok Village", "x": "Walk the hanok lanes between the posted visitor hours (10:00–17:00). These are residential streets — keep your voice low."},
+          {"title": "12:30 — Lunch in Insadong", "x": "Traditional restaurants and tea houses; a short walk east from Bukchon."},
+          {"title": "14:00 — Changdeokgung & Secret Garden", "x": "A UNESCO-listed palace. The Secret Garden (Huwon) is a guided route and needs its own ticket — book ahead."},
+          {"title": "16:30 — Ikseon-dong & Gwangjang Market", "x": "Old-meets-new courtyards of Ikseon-dong for coffee, then evening food stalls at Gwangjang Market."}
+        ]},
+        {"t": "callout", "tone": "warn", "title": "Bukchon is a neighbourhood, not a theme park", "x": "People live in the hanok lanes. Stick to the posted visitor hours (10:00–17:00), don't photograph inside homes and keep noise down — signage and stewards fine visitors who ignore the rules."},
+        {"t": "affbox", "eyebrow": "Book a guided palace day", "title": "Palace and hanbok tours", "x": "Guided tours include the stories behind the gates, and some include hanbok rental.",
+          "items": [
+            {"partner": "klook", "query": "Seoul palace hanbok tour", "label": "Palace & hanbok tours on Klook"},
+            {"partner": "kkday", "query": "Gyeongbokgung", "label": "Palace tickets & tours on KKday"}
+          ]}
+      ],
+      "faq": [
+        {"q": "Is entry to Gyeongbokgung really free with hanbok?", "a": "Yes — visitors of any nationality wearing a full hanbok (top and bottom) get free entry to the four main palaces. You still need a ticket for the Secret Garden."},
+        {"q": "Which day are the palaces closed?", "a": "Gyeongbokgung and Jongmyo close on Tuesdays; Changdeokgung, Changgyeonggung and Deoksugung close on Mondays. Several are free on Wednesdays (Culture Day)."},
+        {"q": "Do I need to book Changdeokgung's Secret Garden?", "a": "Yes — only 100 people are admitted per session and tickets are sold separately from the palace entry. Book online ahead of time, especially in spring and autumn."},
+        {"q": "How much does hanbok rental cost in Seoul?", "a": "Typically ₩15,000–40,000 for 2–4 hours depending on the outfit and extras (an estimate). Prices are higher on weekends and during blossom season."}
+      ]
+    },
+    {
+      "kind": "guide",
+      "url": "/en/seoul/tours/busan-ktx-day-trip/",
+      "nav_label": "Busan KTX day trip",
+      "title": "Seoul to Busan by KTX: Day-Trip Guide, Fares & Sample Route (2026)",
+      "description": "Can you do Busan as a day trip from Seoul? KTX fares and times after the 2026 cut (₩54,400 one way), booking window, a sample day timetable and how to get around Busan.",
+      "eyebrow": "Area 05 · Tours & Day Trips · Busan by KTX",
+      "h1": "Busan as a day trip from Seoul: is KTX worth it?",
+      "lede": "A 2h15m train each way puts Korea's beach-and-market second city within day-trip range of Seoul. It is a long day — but with the 2026 fare cut, the maths is better than ever.",
+      "reading_min": 7,
+      "sections": [
+        {"t": "qa", "title": "Quick answer", "x": "KTX from Seoul to Busan costs **₩54,400 one way** in standard class and takes about **2h15m** (after the 1 September 2026 fare cut; it was ₩59,800). A day trip works if you take a train around 07:00 and return around 19:30–20:00 — but **one night in Busan is far more relaxed**."},
+        {"t": "h2", "id": "fares", "x": "Fares and times"},
+        {"t": "table",
+          "head": ["Item", "Details"],
+          "rows": [
+            ["Seoul → Busan KTX (standard)", "₩54,400 one way, adult (from 1 September 2026; previously ₩59,800)"],
+            ["Journey time", "About 2h15m–2h30m depending on stops"],
+            ["Booking window", "Tickets open about two months ahead (since 1 October 2026)"],
+            ["Where to book", "Korail+ app or letskorail.com; KTX and SRT were merged under Korail on 1 September 2026"],
+            ["Departure stations", "Seoul Station (most trains), Yongsan or Suseo"],
+            ["Arrival", "Busan Station (central, near Jagalchi and Nampo)"]
+          ],
+          "note": "Fares and booking rules checked against Korail's 2026 announcements (December 2026). Fixed fares — you do not pay more at the window; the risk is sold-out weekend trains."},
+        {"t": "h2", "id": "timeline", "x": "A sample Busan day-trip timetable"},
+        {"t": "steps", "items": [
+          {"title": "06:30 — Seoul Station, coffee to go", "x": "Board a KTX around 07:00. Reserve seats both ways the day tickets open."},
+          {"title": "09:20 — Arrive Busan, head to Haeundae", "x": "Take the subway (Line 1 to Seomyeon, Line 2 to Haeundae) or a taxi. Walk the beach and the Haeundae Blueline Park sky capsule or beach train."},
+          {"title": "12:00 — Lunch at Jagalchi or Gukje Market", "x": "Seafood at Jagalchi Market, or dwaeji-gukbap (pork soup) and street food around BIFF Square."},
+          {"title": "14:00 — Gamcheon Culture Village", "x": "The pastel hillside village; allow 1–2 hours and be ready for uphill walking."},
+          {"title": "17:30 — Gwangalli Beach at sunset", "x": "A coffee or early dinner facing the bridge, then head to Busan Station."},
+          {"title": "19:30–20:00 — KTX back to Seoul", "x": "Arrive Seoul Station around 21:45–22:15. If this feels rushed, book a night instead."}
+        ]},
+        {"t": "h2", "id": "getting-around", "x": "Getting around Busan in a day"},
+        {"t": "ul", "items": [
+          "**Subway:** Line 1 connects Busan Station, Seomyeon and Nampo; Line 2 serves Haeundae and Gwangalli. A T-money card works in Busan too.",
+          "**Taxis:** cheap by international standards and much faster for crossing town — Kakao T works in Busan.",
+          "**Haeundae Blueline Park:** the sky capsule and beach train sell out on weekends; book a slot online if you want the coastal ride.",
+          "**Distance:** Busan's sights are spread out — trying to fit Haeundae, Gamcheon, Jagalchi and Gwangalli into one day means three taxi hops or a lot of subway time."
+        ]},
+        {"t": "h2", "id": "tour-vs-diy", "x": "Book a tour or do it yourself?"},
+        {"t": "table",
+          "head": ["Option", "Pros", "Cons"],
+          "rows": [
+            ["DIY by KTX", "Cheapest; flexible timetable; ride the train with your own plan", "You plan transfers and tickets; early start and late return"],
+            ["Full-day guided tour from Seoul", "Hotel pickup, guide, van between sights — no planning", "Longest day (12–14 hours); less time at each stop"],
+            ["Overnight in Busan (1 night)", "Relaxed: beach, markets and a proper dinner", "Needs a hotel night; more expensive than a day ticket"]
+          ],
+          "note": "Guided day tours from Seoul typically include KTX or bus transport and cost more than DIY — compare the total before booking."},
+        {"t": "h2", "id": "tips", "x": "Booking tips"},
+        {"t": "checklist", "items": [
+          "Reserve KTX seats both ways as soon as your dates are fixed — Friday, Sunday and holiday trains sell out",
+          "Take the earliest practical departure (around 07:00) and a return after 19:30",
+          "Wear comfortable shoes for Gamcheon's hills",
+          "If your trip has only 3 days in Korea, skip Busan and stay in Seoul"
+        ]},
+        {"t": "affbox", "eyebrow": "Busan day trips", "title": "Book a Busan day tour from Seoul", "x": "Guided tours handle the KTX or van and the transfers between Busan's sights.",
+          "items": [
+            {"partner": "klook", "query": "Busan day tour from Seoul", "label": "Busan tours from Seoul on Klook"},
+            {"partner": "kkday", "query": "Busan", "label": "Busan tours & tickets on KKday"}
+          ]}
+      ],
+      "faq": [
+        {"q": "How much is the KTX from Seoul to Busan?", "a": "Standard class costs ₩54,400 one way for an adult, after a cut from ₩59,800 on 1 September 2026. The journey takes about 2h15m–2h30m."},
+        {"q": "Is a day trip from Seoul to Busan possible?", "a": "Yes, but it is a long day — around 07:00 departure and 19:30–20:00 return — and you will move quickly between Haeundae, Gamcheon and Jagalchi. One night in Busan is more enjoyable."},
+        {"q": "How far ahead can I book KTX tickets?", "a": "About two months ahead since 1 October 2026, on Korail+ or letskorail.com. Weekend and holiday trains sell out, so book early."},
+        {"q": "Does T-money work in Busan?", "a": "Yes — T-money works on Busan subway and buses and in convenience stores nationwide."}
+      ]
+    },
+    {
+      "kind": "guide",
+      "url": "/en/seoul/tours/nami-island/",
+      "nav_label": "Nami Island",
+      "title": "Nami Island & Gapyeong Day Trip from Seoul: Tickets, Trains & Tours (2026)",
+      "description": "Nami Island from Seoul: admission price (₩19,000 incl. ferry), the ITX-Cheongchun train to Gapyeong, DIY vs day-tour costs and the best times to go.",
+      "eyebrow": "Area 05 · Tours & Day Trips · Nami Island",
+      "h1": "Nami Island from Seoul: the calm way to do Gapyeong in a day",
+      "lede": "Nami Island is a tree-lined river island about an hour east of Seoul — famous from a Korean drama, best in mid-October and far calmer on a weekday morning. Here is what it costs and how to get there.",
+      "reading_min": 6,
+      "sections": [
+        {"t": "qa", "title": "Quick answer", "x": "Admission is **₩19,000** per adult and includes the ferry. Take the **ITX-Cheongchun train** from Yongsan to Gapyeong (about an hour) and then a short bus or taxi to the wharf — or join a **day tour from Seoul** (typically $50–90) that also covers Petite France or the Garden of Morning Calm."},
+        {"t": "h2", "id": "what", "x": "What Nami Island is and when to go"},
+        {"t": "p", "x": "Nami Island (Namiseom) is a half-moon-shaped island in the Han River reached by a short ferry (or a zip-wire). Its tree-lined avenues became famous through K-drama filming, and autumn's golden ginkgo and red maple lanes are the busiest weeks. Spring blossom and early summer are quieter and pleasant; winter can be bare but often has light snow."},
+        {"t": "table",
+          "head": ["Season", "Why go", "Crowd level"],
+          "rows": [
+            ["Mid-Oct–early Nov", "Autumn foliage on the ginkgo and maple lanes", "Very high — weekdays still busy"],
+            ["Late Apr–May", "Spring flowers and green avenues", "Medium"],
+            ["Jun–Aug", "Shaded river walks, water activities nearby", "Medium"],
+            ["Dec–Mar", "Quiet, occasional snow", "Low (check the ferry in bad weather)"]
+          ]},
+        {"t": "h2", "id": "costs", "x": "Costs and times at a glance"},
+        {"t": "table",
+          "head": ["Item", "Price / time"],
+          "rows": [
+            ["Nami Island admission (adult)", "₩19,000 including the return ferry"],
+            ["Middle/high school & 70+", "₩16,000"],
+            ["36 months–elementary", "₩13,000; under 36 months free"],
+            ["Speedboat option", "₩29,000 (instead of the regular ferry)"],
+            ["ITX-Cheongchun train", "Yongsan → Gapyeong, about 1 hour; fare varies by train — check Korail"],
+            ["Gapyeong station → wharf", "Short local bus or taxi (~10 minutes)"],
+            ["Shared day tour from Seoul", "$50–90 per person (estimate), often with Petite France or Garden of Morning Calm"]
+          ],
+          "note": "Admission checked against Nami Island's official prices (December 2026). Tour prices are typical estimates, not live quotes."},
+        {"t": "h2", "id": "diy-vs-tour", "x": "DIY vs day tour"},
+        {"t": "table",
+          "head": ["", "DIY by ITX train", "Day tour from Seoul"],
+          "rows": [
+            ["Cost", "Lower — admission plus train", "Higher, but includes transport and stops"],
+            ["Flexibility", "Go early, leave when you like", "Fixed schedule and meeting point"],
+            ["Best for", "Independent travellers who are comfortable with trains and buses", "Families and first-timers who want zero planning"],
+            ["Adds on", "You arrange Petite France / Garden of Morning Calm yourself", "Usually includes one or both nearby attractions"]
+          ]},
+        {"t": "h2", "id": "route", "x": "The calm DIY route"},
+        {"t": "steps", "items": [
+          {"title": "08:30 — ITX-Cheongchun from Yongsan", "x": "Reserve a seat on Korail or buy at the station. The train heads east to Gapyeong in about an hour."},
+          {"title": "09:45 — Gapyeong station to the wharf", "x": "Take the local bus or a short taxi (about 10 minutes). Buy your admission at the wharf — it includes the return ferry."},
+          {"title": "10:30 — Explore the island", "x": "Walk the main tree lanes, the riverside paths and the sculpture garden; allow 2–3 hours."},
+          {"title": "13:30 — Lunch and a nearby stop", "x": "Either return to Gapyeong for lunch and add Petite France or the Garden of Morning Calm, or head back to Seoul for the evening."}
+        ]},
+        {"t": "callout", "tone": "tip", "title": "Weekday mornings are the secret", "x": "The 10:00–12:00 ferries on weekdays are far quieter than weekends and afternoons. If you can only go on a weekend in October, book a tour with early hotel pickup and arrive before the first tour buses."},
+        {"t": "affbox", "eyebrow": "Book the day trip", "title": "Nami Island tours from Seoul", "x": "Shared tours handle the train or van and usually add Petite France or the Garden of Morning Calm.",
+          "items": [
+            {"partner": "klook", "query": "Nami Island tour", "label": "Nami Island tours on Klook"},
+            {"partner": "kkday", "query": "Nami Island", "label": "Nami Island tours on KKday"}
+          ]}
+      ],
+      "faq": [
+        {"q": "How much is Nami Island admission?", "a": "₩19,000 for an adult, including the return ferry. Children aged 36 months to elementary school age pay ₩13,000, and middle/high school students and adults 70+ pay ₩16,000 (December 2026)."},
+        {"q": "How do I get to Nami Island from Seoul by train?", "a": "Take the ITX-Cheongchun from Yongsan to Gapyeong (about one hour), then a short bus or taxi to the wharf. Or join a day tour from Seoul that includes transport."},
+        {"q": "Is Nami Island worth it?", "a": "Yes if you like nature walks and want a break from the city — especially in mid-October for the autumn colours. It is less compelling in deep winter without snow."},
+        {"q": "Can I combine Nami Island with Petite France?", "a": "Yes — Petite France and the Garden of Morning Calm are nearby in Gapyeong and most day tours combine them. By public transport, allow a taxi between stops."}
+      ]
+    }
+  ]
+}

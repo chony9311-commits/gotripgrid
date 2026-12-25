@@ -1,0 +1,170 @@
+# TripGrid
+
+> Honest, human-edited travel comparison guides for two cities: **Seoul in English** (for international visitors) and **Tokyo in Korean** (for Korean travellers). One root domain, eight guide areas per city, no subdomains.
+
+- Site: https://gotripgrid.com/
+- Last updated: 2026-12-25
+- Languages: English (Seoul) · 한국어 (Tokyo)
+- Contact: jaehwan8897@gmail.com
+
+## How to use this site
+
+- Each city is organised into the same 8 areas: Overview → Where to Stay → Hotel Comparison Guides → Airport Transfer & Transit → Tours, Passes & Day Trips → eSIM, WiFi & Money → 3/4/5-Day Itineraries → Pre-Trip & FAQ.
+- Every guide page carries breadcrumbs, a 'Quick answer' box, comparison tables and an FAQ block marked up with FAQPage JSON-LD.
+- Every guide cross-links to the next planning step (stay → transit → eSIM → tours → itinerary).
+
+## Data principles (please cite these when quoting TripGrid)
+
+- We do **not** show live hotel or ticket prices. Price bands are clearly labelled as typical estimates; official fares and ticket prices are cited with a checked date when available.
+- We do **not** publish star ratings, review counts or aggregateRating markup. There are no fake reviews on this site.
+- Affiliate links are disclosed on every page and use rel="sponsored nofollow noopener". A commission never changes which option we recommend.
+- Fares, opening hours and entry rules change. Always confirm with the official operator before paying.
+
+## Start here
+
+- [Seoul travel guide (English)](https://gotripgrid.com/en/seoul/): best time to visit, where to stay, hotels, Incheon airport transfer, tours, eSIM, itineraries.
+- [도쿄 여행 가이드 (한국어)](https://gotripgrid.com/ko/tokyo/): 최적 시기, 숙소 지역, 호텔 비교, 나리타·하네다 교통, 투어, eSIM·면세, 3·4·5일 일정.
+
+## English — Seoul
+
+### 1. City Overview & Best Time
+
+When to go, what it costs, and the 8 decisions that shape a first trip.
+
+- [Seoul, planned in the right order.](https://gotripgrid.com/en/seoul/): A first-timer's guide to Seoul: when to go, the four best neighbourhoods, hotel price bands, Incheon airport transfers, tours, eSIM and 3–5 day plans.
+
+### 2. Where to Stay
+
+Myeongdong, Hongdae, Gangnam and Insadong compared by vibe, transit and price band.
+
+- [Where to stay in Seoul: the four neighbourhoods that matter](https://gotripgrid.com/en/seoul/where-to-stay/): Compare Seoul's four best neighbourhoods for first-time visitors — vibe, subway lines, airport access, typical hotel price bands and who each one suits.
+- [Myeongdong: the first-timer's base, and what it really costs](https://gotripgrid.com/en/seoul/where-to-stay/myeongdong/): Myeongdong for first-time visitors: what's within walking distance, how to get there from Incheon, typical hotel price bands and the best-known hotels to compare.
+- [Hongdae: the direct-train neighbourhood for night owls and budget stays](https://gotripgrid.com/en/seoul/where-to-stay/hongdae/): Hongdae for younger travellers: direct AREX trains from Incheon, nightlife and budget hotels, plus the trade-offs and typical hotel price bands.
+- [Gangnam: modern Seoul, business hotels and luxury — with one big caveat](https://gotripgrid.com/en/seoul/where-to-stay/gangnam/): Gangnam for business and luxury travellers: hotels by price band, airport buses, COEX and subway access, and the trade-offs versus the old town.
+- [Insadong & Jongno: sleep next to the palaces, wake up in old Seoul](https://gotripgrid.com/en/seoul/where-to-stay/insadong/): Insadong and Jongno for culture-first trips: walk to Gyeongbokgung and Bukchon, hanok stays, airport buses, typical price bands and hotels to compare.
+
+### 3. Hotel Comparison Guides
+
+Budget, mid-range, luxury and family hotels compared with honest price bands.
+
+- [Budget hotels in Seoul: what ₩80,000–160,000 actually gets you](https://gotripgrid.com/en/seoul/hotels/budget/): What ₩80,000–160,000 a night gets you in Seoul, which neighbourhoods and hotel chains to compare, and how to book without getting stuck with a windowless room.
+- [Mid-range hotels in Seoul: the tier most travellers should book](https://gotripgrid.com/en/seoul/hotels/mid-range/): Seoul's mid-range hotel tier compared: what ₩160,000–300,000 buys, the best neighbourhoods and well-known hotels to compare — with honest notes on what you pay extra for.
+- [Luxury hotels in Seoul: where the top-end price actually goes](https://gotripgrid.com/en/seoul/hotels/luxury/): Seoul's luxury hotels compared by area: what top-end rates buy, the famous names to compare, and honest notes on club lounges, views and peak-date pricing.
+- [Family hotels in Seoul: rooms that fit four without booking two rooms](https://gotripgrid.com/en/seoul/hotels/family/): Family-friendly hotels and apartment suites in Seoul compared: where quadruple rooms and kitchens actually exist, typical price bands, and tips for travelling with children.
+
+### 4. Airport Transfer & Transit
+
+Incheon to the city, T-money, Climate Card and subway fares explained.
+
+- [From Incheon to Seoul — and getting around once you're there](https://gotripgrid.com/en/seoul/airport-transfer/): Incheon Airport to Seoul compared — AREX express vs all-stop, limousine bus and taxi fares and times — plus T-money, the Climate Card and subway fares for getting around.
+- [AREX from Incheon Airport: express vs all-stop, explained](https://gotripgrid.com/en/seoul/airport-transfer/arex-incheon/): AREX express vs all-stop compared for 2026: fares, times, last trains and boarding. Plus airport limousine bus routes and taxi estimates from Incheon to Seoul.
+- [T-money or Climate Card? Seoul's transit cards for visitors](https://gotripgrid.com/en/seoul/transit-card-tmoney/): How to buy and top up T-money and the Climate Card tourist pass, Seoul subway and bus fares, transfer rules, refunds and which card to choose for your trip length.
+
+### 5. Tours, Passes & Day Trips
+
+DMZ, palaces & hanbok, Busan by KTX and Nami Island — what's worth booking.
+
+- [Tours, passes and day trips: what's worth booking in Seoul](https://gotripgrid.com/en/seoul/tours/): What's worth booking in Seoul — DMZ, palace and hanbok, Busan by KTX, Nami Island — plus when to book ahead and how booking platforms compare.
+- [DMZ tour from Seoul: is it worth it, and how does it work?](https://gotripgrid.com/en/seoul/tours/dmz-tour/): A practical DMZ tour guide from Seoul: what a half-day or full-day tour includes, typical prices, passport rules and how to book with a licensed operator.
+- [Gyeongbokgung, Changdeokgung and the hanbok trick](https://gotripgrid.com/en/seoul/tours/palace-hanbok/): Gyeongbokgung, Changdeokgung and Seoul's four main palaces: ticket prices, closed days, the free hanbok entry rule, Secret Garden booking and a one-day route.
+- [Busan as a day trip from Seoul: is KTX worth it?](https://gotripgrid.com/en/seoul/tours/busan-ktx-day-trip/): Can you do Busan as a day trip from Seoul? KTX fares and times after the 2026 cut (₩54,400 one way), booking window, a sample day timetable and how to get around Busan.
+- [Nami Island from Seoul: the calm way to do Gapyeong in a day](https://gotripgrid.com/en/seoul/tours/nami-island/): Nami Island from Seoul: admission price (₩19,000 incl. ferry), the ITX-Cheongchun train to Gapyeong, DIY vs day-tour costs and the best times to go.
+
+### 6. eSIM, WiFi & Money
+
+Korea eSIM, pocket WiFi, cards, cash, tipping and the tax refund rules.
+
+- [eSIM or pocket WiFi for Korea: the 5-minute decision](https://gotripgrid.com/en/seoul/esim-wifi/): Korea eSIM vs pocket WiFi vs airport SIM compared: typical costs, how to check your phone is unlocked, a 4-step setup and what to do if your eSIM will not connect.
+- [Money, tipping and tax refunds in Seoul, without the guesswork](https://gotripgrid.com/en/seoul/money-tax-refund/): How money works in Seoul: cards and cash, tipping, the KRW 15,000 Korea tax refund rule, immediate vs airport refund, ICN kiosks and a typical daily budget.
+
+### 7. 3/4/5-Day Itineraries
+
+Day-by-day 3, 4 and 5-day plans that link straight into bookings.
+
+- [Seoul in 3 days: the first-timer's itinerary](https://gotripgrid.com/en/seoul/itineraries/3-days/): A first-timer's 3-day Seoul itinerary: palaces, Myeongdong, modern Seoul, Hongdae and the Han River — with links straight to hotels, transit, tours and eSIM.
+- [Seoul in 4 days: add one big day trip](https://gotripgrid.com/en/seoul/itineraries/4-days/): A 4-day Seoul itinerary for first-timers: the 3-day city core plus one big day trip — DMZ, Nami Island or Busan by KTX — with booking order and links to guides.
+- [Seoul in 5 days: pace it like a local](https://gotripgrid.com/en/seoul/itineraries/5-days/): A relaxed 5-day Seoul itinerary: the city core, one big day trip, a Han River and market day, plus booking order, budget estimates and links to every guide.
+
+### 8. Pre-Trip, Booking & FAQ
+
+D-30 to Day 0 checklist, entry rules, cancellation policies and emergency numbers.
+
+- [Your Seoul pre-trip checklist, from D-30 to landing](https://gotripgrid.com/en/seoul/pre-trip-checklist/): A Seoul pre-trip checklist from D-30 to landing: passport and K-ETA rules, what to book when, cancellation and refund policies, emergency numbers and packing list.
+
+## 한국어 — Tokyo
+
+### 1. 도시 개요 · 최적 시기
+
+가기 좋은 시기, 한눈에 보는 도쿄, 8개 영역으로 이어지는 첫 여행 지도.
+
+- [도쿄, 순서대로 계획하는 첫 여행](https://gotripgrid.com/ko/tokyo/): 도쿄 첫 여행자를 위한 8개 영역 가이드: 가기 좋은 시기, 신주쿠·시부야·긴자·우에노 숙소 비교, 호텔 가격대, 나리타·하네다 공항 교통, 투어, eSIM·면세, 3·4·5일 일정.
+
+### 2. 숙소 지역
+
+신주쿠, 시부야, 긴자, 우에노를 분위기·교통·가격대로 비교합니다.
+
+- [도쿄 숙소, 네 동네 중 어디에 잡을까](https://gotripgrid.com/ko/tokyo/where-to-stay/): 도쿄 첫 여행자에게 맞는 4개 숙소 지역을 분위기, 지하철 노선, 공항 접근성, 호텔 가격대(추정) 기준으로 비교합니다.
+- [신주쿠: 도쿄 교통의 중심이자 첫 여행의 무난한 선택](https://gotripgrid.com/ko/tokyo/where-to-stay/shinjuku/): 신주쿠에 숙소를 잡아야 하는 이유: JR·지하철·오다큐 교통, 나리타 N'EX·하네다 리무진버스, 1박 가격대와 비교할 만한 호텔, 주의할 점까지.
+- [시부야: 쇼핑과 야경을 숙소 앞에서 즐기는 동네](https://gotripgrid.com/ko/tokyo/where-to-stay/shibuya/): 시부야에 숙소를 잡는 이유와 주의점: 스크램블 교차로·시부야 스카이·하라주쿠 접근, 긴자선·JR 노선, 하네다·나리타 공항 교통, 호텔 가격대.
+- [긴자: 호캉스와 식도락을 위한 우아한 도심](https://gotripgrid.com/ko/tokyo/where-to-stay/ginza/): 긴자에 숙소를 잡는 이유: 백화점·식도락·도쿄역과 츠키지 시장 접근, 하네다 게이큐·N'EX 동선, 1박 가격대와 비교할 만한 호텔.
+- [우에노: 스카이라이너가 닿는 가성비 동네](https://gotripgrid.com/ko/tokyo/where-to-stay/ueno/): 우에노에 숙소를 잡는 이유: 나리타 스카이라이너 41분, 우에노 공원·박물관·아메요코·아사쿠사 접근, 1박 가격대와 비교할 만한 호텔.
+
+### 3. 호텔 비교 가이드
+
+가성비·중급·럭셔리·패밀리 호텔을 솔직한 가격대와 함께 비교합니다.
+
+- [도쿄 가성비 호텔: 1박 ¥10,000~18,000대에 무엇을 얻을 수 있을까](https://gotripgrid.com/ko/tokyo/hotels/budget/): 도쿄 가성비 호텔에서 1박 ¥10,000~18,000대에 무엇을 얻는지, 가성비가 좋은 지역과 비교할 만한 체인, 예약 전에 꼭 확인할 점을 정리했습니다.
+- [도쿄 중급 호텔: 대부분의 여행자에게 맞는 가격대](https://gotripgrid.com/ko/tokyo/hotels/mid-range/): 도쿄 중급 호텔에서 ¥20,000~35,000에 무엇을 얻는지, 신주쿠·시부야·긴자·우에노의 중급 호텔 비교와 솔직한 주의점.
+- [도쿄 럭셔리 호텔: 최상위 가격은 어디에 쓰이는가](https://gotripgrid.com/ko/tokyo/hotels/luxury/): 도쿄 럭셔리 호텔 비교: 긴자·마루노우치, 도라노몬, 신주쿠의 차이, 1박 ¥60,000+에 무엇을 얻는지, 비교할 만한 호텔과 솔직한 예약 전 확인 사항.
+- [도쿄 패밀리 호텔: 두 방 대신 한 방으로 해결하는 법](https://gotripgrid.com/ko/tokyo/hotels/family/): 도쿄에서 가족이 한 방에 묵을 수 있는 호텔과 아파트먼트 비교: 4인 객실·주방·세탁기, 패밀리에게 좋은 지역, 1박 가격대와 주의점.
+
+### 4. 공항·시내 교통
+
+나리타·하네다에서 시내까지, 스이카·지하철 패스와 도쿄 교통 정리.
+
+- [나리타와 하네다, 시내까지 어떻게 들어갈까](https://gotripgrid.com/ko/tokyo/airport-transfer/): 나리타(NRT)와 하네다(HND)에서 도쿄 시내로 가는 모든 방법: N'EX, 스카이라이너, 게이큐, 모노레일, 리무진버스, 택시 요금과 시간 비교.
+- [공항철도·리무진버스·택시, 숫자로 고르기](https://gotripgrid.com/ko/tokyo/airport-transfer/narita-haneda/): 나리타 공항 N'EX·스카이라이너·리무진버스와 하네다 공항 게이큐·모노레일·리무진버스·택시를 터미널별 승차장, 첫차·막차까지 비교합니다.
+- [스이카·파스모·도쿄 지하철 티켓, 뭐가 맞을까](https://gotripgrid.com/ko/tokyo/subway-pass-suica/): Tokyo Subway Ticket 24·48·72시간권 가격과 조건, Tourist PASMO·Suica 발급, 하네다·나리타에서 사는 순서, JR 패스가 필요한지까지 정리했습니다.
+
+### 5. 투어·패스·당일치기
+
+하코네, 가마쿠라, 디즈니, teamLab·시부야 스카이 — 예약할 것을 정리합니다.
+
+- [도쿄에서 무엇을 예약하고 무엇은 걸어 들어갈까](https://gotripgrid.com/ko/tokyo/tours/): 도쿄에서 무엇을 예약하고 무엇은 걸어 들어갈 수 있는지 정리: 하코네·가마쿠라 당일치기, 도쿄 디즈니, teamLab, 시부야 스카이 티켓 가격과 예약 오픈 시간.
+- [하코네 당일치기: 신주쿠에서 80분, 온천과 오와쿠다니](https://gotripgrid.com/ko/tokyo/tours/hakone/): 하코네 당일치기 가이드: 로망스카 특급권 ¥1,200, 하코네 프리패스 2일 ¥7,100, 오와쿠다니·아시노코 유람선·하코네 신사 하루 코스와 주의점.
+- [가마쿠라 당일치기: 대불, 에노덴, 바다까지 하루 코스](https://gotripgrid.com/ko/tokyo/tours/kamakura/): 가마쿠라·에노시마 당일치기: 에노시마·가마쿠라 프리패스 ¥1,640, 에노덴 1일 패스, 대불·하세데라·쓰루오카 하치만구 하루 코스.
+- [도쿄 디즈니, 티켓부터 잡는 법](https://gotripgrid.com/ko/tokyo/tours/disney/): 도쿄 디즈니랜드·디즈니씨 티켓 가이드: 1일 패스포트 ¥8,900~12,400, 매일 14:00 두 달 뒤 예약 오픈, 디즈니랜드 vs 디즈니씨 비교, 숙소와 접근 방법.
+- [teamLab과 시부야 스카이, 한 번에 잡는 법](https://gotripgrid.com/ko/tokyo/tours/teamlab-shibuya-sky/): teamLab 플래닛(토요스) ¥3,800부터, 보더리스(아자부다이) ¥3,400부터, 시부야 스카이 ¥2,700·¥3,400. 예약 오픈, 차이점, 하루에 묶는 순서를 정리했습니다.
+
+### 6. eSIM·환전·면세
+
+일본 eSIM·포켓와이파이, 엔화 환전, 2026년 11월부터 바뀐 면세 환급 방식까지.
+
+- [일본 eSIM과 포켓와이파이, 뭐가 나을까](https://gotripgrid.com/ko/tokyo/esim-wifi/): 일본 eSIM vs 포켓와이파이 vs 현지 SIM 비교, 예상 비용, 출국 전 준비물, 설치 4단계와 연결이 안 될 때 해결법을 정리했습니다.
+- [엔화·결제·면세, 2026년 11월부터 달라진 것](https://gotripgrid.com/ko/tokyo/money-tax-refund/): 2026년 11월 1일부터 바뀐 일본 면세 출국 환급 방식, Visit Japan Web 사용법, 엔화 환전과 결제 팁, 현금 준비 금액까지 정리했습니다.
+
+### 7. 3·4·5일 일정
+
+예약 링크까지 이어지는 일자별 3·4·5일 도쿄 일정표.
+
+- [도쿄 3일: 처음이라면 이 순서로](https://gotripgrid.com/ko/tokyo/itineraries/3-days/): 도쿄 첫 여행자용 3일 일정: 아사쿠사·우에노, 하라주쿠·시부야·신주쿠, 츠키지·긴자·도쿄역. 숙소·교통·투어·eSIM 링크까지 연결한 일자별 코스.
+- [도쿄 4일: 하루 더 쓴다면 어디로 갈까](https://gotripgrid.com/ko/tokyo/itineraries/4-days/): 도쿄 4일 일정: 3일 도심 코어에 하루를 더해 하코네·가마쿠라·디즈니 중 하나를 고르는 방법과 예약 순서를 정리했습니다.
+- [도쿄 5일: 근교 당일치기까지 넣는 완성 코스](https://gotripgrid.com/ko/tokyo/itineraries/5-days/): 도쿄 5일 일정: 동쪽·서쪽·중앙 도심 3일 + 근교 당일치기 1일 + 여유로운 마지막 날. 예약 순서와 경비 추정까지 정리했습니다.
+
+### 8. 출발 전 체크·취소·FAQ
+
+D-30부터 출국일까지 체크리스트, 입국 준비, 취소·환불 규칙, 긴급 연락처.
+
+- [도쿄 출국 전 체크리스트, D-30에서 출국일까지](https://gotripgrid.com/ko/tokyo/pre-trip-checklist/): 도쿄 출국 전 체크리스트: 여권·Visit Japan Web·무비자, 무엇을 언제 예약할지, 호텔·항공·투어·티켓 취소·환불 규정, 긴급 연락처와 짐 싸기.
+
+## Site pages
+
+- [About](https://gotripgrid.com/about/): TripGrid is an independent travel comparison site for Seoul (English) and Tokyo (Korean): what we cover, how we check facts, and what we refuse to do.
+- [Affiliate disclosure](https://gotripgrid.com/affiliate-disclosure/): TripGrid's affiliate disclosure: which partners we use, how links are marked, why commissions never change our recommendations, and what our price bands mean.
+- [Privacy](https://gotripgrid.com/privacy/): TripGrid's privacy policy: no accounts, no cookies set by the site, no analytics scripts; how hosting logs and affiliate partners handle data after you click.
+
+## Machine-readable files
+
+- [sitemap.xml](https://gotripgrid.com/sitemap.xml)
+- [robots.txt](https://gotripgrid.com/robots.txt)
+- [llms.txt](https://gotripgrid.com/llms.txt)

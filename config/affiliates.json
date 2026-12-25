@@ -1,0 +1,197 @@
+{
+  "version": 2,
+  "disclosure_url_path": "/affiliate-disclosure/",
+  "note": "ACTIVE buttons use the site owner's approved LinkPrice account A100709656 (6 travel merchants verified with a live HTTP 302 tracking redirect). Disabled entries (enabled:false) are placeholders for not-yet-approved programs (booking, yeogi, hotels) and direct-partner candidates (trip, viator, getyourguide, airalo) — they render no buttons until enabled:true with real IDs. Never store real direct-partner IDs in a public repo.",
+  "network": {
+    "name": "LinkPrice",
+    "account_id": "A100709656",
+    "click_url": "https://click.linkprice.com/click.php",
+    "defaults": {
+      "l": "9999",
+      "l_cd1": "3",
+      "l_cd2": "0"
+    },
+    "template": "https://click.linkprice.com/click.php?m={merchant_code}&a={account_id}&l=9999&l_cd1=3&l_cd2=0&tu={encoded_target_url}"
+  },
+  "partners": {
+    "agoda": {
+      "name": "Agoda",
+      "enabled": true,
+      "network": "linkprice",
+      "merchant_code": "agoda",
+      "status": "approved — LinkPrice 302 verified (agoda.com/partners/partnersearch.aspx)",
+      "category": "Hotels & stays",
+      "host": "www.agoda.com",
+      "domain": "agoda.com",
+      "target": "https://www.agoda.com/search?text={query}",
+      "category_ko": "호텔·숙소"
+    },
+    "klook": {
+      "name": "Klook",
+      "enabled": true,
+      "network": "linkprice",
+      "merchant_code": "klook",
+      "status": "approved — LinkPrice 302 verified (affiliate.klook.com/redirect/?aid=3002&aff_pid=A100709656)",
+      "category": "Tours, passes, transfers & eSIM",
+      "host": "www.klook.com",
+      "domain": "klook.com",
+      "target": "https://www.klook.com/search/result/?query={query}",
+      "category_ko": "투어·패스·공항교통·eSIM"
+    },
+    "myrealtrip": {
+      "name": "MyRealTrip",
+      "enabled": true,
+      "network": "linkprice",
+      "merchant_code": "myrealtrip",
+      "status": "approved — LinkPrice 302 verified (myrealt.rip short link)",
+      "category": "Korean-language tours, stays & tickets",
+      "host": "www.myrealtrip.com",
+      "domain": "myrealtrip.com",
+      "target": "https://www.myrealtrip.com/search?query={query}",
+      "category_ko": "한국어 투어·숙소·티켓"
+    },
+    "expedia": {
+      "name": "Expedia",
+      "enabled": true,
+      "network": "linkprice",
+      "merchant_code": "expedia",
+      "status": "approved — LinkPrice 302 verified (expedia.co.kr, affcid=kr.network.linkprice.A100709656)",
+      "category": "Hotels & flights",
+      "host": "www.expedia.co.kr",
+      "domain": "expedia.co.kr",
+      "target": "https://www.expedia.co.kr/Hotel-Search?destination={query}",
+      "category_ko": "호텔·항공권"
+    },
+    "kkday": {
+      "name": "KKday",
+      "enabled": true,
+      "network": "linkprice",
+      "merchant_code": "kkday",
+      "status": "approved — LinkPrice 302 verified (kkday.com/portal/linkprice?lpinfo=A100709656...)",
+      "category": "Tours, attractions & tickets",
+      "host": "www.kkday.com",
+      "domain": "kkday.com",
+      "target": "https://www.kkday.com/zh-tw/search?keyword={query}",
+      "category_ko": "투어·입장권·티켓"
+    },
+    "yanolja": {
+      "name": "Yanolja",
+      "enabled": true,
+      "network": "linkprice",
+      "merchant_code": "yanolja",
+      "status": "approved — LinkPrice 302 verified (yanolja.onelink.me, af_siteid=A100709656)",
+      "category": "Korean stays & leisure",
+      "host": "www.yanolja.com",
+      "domain": "yanolja.com",
+      "target": "https://www.yanolja.com/search?keyword={query}",
+      "category_ko": "국내 숙소·레저"
+    },
+    "trip": {
+      "name": "Trip.com",
+      "enabled": false,
+      "network": "direct",
+      "status": "direct-partner candidate — LinkPrice merchant code 'trip' returned 'link not found' (not approved). Enable after direct Trip.com affiliate approval.",
+      "category": "Hotels, flights & tickets",
+      "host": "www.trip.com",
+      "domain": "trip.com",
+      "ids": {
+        "allianceid": "YOUR_TRIP_ALLIANCE_ID",
+        "sid": "YOUR_TRIP_SID"
+      },
+      "templates": {
+        "search": "https://www.trip.com/hotels/list?searchWord={query}&allianceid={allianceid}&sid={sid}&trip_sub1=tripgrid"
+      }
+    },
+    "viator": {
+      "name": "Viator",
+      "enabled": false,
+      "network": "direct",
+      "status": "direct-partner candidate — not tested on LinkPrice; enable after direct Viator affiliate approval.",
+      "category": "Tours & day trips",
+      "host": "www.viator.com",
+      "domain": "viator.com",
+      "ids": {
+        "pid": "YOUR_VIATOR_PID",
+        "mcid": "YOUR_VIATOR_MCID"
+      },
+      "templates": {
+        "search": "https://www.viator.com/searchResults/all?text={query}&pid={pid}&mcid={mcid}&medium=link&campaign=tripgrid"
+      }
+    },
+    "getyourguide": {
+      "name": "GetYourGuide",
+      "enabled": false,
+      "network": "direct",
+      "status": "direct-partner candidate — not tested on LinkPrice; enable after direct GetYourGuide affiliate approval.",
+      "category": "Tours & attractions",
+      "host": "www.getyourguide.com",
+      "domain": "getyourguide.com",
+      "ids": {
+        "partner_id": "YOUR_GYG_PARTNER_ID"
+      },
+      "templates": {
+        "search": "https://www.getyourguide.com/s/?q={query}&partner_id={partner_id}"
+      }
+    },
+    "airalo": {
+      "name": "Airalo",
+      "enabled": false,
+      "network": "direct",
+      "status": "direct-partner candidate (Impact) — enable after direct Airalo affiliate approval.",
+      "category": "eSIM data plans",
+      "host": "www.airalo.com",
+      "domain": "airalo.com",
+      "ids": {
+        "referral": "YOUR_AIRALO_REFERRAL"
+      },
+      "templates": {
+        "search": "https://www.airalo.com/{query}?referral={referral}"
+      }
+    },
+    "booking": {
+      "name": "Booking.com",
+      "enabled": false,
+      "network": "direct",
+      "status": "not approved on LinkPrice ('승인되지 않은 링크') — placeholder only.",
+      "category": "Hotels & stays",
+      "host": "www.booking.com",
+      "domain": "booking.com",
+      "ids": {
+        "aid": "YOUR_BOOKING_AID"
+      },
+      "templates": {
+        "search": "https://www.booking.com/searchresults.html?ss={query}&aid={aid}"
+      }
+    },
+    "hotels": {
+      "name": "Hotels.com",
+      "enabled": false,
+      "network": "direct",
+      "status": "LinkPrice merchant code 'hotels' returned 'link not found' — placeholder only.",
+      "category": "Hotels & stays",
+      "host": "kr.hotels.com",
+      "domain": "hotels.com",
+      "ids": {
+        "affiliate_id": "YOUR_HOTELS_AFFILIATE_ID"
+      },
+      "templates": {
+        "search": "https://kr.hotels.com/Hotel-Search?destination={query}&affiliate_id={affiliate_id}"
+      }
+    },
+    "yeogi": {
+      "name": "Yeogi Eottae",
+      "enabled": false,
+      "network": "direct",
+      "status": "not approved on LinkPrice ('승인되지 않은 링크') — placeholder only.",
+      "category": "Korean stays & leisure",
+      "host": "www.yeogi.com",
+      "domain": "yeogi.com",
+      "ids": {
+        "aid": "YOUR_YEOGI_AID"
+      },
+      "templates": {
+        "search": "https://www.yeogi.com/?aid={aid}"
+      }
+    }
+  }
+}

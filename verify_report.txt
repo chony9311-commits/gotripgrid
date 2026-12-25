@@ -1,0 +1,32 @@
+==============================================================================
+TripGrid verify.py — QA report
+site_url = https://gotripgrid.com  ·  dist = /workspace/work/travel-affiliate-web/dist
+==============================================================================
+[1] HTML files: total 53 · sitemap pages 52 · 404.html 1
+    Seoul (EN): 24 pages · Tokyo (KO): 24 pages · root + policies: 4
+      seoul: 01 Overview 1 | 02 Stay 5 | 03 Hotels 4 | 04 Transit 3 | 05 Tours 5 | 06 eSIM/Money 2 | 07 Itineraries 3 | 08 Pre-trip 1
+      tokyo: 01 Overview 1 | 02 Stay 5 | 03 Hotels 4 | 04 Transit 3 | 05 Tours 5 | 06 eSIM/Money 2 | 07 Itineraries 3 | 08 Pre-trip 1
+[2] <title> missing 0 · description missing 0 · canonical missing 0 · canonical mismatch 0
+[3] JSON-LD parse errors 0 · schema type gaps 0 · aggregateRating/Review 0
+[4] lang issues 0 · h1 issues 0 · JS usage 0 · http outbound 0
+[5] Internal links checked 2979 · anchors checked 413 · broken 0
+[6] sitemap.xml: 52 URLs · <lastmod> 52 · pages(excl 404) 52
+[7] Required infra files missing: 0 
+    robots.txt: bots missing none · sitemap line ok
+    llms.txt: 170 lines · hubs referenced ok
+    _headers: 16 lines · _redirects: 15 lines
+[8] Affiliate anchors (rel=sponsored): 119 · merchants used: {'klook': 32, 'kkday': 20, 'agoda': 24, 'expedia': 19, 'yanolja': 2, 'myrealtrip': 22}
+    rel bad 0 · target bad 0 · domain/tu bad 0 · account bad 0 · unknown merchant 0 · missing '광고/제휴 링크' notice 0
+[9] Chrome coverage: cross-box missing 0 · breadcrumb missing (non-root) 0 · disclosure strip missing 0 · inline style attrs 0
+
+Summary
+------------------------------------------------------------------------------
+  HTML pages (excl. 404) ....... 52
+  Broken internal links ........ 0
+  JSON-LD parse errors ......... 0
+  Missing title/desc/canonical . 0 / 0 / 0
+  sitemap URLs ................. 52 (pages 52)
+  Affiliate buttons ............ 119 across 6 merchants
+  FAILURES ..................... 0
+  RESULT: PASS ✅
+==============================================================================

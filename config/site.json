@@ -1,0 +1,19 @@
+{
+  "site_url": "https://gotripgrid.com",
+  "site_name": "TripGrid",
+  "site_tagline": "Honest travel comparisons for Seoul and Tokyo",
+  "default_lang": "en",
+  "last_updated": "2026-12-25",
+  "organization_name": "TripGrid Editorial",
+  "contact_email": "jaehwan8897@gmail.com",
+  "verification": {
+    "google": "YOUR_GOOGLE_SITE_VERIFICATION",
+    "naver": "YOUR_NAVER_SITE_VERIFICATION",
+    "bing": "YOUR_BING_MSVALIDATE"
+  },
+  "notes": [
+    "SITE_URL is the single source of truth. Replace it with your purchased domain and run `python3 build.py`.",
+    "canonical, og:url, sitemap.xml, robots.txt and llms.txt all rebuild from this value.",
+    "verification values are placeholders rendered as <meta> tags; paste the real codes from Google Search Console, Naver Search Advisor and Bing Webmaster Tools."
+  ]
+}

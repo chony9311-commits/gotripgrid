@@ -1,0 +1,830 @@
+{
+  "lang": "en",
+  "city": "seoul",
+  "city_name": "Seoul",
+  "city_label": "Seoul · English",
+  "area": 3,
+  "key": "hotels",
+  "label": "Hotel Comparison Guides",
+  "label_short": "Hotels",
+  "crumb": "Hotels",
+  "desc": "Budget, mid-range, luxury and family hotels compared with honest price bands.",
+  "index_url": "/en/seoul/hotels/budget/",
+  "pages": [
+    {
+      "kind": "area_index",
+      "url": "/en/seoul/hotels/budget/",
+      "nav_label": "Budget hotels",
+      "title": "Best-Value Hotels in Seoul: Budget Guide & Price Bands (2026)",
+      "description": "What ₩80,000–160,000 a night gets you in Seoul, which neighbourhoods and hotel chains to compare, and how to book without getting stuck with a windowless room.",
+      "eyebrow": "Area 03 · Hotel Comparison Guides · Budget",
+      "h1": "Budget hotels in Seoul: what ₩80,000–160,000 actually gets you",
+      "lede": "Seoul's budget hotels are better than their price suggests — if you know which brands to compare and which compromises are worth taking.",
+      "reading_min": 7,
+      "sections": [
+        {
+          "t": "qa",
+          "title": "Quick answer",
+          "x": "In Seoul, **₩80,000–160,000** a night buys a clean, compact double room with a private bathroom, usually within a 5–10 minute walk of a subway station. Book 4–8 weeks ahead in spring and autumn, check whether the room has a window, and compare Agoda and Expedia on the same dates before you pay."
+        },
+        {
+          "t": "h2",
+          "id": "tiers",
+          "x": "How we define the budget tier"
+        },
+        {
+          "t": "p",
+          "x": "We split Seoul hotels into four bands so you can compare like with like. The bands are **editor estimates** for a standard double room in shoulder season, in Korean won, and are not live rates. Look at them as 'roughly what this tier costs', then check your exact dates on the partner site."
+        },
+        {
+          "t": "table",
+          "head": [
+            "Tier",
+            "Typical nightly band (estimate)",
+            "Who it's for"
+          ],
+          "rows": [
+            [
+              "Budget",
+              "₩80,000–160,000",
+              "Solo travellers, couples who mostly sleep and shower, anyone saving for tours"
+            ],
+            [
+              "Mid-range",
+              "₩160,000–300,000",
+              "Most first-time couples: more space, better windows and breakfast options"
+            ],
+            [
+              "Luxury",
+              "₩350,000+",
+              "Honeymoons, business trips, special occasions"
+            ],
+            [
+              "Family / apartment",
+              "₩180,000–400,000",
+              "Families and groups who need 3–4 beds, a kitchen or laundry"
+            ]
+          ],
+          "note": "Editor estimates, not live prices. Cherry blossom (early April), late October and Chuseok can add 30–80%."
+        },
+        {
+          "t": "h2",
+          "id": "what-you-get",
+          "x": "What ₩80,000–160,000 gets you"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "**A compact room, 15–22㎡**, with a queen or double bed (about 150 cm wide) and a private bathroom with a shower.",
+            "**Air conditioning, a kettle, a small fridge, free Wi-Fi and blackout curtains.** Most Korean budget hotels are modern and very clean.",
+            "**Breakfast is often not included.** When it is, expect a simple toast-and-coffee spread or a small buffet; otherwise there is a convenience store downstairs.",
+            "**Sometimes no window.** 'No window' rooms are common at the cheapest end — if daylight matters, filter for it.",
+            "**Little or no shared space.** Budget business hotels rarely have a gym, pool or lobby lounge."
+          ]
+        },
+        {
+          "t": "h2",
+          "id": "where",
+          "x": "Where budget hotels are worth it"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Neighbourhood",
+            "Typical budget band (estimate)",
+            "Why it works",
+            "Watch out"
+          ],
+          "rows": [
+            [
+              "Hongdae",
+              "₩80,000–140,000",
+              "Direct AREX from Incheon; nightlife and food at your door",
+              "Weekend noise; 25–30 min to the palaces"
+            ],
+            [
+              "Myeongdong",
+              "₩90,000–160,000",
+              "Walk to palaces and markets; tour pickups nearby",
+              "Small rooms; crowded streets"
+            ],
+            [
+              "Gangnam",
+              "₩90,000–150,000",
+              "Lots of business hotels on Line 2",
+              "Farther from the old town"
+            ],
+            [
+              "Insadong / Jongno",
+              "₩100,000–160,000",
+              "Palaces on foot; quiet nights",
+              "Limited late-night options"
+            ]
+          ],
+          "note": "Estimates only — see the [neighbourhood comparison](/en/seoul/where-to-stay/) for transport and vibe."
+        },
+        {
+          "t": "h2",
+          "id": "names",
+          "x": "Brands and names to compare"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Hotel",
+            "Type",
+            "Where",
+            "What it's known for"
+          ],
+          "rows": [
+            [
+              "Nine Tree Hotel Myeongdong",
+              "Korean business chain",
+              "Myeongdong (Line 4)",
+              "Central location, simple modern rooms"
+            ],
+            [
+              "Hotel Skypark Myeongdong",
+              "Korean business chain",
+              "Myeongdong",
+              "Several branches in the shopping district"
+            ],
+            [
+              "Holiday Inn Express Seoul Hongdae",
+              "International chain",
+              "Hongdae (AREX)",
+              "Reliable brand, direct airport train"
+            ],
+            [
+              "Toyoko Inn Seoul Gangnam",
+              "Japanese business chain",
+              "Gangnam (Line 2)",
+              "Consistent compact rooms, budget pricing"
+            ],
+            [
+              "Hotel Peyto Gangnam",
+              "Korean business hotel",
+              "Gangnam",
+              "Walkable to Gangnam station"
+            ],
+            [
+              "K-Guesthouse Hongdae",
+              "Guesthouse",
+              "Hongdae",
+              "Shared and private rooms, lowest prices"
+            ]
+          ],
+          "note": "Names are listed so you can compare location and price — not a ranking, and not sponsored. Bands are estimates, not live rates."
+        },
+        {
+          "t": "h2",
+          "id": "tips",
+          "x": "Booking tips that save the most"
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "title": "Book 4–8 weeks ahead for spring and autumn",
+              "x": "April, late October and Chuseok are when Seoul hotel prices move fastest. Outside those weeks, 2–3 weeks ahead is usually fine."
+            },
+            {
+              "title": "Compare the same dates on two platforms",
+              "x": "Rates differ by 5–15% between Agoda, Expedia and the hotel's own site for the same room. Check two before you book."
+            },
+            {
+              "title": "Filter for a window and a non-smoking room",
+              "x": "The cheapest rate is often a windowless or smoking room. Confirm both in the room details."
+            },
+            {
+              "title": "Pick a hotel within 5–10 minutes of a subway exit",
+              "x": "Check the exit number and whether it has stairs; with a suitcase in Seoul, an exit with an elevator can matter more than 500 metres of map distance."
+            },
+            {
+              "title": "Keep a free-cancellation rate",
+              "x": "Book a rate that can be cancelled up to 24–72 hours before arrival, then re-check the price a week before you travel."
+            }
+          ]
+        },
+        {
+          "t": "affbox",
+          "eyebrow": "Check live rates",
+          "title": "Search Seoul hotels by date",
+          "x": "Open the partner site with your destination filled in — the live rate for your dates is shown there.",
+          "items": [
+            {
+              "partner": "agoda",
+              "query": "Seoul budget hotels",
+              "label": "Check live rates on Agoda"
+            },
+            {
+              "partner": "expedia",
+              "query": "Seoul",
+              "label": "Compare Seoul hotels on Expedia"
+            },
+            {
+              "partner": "yanolja",
+              "query": "서울 호텔",
+              "label": "Search Seoul stays on Yanolja (Korean-language site)"
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "x": "Comparing tiers? Read the [mid-range hotel guide](/en/seoul/hotels/mid-range/), [luxury hotels](/en/seoul/hotels/luxury/) and [family hotels](/en/seoul/hotels/family/)."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is ₩100,000 a night enough for a decent Seoul hotel?",
+          "a": "Yes. Around ₩90,000–150,000 gets a clean, compact business hotel with a private bathroom near a subway station in Myeongdong, Hongdae or Gangnam, especially outside peak weeks."
+        },
+        {
+          "q": "Why do some Seoul hotel rooms have no window?",
+          "a": "Central Seoul buildings are dense and older buildings are often converted into small hotels, so windowless rooms exist at the cheapest end. If daylight matters, filter for a window and read the room description carefully."
+        },
+        {
+          "q": "Is it better to stay in a hotel or an Airbnb in Seoul?",
+          "a": "For short first visits, hotels are simpler: daily cleaning, 24-hour desks, luggage storage and cancellation policies. Apartments and suites make sense for families or stays of a week or more — see the family hotel guide."
+        },
+        {
+          "q": "What is the cheapest time to stay in Seoul?",
+          "a": "Late January to early March and the humid weeks of July–August are usually the softest for hotel prices, outside public holidays and festival weekends."
+        }
+      ]
+    },
+    {
+      "kind": "guide",
+      "url": "/en/seoul/hotels/mid-range/",
+      "nav_label": "Mid-range hotels",
+      "title": "Mid-Range Hotels in Seoul: The ₩160,000–300,000 Sweet Spot",
+      "description": "Seoul's mid-range hotel tier compared: what ₩160,000–300,000 buys, the best neighbourhoods and well-known hotels to compare — with honest notes on what you pay extra for.",
+      "eyebrow": "Area 03 · Hotel Comparison Guides · Mid-range",
+      "h1": "Mid-range hotels in Seoul: the tier most travellers should book",
+      "lede": "The jump from budget to mid-range in Seoul is the biggest quality leap per won: more space, real windows, better soundproofing and often a rooftop. Here is what it actually buys.",
+      "reading_min": 6,
+      "sections": [
+        {
+          "t": "qa",
+          "title": "Quick answer",
+          "x": "Budget **₩160,000–300,000** a night for a mid-range Seoul hotel. You get a 24–30㎡ room, a king or twin beds, better soundproofing, a gym or rooftop, and usually a breakfast option. Myeongdong and Insadong are the best bases for sightseeing at this tier."
+        },
+        {
+          "t": "h2",
+          "id": "what-you-get",
+          "x": "What ₩160,000–300,000 buys"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "**A 24–30㎡ room** with a king or twin beds, a sofa or desk, a proper window and blackout curtains.",
+            "**Better soundproofing and higher floors** — a real difference in Myeongdong and Hongdae, where budget rooms can be noisy.",
+            "**One or two hotel facilities**: a gym, a rooftop or terrace, a coin laundry, sometimes a small breakfast buffet (₩15,000–25,000 if not included).",
+            "**24-hour front desk, luggage storage and English-speaking staff** at most international and larger Korean chains.",
+            "**Not a view guarantee.** City-view rooms and club floors are usually sold as upgrades — read the room type."
+          ]
+        },
+        {
+          "t": "h2",
+          "id": "where",
+          "x": "Where mid-range works best"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Neighbourhood",
+            "Typical mid band (estimate)",
+            "Best for",
+            "Why choose it here"
+          ],
+          "rows": [
+            [
+              "Myeongdong",
+              "₩170,000–300,000",
+              "First-timers",
+              "Walkable sightseeing plus the best choice of mid-range chains"
+            ],
+            [
+              "Insadong / Jongno",
+              "₩160,000–290,000",
+              "Culture-first trips",
+              "Palaces on foot and quiet nights"
+            ],
+            [
+              "Hongdae",
+              "₩150,000–260,000",
+              "Nightlife & design hotels",
+              "Direct airport train; design-led hotels"
+            ],
+            [
+              "Gangnam",
+              "₩170,000–300,000",
+              "Business & modern Seoul",
+              "International chains, gyms and business centres"
+            ]
+          ],
+          "note": "Editor estimates for a standard double in shoulder season — not live rates."
+        },
+        {
+          "t": "h2",
+          "id": "names",
+          "x": "Well-known hotels to compare"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Hotel",
+            "Area",
+            "What it's known for"
+          ],
+          "rows": [
+            [
+              "L7 Myeongdong by LOTTE",
+              "Myeongdong",
+              "Design hotel with a rooftop bar, central location"
+            ],
+            [
+              "Nine Tree Premier Hotel Myeongdong II",
+              "Myeongdong",
+              "Larger mid-range rooms, family-friendly"
+            ],
+            [
+              "Solaria Nishitetsu Hotel Seoul Myeongdong",
+              "Myeongdong",
+              "Japanese-style service and breakfast"
+            ],
+            [
+              "Mercure Ambassador Seoul Hongdae",
+              "Hongdae",
+              "International chain near the AREX stop"
+            ],
+            [
+              "L7 Hongdae by LOTTE",
+              "Hongdae",
+              "Design hotel for nightlife"
+            ],
+            [
+              "Novotel Ambassador Seoul Gangnam",
+              "Gangnam",
+              "Business hotel with gym and pool"
+            ],
+            [
+              "L7 Gangnam by LOTTE",
+              "Gangnam",
+              "Compact design hotel near Gangnam station"
+            ],
+            [
+              "Nine Tree Premier Hotel Insadong",
+              "Insadong",
+              "Quiet base near the palaces"
+            ],
+            [
+              "Glad Gangnam COEX Center",
+              "Samseong",
+              "Practical hotel next to COEX"
+            ]
+          ],
+          "note": "Names listed for comparison only — not a ranking, not sponsored. Check live rates for your dates."
+        },
+        {
+          "t": "h2",
+          "id": "worth-it",
+          "x": "Is mid-range worth the extra ₩80,000?"
+        },
+        {
+          "t": "p",
+          "x": "If you are two people sharing a room for 3–5 nights and you value sleep quality, a window and a bit of space, the answer is usually yes. The gap between a ₩110,000 budget room and a ₩200,000 mid-range room in Seoul is often the difference between a windowless 16㎡ box and a sunny 26㎡ room with a king bed. If you plan to be out from morning to night and only sleep there, the budget tier is fine."
+        },
+        {
+          "t": "h2",
+          "id": "compare",
+          "x": "How to pick between two similar hotels"
+        },
+        {
+          "t": "checklist",
+          "items": [
+            "Check the walking distance to the exact subway exit (not just the station name)",
+            "Compare room size in square metres, not the star rating",
+            "Check whether breakfast is included, and what time it starts",
+            "Read the cancellation deadline before choosing the cheapest rate",
+            "Compare the same dates on Agoda and Expedia before paying"
+          ]
+        },
+        {
+          "t": "affbox",
+          "eyebrow": "Check live rates",
+          "title": "Compare Seoul mid-range hotels",
+          "x": "Search opens with Seoul filled in — choose your dates on the partner site.",
+          "items": [
+            {
+              "partner": "agoda",
+              "query": "Seoul hotels",
+              "label": "Check live rates on Agoda"
+            },
+            {
+              "partner": "expedia",
+              "query": "Seoul",
+              "label": "Compare on Expedia"
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "x": "Next tier up: [luxury hotels in Seoul](/en/seoul/hotels/luxury/). Travelling with children? See [family hotels](/en/seoul/hotels/family/). On a tighter budget, start with [budget hotels](/en/seoul/hotels/budget/)."
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is a good price for a 4-star hotel in Seoul?",
+          "a": "Roughly ₩170,000–300,000 a night in shoulder season is the typical mid-range band (an estimate). Cherry blossom, late October and Chuseok weeks can push the same room well above ₩300,000."
+        },
+        {
+          "q": "Is breakfast usually included in Seoul hotels?",
+          "a": "Less often than you might expect. Mid-range hotels usually offer breakfast as an add-on (around ₩15,000–25,000) rather than in the room rate. Check the rate description."
+        },
+        {
+          "q": "Which area is best for a mid-range first trip?",
+          "a": "Myeongdong has the widest choice of mid-range hotels within walking distance of the sights, followed by Insadong and Jongno."
+        },
+        {
+          "q": "Do Seoul hotels charge a deposit?",
+          "a": "Some hotels take a credit-card pre-authorisation at check-in for incidentals. It is released after checkout; ask the front desk if you see a hold on your card."
+        }
+      ]
+    },
+    {
+      "kind": "guide",
+      "url": "/en/seoul/hotels/luxury/",
+      "nav_label": "Luxury hotels",
+      "title": "Luxury Hotels in Seoul: What ₩350,000+ Buys & Which Areas to Book",
+      "description": "Seoul's luxury hotels compared by area: what top-end rates buy, the famous names to compare, and honest notes on club lounges, views and peak-date pricing.",
+      "eyebrow": "Area 03 · Hotel Comparison Guides · Luxury",
+      "h1": "Luxury hotels in Seoul: where the top-end price actually goes",
+      "lede": "At ₩350,000 and up, you are paying for location, views, service and club access more than for room size. These are the three clusters worth comparing — and what to check before you pay for a splurge night.",
+      "reading_min": 6,
+      "sections": [
+        {
+          "t": "qa",
+          "title": "Quick answer",
+          "x": "Seoul luxury hotels start around **₩350,000–500,000** a night and climb past ₩900,000 for suites and peak dates. Choose **Gwanghwamun / City Hall** for palaces and old-town views, **Gangnam / Samseong** for modern towers and business, and **Jamsil** for the tallest views in the city."
+        },
+        {
+          "t": "h2",
+          "id": "what-you-get",
+          "x": "What ₩350,000+ a night buys"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "**35㎡+ rooms** with king beds, rain showers or bathtubs, and city or mountain views (upgrades cost extra).",
+            "**Club lounges** — breakfast, afternoon tea and evening drinks for two at many hotels. It can add real value if you use it twice a day.",
+            "**Full facilities**: pool, spa, gym, several restaurants and a 24-hour concierge who speaks English.",
+            "**A better address** — on top of a subway station, beside a palace gate or connected to a mall."
+          ]
+        },
+        {
+          "t": "h2",
+          "id": "clusters",
+          "x": "The three luxury clusters"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Area",
+            "Best for",
+            "Typical nightly band (estimate)",
+            "What's around"
+          ],
+          "rows": [
+            [
+              "Gwanghwamun / City Hall",
+              "Palaces, old-town views, first trips",
+              "₩400,000–900,000+",
+              "Gyeongbokgung, Gwanghwamun Square, Insadong, Cheonggyecheon"
+            ],
+            [
+              "Gangnam / Samseong",
+              "Business, luxury shopping, modern skyline",
+              "₩350,000–800,000+",
+              "COEX, Cheongdam boutiques, Samseong station on Line 2"
+            ],
+            [
+              "Jamsil / Jangchungdan",
+              "Views, pool time, families",
+              "₩350,000–700,000+",
+              "Lotte World Tower, Seokchon Lake, Namsan side"
+            ]
+          ],
+          "note": "Editor estimates — not live rates. Peak dates (cherry blossom, late October, holidays) can be 50%+ higher."
+        },
+        {
+          "t": "h2",
+          "id": "names",
+          "x": "Well-known luxury hotels to compare"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Hotel",
+            "Area",
+            "What it's known for"
+          ],
+          "rows": [
+            [
+              "Four Seasons Hotel Seoul",
+              "Gwanghwamun",
+              "Modern tower near the palaces; strong dining and spa"
+            ],
+            [
+              "The Shilla Seoul",
+              "Jangchungdan",
+              "Historic hotel, pool, Namsan views"
+            ],
+            [
+              "The Westin Josun Seoul",
+              "City Hall / Sogong-dong",
+              "Seoul's oldest hotel, central location"
+            ],
+            [
+              "Lotte Hotel Seoul",
+              "Sogong-dong",
+              "Connected to shopping and subway; family-friendly"
+            ],
+            [
+              "Park Hyatt Seoul",
+              "Samseong / COEX",
+              "Modern box design, rooftop pool, COEX access"
+            ],
+            [
+              "Grand InterContinental Seoul Parnas",
+              "Samseong / COEX",
+              "Business and mall-connected tower"
+            ],
+            [
+              "Josun Palace",
+              "Yeoksam / Gangnam",
+              "Design-led luxury tower"
+            ],
+            [
+              "Signiel Seoul",
+              "Jamsil",
+              "Top of Lotte World Tower — the highest views in Seoul"
+            ]
+          ],
+          "note": "Names listed for comparison only — not a ranking, not sponsored. Check live rates for your dates."
+        },
+        {
+          "t": "h2",
+          "id": "notes",
+          "x": "Honest notes before you book"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "**Check whether the club access is included** in your rate — many 'club' rooms are nothing without it, and a lounge breakfast can be billed for a second guest.",
+            "**Views and high floors are usually upgrades.** Book a 'city view' or 'river view' category explicitly if it matters.",
+            "**A spa or pool may cost extra** at city hotels (pool use is sometimes included, spa is usually not).",
+            "**A luxury hotel is not always central.** Jamsil and Samseong are lovely but 30–40 minutes from the palaces; Gwanghwamun and City Hall are the best luxury addresses for first-time sightseeing.",
+            "**Parking-free rates and packages** can be cheaper than room-only on weekend stays — compare the hotel's own site with Agoda and Expedia."
+          ]
+        },
+        {
+          "t": "h2",
+          "id": "worth",
+          "x": "When luxury is worth the splurge"
+        },
+        {
+          "t": "checklist",
+          "items": [
+            "Honeymoon, anniversary or a special occasion",
+            "You will actually use the pool, spa or club lounge",
+            "You want the palaces or the skyline on your doorstep",
+            "You can book 6–10 weeks ahead for peak dates"
+          ]
+        },
+        {
+          "t": "affbox",
+          "eyebrow": "Check live rates",
+          "title": "Compare Seoul luxury hotels",
+          "x": "Search opens with Seoul filled in — the live rate for your dates is shown on the partner site.",
+          "items": [
+            {
+              "partner": "agoda",
+              "query": "Seoul luxury hotels",
+              "label": "Check live rates on Agoda"
+            },
+            {
+              "partner": "expedia",
+              "query": "Seoul",
+              "label": "Compare on Expedia"
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "x": "See also [mid-range hotels](/en/seoul/hotels/mid-range/), [family hotels](/en/seoul/hotels/family/) and [budget hotels](/en/seoul/hotels/budget/)."
+        }
+      ],
+      "faq": [
+        {
+          "q": "What counts as a luxury hotel in Seoul?",
+          "a": "Generally five-star or design-led hotels from around ₩350,000 a night, with a full-service lobby, pool, spa, club lounge and at least one destination restaurant."
+        },
+        {
+          "q": "Do luxury Seoul hotels include breakfast?",
+          "a": "Not always in the room rate — breakfast may be included via club access or a package. Compare the package total, not just the room price."
+        },
+        {
+          "q": "Which luxury area is best for first-time visitors?",
+          "a": "Gwanghwamun and City Hall put the palaces and old town within walking distance. Gangnam and Samseong suit business or modern-shopping trips."
+        },
+        {
+          "q": "How far ahead should I book a luxury hotel in Seoul?",
+          "a": "Six to ten weeks ahead for cherry blossom (early April) and autumn colour (late October); a few weeks for other periods."
+        }
+      ]
+    },
+    {
+      "kind": "guide",
+      "url": "/en/seoul/hotels/family/",
+      "nav_label": "Family hotels",
+      "title": "Family Hotels in Seoul: Rooms for 4, Kitchens & the Best Areas for Kids",
+      "description": "Family-friendly hotels and apartment suites in Seoul compared: where quadruple rooms and kitchens actually exist, typical price bands, and tips for travelling with children.",
+      "eyebrow": "Area 03 · Hotel Comparison Guides · Family",
+      "h1": "Family hotels in Seoul: rooms that fit four without booking two rooms",
+      "lede": "Seoul hotel rooms are compact, so a family room, twin-plus-sofa or apartment suite is usually better value than two separate rooms. Here is where those rooms exist and what they cost.",
+      "reading_min": 6,
+      "sections": [
+        {
+          "t": "qa",
+          "title": "Quick answer",
+          "x": "For families, book an **apartment suite or family room** — budget roughly **₩180,000–400,000** a night. **Insadong/Jongno** has the most suites near the palaces, **Myeongdong** and **Seoul Station** add convenience, and **COEX / Yeouido** suit bigger hotels with malls, parks and family rooms."
+        },
+        {
+          "t": "h2",
+          "id": "look-for",
+          "x": "What to look for in a Seoul family hotel"
+        },
+        {
+          "t": "checklist",
+          "items": [
+            "A room marked as 'family', 'triple' or 'quad' — or an apartment with a kitchenette and washer",
+            "Bed configuration: two beds plus a sofa bed is common; check the sofa bed size for older children",
+            "A bathtub or a large shower room (many budget bathrooms are shower-only)",
+            "Walking distance to a subway exit with an elevator; Seoul stations have many stairs",
+            "Breakfast included — with children, a hotel breakfast saves a lot of time",
+            "Laundry: a washing machine in the apartment or a coin laundry nearby"
+          ]
+        },
+        {
+          "t": "h2",
+          "id": "areas",
+          "x": "Family-friendly areas compared"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Area",
+            "Why families choose it",
+            "Typical family band (estimate)",
+            "Watch out"
+          ],
+          "rows": [
+            [
+              "Insadong / Jongno",
+              "Palaces, parks, markets and suites with kitchens",
+              "₩180,000–400,000",
+              "Quiet nights; fewer late restaurants"
+            ],
+            [
+              "Myeongdong / Seoul Station",
+              "Central, walkable, airport train and buses",
+              "₩180,000–380,000",
+              "Small standard rooms; crowded streets"
+            ],
+            [
+              "COEX / Samseong",
+              "Big hotels, malls, Starfield Library, Bongeunsa",
+              "₩220,000–450,000",
+              "Far from the old town"
+            ],
+            [
+              "Yeouido",
+              "Han River park, big hotels, quiet streets",
+              "₩180,000–350,000",
+              "Few tourist sights on foot"
+            ],
+            [
+              "Jamsil",
+              "Lotte World, lake park, family rooms",
+              "₩200,000–400,000",
+              "30–40 min to the palaces"
+            ]
+          ],
+          "note": "Editor estimates for a family of four in shoulder season — not live rates."
+        },
+        {
+          "t": "h2",
+          "id": "names",
+          "x": "Family hotels and apartment suites to compare"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Property",
+            "Area",
+            "Why it suits families"
+          ],
+          "rows": [
+            [
+              "Orakai Insadong Suites",
+              "Insadong",
+              "Apartment-style suites with kitchens and laundry near the palaces"
+            ],
+            [
+              "Fraser Suites Insadong",
+              "Insadong",
+              "Serviced apartments with family-sized rooms"
+            ],
+            [
+              "Fraser Place Central Seoul",
+              "City Hall / Seoul Station",
+              "Central apartments with kitchenettes"
+            ],
+            [
+              "Somerset Palace Seoul",
+              "Gwanghwamun / Jongno",
+              "Family apartments near Gyeongbokgung and Insadong"
+            ],
+            [
+              "Oakwood Premier COEX Center",
+              "Samseong / COEX",
+              "Apartments connected to COEX and the mall"
+            ],
+            [
+              "Lotte Hotel Seoul",
+              "Sogong-dong / City Hall",
+              "Large five-star with family rooms and shopping next door"
+            ]
+          ],
+          "note": "Names listed for comparison only — not a ranking, not sponsored. Check live rates for your dates."
+        },
+        {
+          "t": "h2",
+          "id": "tips",
+          "x": "Travelling with children in Seoul: practical tips"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "**T-money cards work for children too**, at reduced fares once registered with a date of birth at a convenience store or station desk.",
+            "**Restaurants are generally child-friendly**; baby chairs are common but not universal. Food courts and malls are the easiest bet.",
+            "**Subway stations often lack lifts at older exits** — look for the elevator symbol on Naver Map before you set off with a stroller.",
+            "**Namsan cable car, Lotte World and the Han River parks** are the easiest big hits for younger children; palaces are best in the morning before the crowds.",
+            "**Emergency:** 119 for fire or ambulance; 1330 is the 24-hour tourist helpline with English and Korean support."
+          ]
+        },
+        {
+          "t": "affbox",
+          "eyebrow": "Check live rates",
+          "title": "Compare Seoul family hotels & apartments",
+          "x": "Search opens with Seoul filled in — filter by beds and kitchen on the partner site.",
+          "items": [
+            {
+              "partner": "agoda",
+              "query": "Seoul family hotel",
+              "label": "Check live rates on Agoda"
+            },
+            {
+              "partner": "expedia",
+              "query": "Seoul",
+              "label": "Compare on Expedia"
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "x": "Not sure which area? Compare all four neighbourhoods in the [Where to Stay guide](/en/seoul/where-to-stay/)."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do Seoul hotels allow four people in one room?",
+          "a": "Many hotels sell 'family' or 'quad' rooms, and apartment suites often sleep four. Standard double rooms are usually limited to two adults, sometimes with one child sharing the bed. Always check the occupancy shown for the room."
+        },
+        {
+          "q": "Is it better to book an apartment than a hotel with kids?",
+          "a": "For stays of 4+ nights, an apartment with a kitchen and laundry usually works better and costs less than two hotel rooms. For short stays, a family room or a hotel suite is simpler."
+        },
+        {
+          "q": "Which area of Seoul is most convenient for families?",
+          "a": "Insadong and Jongno for palace sightseeing with calm evenings; Myeongdong or Seoul Station for transport; COEX or Yeouido for big hotels, malls and parks."
+        },
+        {
+          "q": "Are there family-friendly things to do in Seoul?",
+          "a": "Namsan Seoul Tower, Lotte World and Lotte World Aquarium, the Han River parks, COEX Aquarium and the palaces' changing-of-the-guard ceremony are the most popular with children."
+        }
+      ]
+    }
+  ]
+}

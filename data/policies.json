@@ -1,0 +1,115 @@
+{
+  "pages": [
+    {
+      "url": "/about/",
+      "nav_label": "About",
+      "title": "About TripGrid: How We Compare Trips Honestly",
+      "description": "TripGrid is an independent travel comparison site for Seoul (English) and Tokyo (Korean): what we cover, how we check facts, and what we refuse to do.",
+      "eyebrow": "About · Editorial standards",
+      "h1": "About TripGrid",
+      "lede": "TripGrid is a small, independent editorial site that compares the expensive decisions of a trip — where to sleep, how to get in from the airport, what to book ahead — for two cities: Seoul in English and Tokyo in Korean.",
+      "reading_min": 3,
+      "sections": [
+        {"t": "callout", "tone": "info", "title": "한국어 요약", "x": "TripGrid는 서울(영문)과 도쿄(국문) 여행을 8개 영역으로 비교하는 독립 여행 미디어입니다. 실시간 가격을 사실처럼 표시하지 않고, 가짜 별점을 만들지 않으며, 제휴 링크는 모든 페이지에 고지합니다."},
+        {"t": "h2", "id": "what-we-cover", "x": "What we cover"},
+        {"t": "p", "x": "Each city hub follows the same eight-area structure: **City Overview & Best Time**, **Where to Stay**, **Hotel Comparison Guides**, **Airport Transfer & Transit**, **Tours, Passes & Day Trips**, **eSIM, WiFi & Money**, **3/4/5-Day Itineraries**, and a **Pre-Trip Checklist & FAQ**. The structure mirrors the order in which a trip is actually planned, so every guide links to the next decision."},
+        {"t": "p", "x": "The first release is deliberately deep rather than wide: one city per language — [Seoul for English-speaking visitors](/en/seoul/) and [Tokyo for Korean travellers](/ko/tokyo/). More cities will follow the same 8-area pattern."},
+        {"t": "h2", "id": "how-we-work", "x": "How we check facts"},
+        {"t": "ul", "items": [
+          "**Official fares and admission fees** are compared against the operator's own page and shown with a checked date where available (for example, AREX fares, the Tokyo Subway Ticket, Japan's new tax-refund procedure from 1 November 2026).",
+          "**Hotel and ticket price bands** are editor estimates in local currency. They are labelled as typical ranges and never presented as live prices.",
+          "**Changing rules** — entry rules, closures, booking windows — are flagged with a reminder to confirm before paying. When something changes, we update the page and its date."
+        ]},
+        {"t": "h2", "id": "what-we-refuse", "x": "What we refuse to do"},
+        {"t": "ul", "items": [
+          "We do **not** publish star ratings, review counts, or `aggregateRating` / `Review` structured data. There are no user reviews on TripGrid.",
+          "We do **not** invent live room prices, 'from' fares, or fake discounts.",
+          "We do **not** sell rankings. Affiliate links are disclosed on every page and use `rel=\"sponsored nofollow\"`."
+        ]},
+        {"t": "h2", "id": "how-we-make-money", "x": "How we make money"},
+        {"t": "p", "x": "Some outbound links go through our LinkPrice affiliate account (A100709656) to approved travel partners — Agoda, Expedia, Klook, KKday, MyRealTrip and Yanolja. If you book through them we may earn a commission at no extra cost to you. This pays for the site and does not change which option we recommend. Full detail is on the [affiliate disclosure page](/affiliate-disclosure/)."},
+        {"t": "h2", "id": "contact", "x": "Contact"},
+        {"t": "p", "x": "Corrections and questions are welcome at **jaehwan8897@gmail.com**. If a fare or entry rule on a page is out of date, tell us the page and the date you checked; we will re-check it against the official source."}
+      ],
+      "faq": [
+        {"q": "Do you accept paid placements?", "a": "No. Partners cannot pay for a recommendation or a ranking. Affiliate links are a commission on bookings you make through a disclosed link — they do not change the editorial content."},
+        {"q": "How often are guides updated?", "a": "Every page shows a last-updated date. Fares and rules that change often are re-checked against official pages and updated together with their stated checked date."}
+      ]
+    },
+    {
+      "url": "/affiliate-disclosure/",
+      "nav_label": "Affiliate disclosure",
+      "title": "Affiliate Disclosure: How TripGrid Makes Money",
+      "description": "TripGrid's affiliate disclosure: which partners we use, how links are marked, why commissions never change our recommendations, and what our price bands mean.",
+      "eyebrow": "Affiliate disclosure",
+      "h1": "How we make money — in plain words",
+      "lede": "TripGrid is free to read. Some of the links you click on are affiliate links, which means a booking partner may pay us a commission if you book — at no extra cost to you.",
+      "reading_min": 3,
+      "sections": [
+        {"t": "callout", "tone": "info", "title": "한국어 요약", "x": "이 사이트는 제휴 링크를 통해 수수료를 받을 수 있습니다. 고객이 내는 가격은 똑같습니다. 어떤 링크가 제휴인지 표시했고(rel=\"sponsored nofollow\"), 수수료가 추천 순위를 바꾸지 않습니다. 가격표의 숫자는 '일반적 추정치'이며 실시간 가격이 아닙니다."},
+        {"t": "h2", "id": "partners", "x": "Our booking partners"},
+        {"t": "p", "x": "Outbound booking buttons on TripGrid go through the owner's LinkPrice affiliate account (A100709656) to six approved travel merchants. You never pay more by using a TripGrid link; the commission comes out of the partner's margin."},
+        {"t": "table", "head": ["Partner (LinkPrice code)", "What it covers", "Where you'll see it"], "rows": [
+          ["Agoda (agoda)", "Hotels and stays", "Where to Stay, Hotel Comparison Guides, itinerary boxes"],
+          ["Expedia (expedia)", "Hotels and flights", "Where to Stay, Hotel Comparison Guides"],
+          ["Klook (klook)", "Tours, passes, airport transfers and eSIM", "Tours, Airport & Transit, eSIM guides"],
+          ["KKday (kkday)", "Tours, attraction tickets and day trips", "Tours, DMZ, Nami Island, day-trip guides"],
+          ["MyRealTrip (myrealtrip)", "Korean-language tours, stays and tickets", "Tokyo (Korean) hotels and tours"],
+          ["Yanolja (yanolja)", "Korean stays and leisure", "Seoul and Tokyo hotel guides (alternative stay search)"]
+        ], "note": "LinkPrice account: A100709656. Pending direct programs (Trip.com, Viator, GetYourGuide, Airalo, Booking.com, Hotels.com, Yeogi Eottae) are disabled placeholders in config/affiliates.json and render no buttons until approved."},
+        {"t": "callout", "tone": "warn", "title": "광고/제휴 링크 안내", "x": "모든 제휴 버튼에는 rel=\"sponsored nofollow noopener\" 속성과 '광고/제휴 링크' 라벨이 붙습니다. 현재는 링크프라이스 계정(A100709656)으로 승인된 6개 머천트(아고다·익스피디아·클룩·KKday·마이리얼트립·야놀자)만 작동하며, 나머지(트립닷컴·바이에이터·겟유어가이드·에어라로·부킹닷컴·호텔스닷컴·여기어때)는 직제휴 승인 후 교체 예정입니다."},
+        {"t": "h2", "id": "how-marked", "x": "How affiliate links are marked"},
+        {"t": "ul", "items": [
+          "Every page carries an **Ad disclosure** strip under the headline and a disclosure card in the sidebar.",
+          "Affiliate buttons carry the link attributes **rel=\"sponsored nofollow noopener\"** and open in a new tab.",
+          "Affiliate buttons show the partner's name and a small note: 'Affiliate link — we may earn a commission at no extra cost to you.'",
+          "Links to official operators (airports, railway companies, palace sites, customs) are not affiliate links."
+        ]},
+        {"t": "h2", "id": "independence", "x": "Editorial independence"},
+        {"t": "p", "x": "Commissions never decide what appears on a page. We choose neighbourhoods, hotel tiers and tours for editorial reasons — proximity, transport, value for a first visitor — and list the same options whether or not a booking link is attached. No partner can buy a ranking, a review, or a 'best' label. We publish **no star ratings and no aggregateRating structured data**."},
+        {"t": "h2", "id": "prices", "x": "What our price numbers mean"},
+        {"t": "ul", "items": [
+          "**Typical price bands** (e.g. 'Budget ₩80,000–150,000') are editor estimates for a standard double room in shoulder season. They are not live rates and are not guaranteed.",
+          "**Checked official figures** (e.g. AREX ₩4,750 from T1 to Seoul Station, Tokyo Subway Ticket ¥1,000 for 24 hours) are compared against the operator's page and carry a checked date in the text. They can still change.",
+          "**Live prices** are shown on the partner's site after you click. Always check the date, room type, cancellation policy and total before paying."
+        ]},
+        {"t": "h2", "id": "cookies", "x": "Cookies and tracking"},
+        {"t": "p", "x": "TripGrid itself is a static HTML site with no analytics scripts, no advertising tags and no login. Once you click an affiliate link, the partner may set cookies to attribute the booking — their privacy policy applies from that point. See the [privacy page](/privacy/) for details."}
+      ],
+      "faq": [
+        {"q": "Does using a TripGrid link cost me more?", "a": "No. The price you pay on the partner's site is the same. The partner pays us a commission from its own margin."},
+        {"q": "Can a hotel or tour operator pay to be recommended?", "a": "No. Partners cannot buy a ranking, a 'best' label or an editorial mention. Recommendations are chosen on editorial criteria and the same options are listed with or without affiliate links."},
+        {"q": "Why do some buttons say 'Check live rates' instead of a price?", "a": "Because hotel and ticket prices change every day. We do not pretend to know today's price; the button takes you to the partner site where the live rate for your dates is shown."}
+      ]
+    },
+    {
+      "url": "/privacy/",
+      "nav_label": "Privacy",
+      "title": "Privacy Policy: What TripGrid Collects (Almost Nothing)",
+      "description": "TripGrid's privacy policy: no accounts, no cookies set by the site, no analytics scripts; how hosting logs and affiliate partners handle data after you click.",
+      "eyebrow": "Privacy",
+      "h1": "Privacy policy",
+      "lede": "TripGrid is a static website. We do not ask you to sign up, we do not set cookies, and we do not run analytics or advertising scripts. This page explains the small amount of data that still exists.",
+      "reading_min": 3,
+      "sections": [
+        {"t": "callout", "tone": "info", "title": "한국어 요약", "x": "TripGrid는 회원가입·쿠키·분석 스크립트가 없는 정적 사이트입니다. 호스팅(Cloudflare)이 접속 로그를 남길 수 있고, 제휴 링크를 누르면 제휴사가 자사 개인정보 처리방침에 따라 쿠키를 설정할 수 있습니다."},
+        {"t": "h2", "id": "what-we-collect", "x": "What TripGrid itself collects"},
+        {"t": "ul", "items": [
+          "**No accounts or forms.** There is no login, comment system or newsletter form on this site.",
+          "**No cookies set by TripGrid.** The site is pure HTML and CSS with no JavaScript and no tracking pixels.",
+          "**No analytics scripts.** If we add a privacy-friendly analytics tool later, this page will be updated before it goes live."
+        ]},
+        {"t": "h2", "id": "hosting", "x": "Hosting logs"},
+        {"t": "p", "x": "The site is hosted on Cloudflare Pages. Like any web host, Cloudflare processes technical request data — such as IP address, user agent, requested URL and time — to deliver the site, prevent abuse and keep it secure. Cloudflare acts as a data processor for this purpose under its own privacy policy and retention rules. We do not combine those logs with any other data."},
+        {"t": "h2", "id": "affiliate-links", "x": "When you click an affiliate link"},
+        {"t": "p", "x": "Affiliate buttons take you to a partner site (Agoda, Expedia, Klook, KKday, MyRealTrip or Yanolja) through LinkPrice (click.linkprice.com). From that moment, LinkPrice and the partner's own privacy policy and cookie rules apply. They may set a cookie to attribute the booking to TripGrid. We do not receive your name, payment details or booking details — only aggregate commission reports."},
+        {"t": "h2", "id": "external-links", "x": "Links to official sites"},
+        {"t": "p", "x": "We link to official operators and public bodies (airports, railway companies, customs, tourism boards) for verification. Those sites have their own privacy practices."},
+        {"t": "h2", "id": "your-rights", "x": "Your rights and contact"},
+        {"t": "p", "x": "Because TripGrid does not run accounts or profiles, there is usually no personal data for us to export or delete. If you have a privacy question or a request under GDPR, CCPA or Korea's PIPA, email **jaehwan8897@gmail.com**. We will respond within a reasonable time."},
+        {"t": "h2", "id": "changes", "x": "Changes to this policy"},
+        {"t": "p", "x": "If the site adds analytics, ads or forms, this policy will be revised and the last-updated date below will change before the new feature goes live."}
+      ]
+    }
+  ]
+}

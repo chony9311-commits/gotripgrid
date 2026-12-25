@@ -1,0 +1,17 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Dependencies
+node_modules/
+
+# Local QA screenshots (not part of the site)
+previews/
+
+# NOTE: dist/ is intentionally tracked (NOT ignored).
+# Cloudflare Pages serves dist/ directly — no build command needed.

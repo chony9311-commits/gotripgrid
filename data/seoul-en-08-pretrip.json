@@ -1,0 +1,101 @@
+{
+  "lang": "en",
+  "city": "seoul",
+  "city_name": "Seoul",
+  "city_label": "Seoul · English",
+  "area": 8,
+  "key": "pretrip",
+  "label": "Pre-Trip, Booking & FAQ",
+  "label_short": "Pre-Trip",
+  "crumb": "Pre-Trip & FAQ",
+  "desc": "D-30 to Day 0 checklist, entry rules, cancellation policies and emergency numbers.",
+  "index_url": "/en/seoul/pre-trip-checklist/",
+  "pages": [
+    {
+      "kind": "area_index",
+      "url": "/en/seoul/pre-trip-checklist/",
+      "nav_label": "Pre-trip checklist",
+      "title": "Seoul Pre-Trip Checklist: D-30 to Day 0, Visas & Cancellation Rules",
+      "description": "A Seoul pre-trip checklist from D-30 to landing: passport and K-ETA rules, what to book when, cancellation and refund policies, emergency numbers and packing list.",
+      "eyebrow": "Area 08 · Pre-Trip, Booking, Cancellation & FAQ",
+      "h1": "Your Seoul pre-trip checklist, from D-30 to landing",
+      "lede": "A short, ordered checklist for the month before you fly: documents, bookings, cancellation deadlines and the things that are easy to forget until you are standing at the airport.",
+      "reading_min": 9,
+      "sections": [
+        {"t": "qa", "title": "Quick answer", "x": "At **D-30**, check your passport is valid 6 months beyond travel and confirm whether you need a **K-ETA** or only the **e-Arrival card**. At **D-14**, book the DMZ and Secret Garden and check hotel cancellation deadlines. At **D-3**, install your eSIM and Naver Map and order ₩20,000–50,000 in cash. At **D-1**, check in online and pack your passport in your hand luggage."},
+        {"t": "h2", "id": "checklist", "x": "The checklist: D-30 to Day 0"},
+        {"t": "steps", "items": [
+          {"title": "D-30 — Passport, visa and entry rules", "x": "Check your passport has at least 6 months of validity. Look up your nationality's visa rules on the official Korea visa portal and check whether K-ETA applies (or is temporarily exempt). Verify the e-Arrival card requirement."},
+          {"title": "D-21 — Book the hotel and the big tickets", "x": "Book a [hotel](/en/seoul/where-to-stay/) with free cancellation if your dates fall in cherry blossom or autumn. Book the [DMZ tour](/en/seoul/tours/dmz-tour/), [Secret Garden](/en/seoul/tours/palace-hanbok/), [Busan KTX](/en/seoul/tours/busan-ktx-day-trip/) and any [Nami Island](/en/seoul/tours/nami-island/) tour for holidays and weekends."},
+          {"title": "D-14 — Insurance, airport transfer, reservations", "x": "Buy travel insurance and note the emergency number. Decide on the [airport transfer](/en/seoul/airport-transfer/) and pre-book if you land late. Re-check prices and cancellation deadlines on your hotel."},
+          {"title": "D-7 — eSIM, apps, money", "x": "Buy the [Korea eSIM](/en/seoul/esim-wifi/), install Naver Map, Kakao T and Papago. Tell your bank you are travelling. Order ₩20,000–50,000 in cash and a T-money card plan."},
+          {"title": "D-3 — Weather, packing, tickets on your phone", "x": "Check the forecast (Seoul ranges from −6°C in January to 30°C in August). Save tickets and booking confirmations offline on your phone. Print the hotel address in Korean for taxi drivers."},
+          {"title": "D-1 — Online check-in and documents", "x": "Check in online, put your passport, cards and a pen in your hand luggage, and confirm your airport terminal. If you arrive after 21:00, double-check the last AREX and bus times."}
+        ]},
+        {"t": "h2", "id": "entry", "x": "Entry basics: passport, visa, K-ETA and the e-Arrival card"},
+        {"t": "ul", "items": [
+          "**Visa-free entry** depends on nationality; check the official Korea visa portal before booking. Many nationalities get 90 days, others 30 or 90 days with conditions.",
+          "**K-ETA (Korea Electronic Travel Authorization):** the temporary exemption for 22 eligible countries and regions — including the US, UK, Japan and Australia — has been extended through **31 December 2027**. Eligible travellers can still apply voluntarily (the fee is non-refundable) to skip the arrival card.",
+          "**e-Arrival card:** travellers who enter without a K-ETA generally need to submit the e-Arrival card online within the window before arrival. Check the official notice for your nationality.",
+          "**Bring the physical passport.** It is needed at hotels, for tax refunds, for the DMZ tour and for the airport tax-refund kiosk."
+        ]},
+        {"t": "callout", "tone": "warn", "title": "Rules change — verify on the official site", "x": "Immigration rules, K-ETA exemptions and e-Arrival card requirements can change at short notice. Confirm on the official K-ETA site (k-eta.go.kr) and the Korea immigration portal for your passport before you book flights."},
+        {"t": "h2", "id": "cancellation", "x": "Cancellation & refund rules: what to expect"},
+        {"t": "table",
+          "head": ["Booking type", "Typical rule", "Where to check"],
+          "rows": [
+            ["Hotel (free-cancellation rate)", "Cancel free until 24–72 hours before check-in; after that, one night or the full stay is charged", "Rate rules on the booking page — set a calendar reminder"],
+            ["Hotel (non-refundable rate)", "No refund; no-shows are charged in full", "Rate rules"],
+            ["Flights", "Fare rules — changes and refunds depend on the ticket type", "Airline booking confirmation"],
+            ["Tours (Klook / KKday)", "Many activities allow free cancellation up to 24 hours before; some are non-refundable — check each listing", "Your booking confirmation"],
+            ["KTX / trains", "Tiered refund fee based on how close to departure you cancel", "Korail app / letskorail.com"],
+            ["Palace Secret Garden", "Can be cancelled online before the session; limited quota", "Official palace ticket site"],
+            ["eSIM", "Usually non-refundable once activated", "Provider's refund policy"]
+          ],
+          "note": "Policies are set by each seller and can change. Always read the cancellation terms on the page before you pay."},
+        {"t": "callout", "tone": "tip", "title": "The two-reminder trick", "x": "Put your hotel's free-cancellation deadline in your calendar at D-7 and re-check the price. If the rate has dropped, book the cheaper one and cancel the old rate within the deadline."},
+        {"t": "h2", "id": "emergency", "x": "Emergencies & useful numbers"},
+        {"t": "factgrid", "items": [
+          {"k": "Police", "v": "112"},
+          {"k": "Fire / ambulance", "v": "119"},
+          {"k": "Tourist helpline (24h)", "v": "1330 · English, Korean, Chinese, Japanese"},
+          {"k": "Immigration contact", "v": "1345"},
+          {"k": "Korean embassy / consulate", "v": "Find your country's Seoul embassy in advance"},
+          {"k": "Travel insurance", "v": "Save the 24-hour claims number offline"}
+        ]},
+        {"t": "h2", "id": "packing", "x": "Packing list for Seoul"},
+        {"t": "checklist", "items": [
+          "Type C plug adapter (Korea uses 220V, Type C/F)",
+          "Portable battery and charging cable",
+          "Comfortable walking shoes — Seoul is a walking city with subway stairs",
+          "A refillable water bottle (tap water is safe, refills are everywhere)",
+          "Sunscreen and fine-dust mask for spring days",
+          "A proper coat and layers for December–February; a light rain jacket in July",
+          "Small cash pouch for market stalls",
+          "A copy of your hotel name and address in Korean"
+        ]},
+        {"t": "h2", "id": "traps", "x": "Tourist traps and scams to avoid"},
+        {"t": "ul", "items": [
+          "**Taxi touts at Incheon Airport:** ignore anyone approaching you inside the arrivals hall. Use the official stands (T1 gates 5C/6C/6D, T2 gate 7C) or the rail.",
+          "**'Inner-circle' or street-corner tour sellers:** book licensed DMZ tours in advance through a recognised operator.",
+          "**Unlabelled 'free' hanbok or photo offers:** read the sign and confirm the total price before sitting down.",
+          "**Overpriced currency exchange:** check the rate board; Myeongdong booths usually beat the airport.",
+          "**Forgotten tax refund:** scan your refund vouchers at the airport kiosk before checking your bags, or you lose the refund."
+        ]},
+        {"t": "xbox", "kicker": "One last look", "title": "Finish these three before you fly", "sub": "They take ten minutes and save the most stress on arrival.",
+          "items": [
+            {"k": "Connectivity", "t": "Korea eSIM & pocket WiFi", "note": "Install before you fly; activate on landing.", "url": "/en/seoul/esim-wifi/"},
+            {"k": "Transit", "t": "Airport transfer & T-money", "note": "AREX fares, last trains and how to top up.", "url": "/en/seoul/airport-transfer/"},
+            {"k": "Overview", "t": "Back to the Seoul hub", "note": "All eight areas in one place.", "url": "/en/seoul/"}
+          ]}
+      ],
+      "faq": [
+        {"q": "Do I need a K-ETA to enter Korea in 2026?", "a": "For 22 eligible countries — including the US, UK, Japan and Australia — the K-ETA requirement is temporarily exempt through 31 December 2027. Travellers without a K-ETA generally still need the e-Arrival card. Check the official K-ETA site for your nationality."},
+        {"q": "How much money do I need to show at immigration in Korea?", "a": "Immigration officers can ask for proof of onward travel and accommodation. Have your return ticket, hotel booking and a card ready on your phone."},
+        {"q": "What is the cancellation policy for Seoul hotels?", "a": "It depends on the rate: free-cancellation rates typically allow cancellation up to 24–72 hours before check-in, while non-refundable rates have no refund. Always check the rate rules before paying."},
+        {"q": "Is travel insurance necessary for Seoul?", "a": "It is strongly recommended. Medical treatment in Korea is excellent but can be expensive without insurance; buy a policy that covers medical care, cancellations and lost luggage."},
+        {"q": "What is the emergency number in Korea?", "a": "Police 112, fire and ambulance 119, and the 24-hour tourist helpline 1330 (English, Korean, Chinese and Japanese). The immigration contact centre is 1345."}
+      ]
+    }
+  ]
+}

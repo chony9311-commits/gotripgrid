@@ -1,0 +1,140 @@
+{
+  "lang": "en",
+  "city": "seoul",
+  "city_name": "Seoul",
+  "city_label": "Seoul · English",
+  "area": 6,
+  "key": "esim",
+  "label": "eSIM, WiFi & Money",
+  "label_short": "eSIM & Money",
+  "crumb": "eSIM, WiFi & Money",
+  "desc": "Korea eSIM, pocket WiFi, cards, cash, tipping and the tax refund rules.",
+  "index_url": "/en/seoul/esim-wifi/",
+  "pages": [
+    {
+      "kind": "area_index",
+      "url": "/en/seoul/esim-wifi/",
+      "nav_label": "eSIM & WiFi",
+      "title": "Korea eSIM & Pocket WiFi for Tourists: What to Buy Before You Fly (2026)",
+      "description": "Korea eSIM vs pocket WiFi vs airport SIM compared: typical costs, how to check your phone is unlocked, a 4-step setup and what to do if your eSIM will not connect.",
+      "eyebrow": "Area 06 · eSIM, WiFi & Money · eSIM & WiFi",
+      "h1": "eSIM or pocket WiFi for Korea: the 5-minute decision",
+      "lede": "You need data from the moment you land — for Naver Map, Kakao T taxis and translations. An eSIM installed before you fly is the simplest choice for most travellers; pocket WiFi wins for groups with laptops.",
+      "reading_min": 7,
+      "sections": [
+        {"t": "qa", "title": "Quick answer", "x": "Buy a **Korea eSIM** before you fly: install it at home, switch the line on when you land, and keep your home SIM for SMS codes. Choose **pocket WiFi** if you travel with 3+ people or need a laptop hotspot. Typical cost: eSIM from about **$5–20** depending on data; pocket WiFi about **₩5,000–9,000 a day** (estimates)."},
+        {"t": "h2", "id": "compare", "x": "eSIM vs pocket WiFi vs airport SIM"},
+        {"t": "table",
+          "head": ["Option", "Typical cost (estimate)", "Best for", "Watch out"],
+          "rows": [
+            ["Korea eSIM", "From $5–20 depending on data and days", "Solo travellers, couples, iPhone 14+ / recent Android", "Data-only: no Korean phone number; phone must be eSIM-ready and unlocked"],
+            ["Pocket WiFi", "₩5,000–9,000 per day", "Groups of 3+, laptops, heavy video calls", "One more device to carry and charge; pick up or receive at the airport"],
+            ["Physical SIM at the airport", "₩30,000–50,000 for a short trip (estimate)", "Phones without eSIM; travellers who want a Korean number", "Queue at the counter; passport required; less flexible than eSIM"]
+          ],
+          "note": "Costs are typical 2026 estimates, not live quotes. Prices depend on data allowance, days and whether a phone number is included."},
+        {"t": "h2", "id": "number", "x": "Do you need a Korean phone number?"},
+        {"t": "p", "x": "Most travellers do fine with **data only**. Maps, translation, Kakao T, restaurant queues and booking sites work over data — but some Korean apps ask for a phone number for verification at signup. Keep your home SIM active for SMS codes (incoming texts are free on most roaming plans), and you can still take regular taxis from ranks, use the subway and book tours with an email address."},
+        {"t": "h2", "id": "check", "x": "Before you buy: check your phone is ready"},
+        {"t": "checklist", "items": [
+          "Your phone is **carrier-unlocked** (bought outright or past contract)",
+          "Your phone supports **eSIM** (iPhone XS/XR and later, recent Samsung and Pixel phones; check Settings → Cellular)",
+          "You have the eSIM installer (QR code or app) stored somewhere you can open without data on arrival",
+          "Your home SIM stays active for SMS codes — bring a SIM ejector pin",
+          "You know your phone's data settings: data roaming ON for the travel eSIM line only"
+        ]},
+        {"t": "h2", "id": "setup", "x": "Setup in four steps"},
+        {"t": "steps", "items": [
+          {"title": "Buy and install at home", "x": "Buy the Korea eSIM before you fly and install it while you have home Wi-Fi. Do not switch the line on yet."},
+          {"title": "Land and switch the travel line on", "x": "After clearing immigration, turn on the eSIM line and set it as your mobile data line. Turn data roaming on for that line."},
+          {"title": "Test before the airport bus", "x": "Open Naver Map or a browser to confirm data works. Sometimes it takes 1–2 minutes to connect."},
+          {"title": "Keep your home line for SMS", "x": "Leave your home SIM active for texts (verification codes) but set it as the secondary line for data so you do not pay roaming charges."}
+        ]},
+        {"t": "h2", "id": "troubleshoot", "x": "If your eSIM doesn't connect"},
+        {"t": "ul", "items": [
+          "Turn airplane mode on for 15 seconds, then off.",
+          "Check that the travel eSIM is selected as the line for mobile data, and that data roaming is ON for that line.",
+          "Restart the phone and wait 2–3 minutes for the network to register.",
+          "If it still fails, note your order number and contact the provider's 24-hour support before you leave the airport."
+        ]},
+        {"t": "affbox", "eyebrow": "Buy the eSIM", "title": "Korea eSIM plans on the approved partners", "x": "Compare data allowances and days; eSIM plans are delivered by QR code or app.",
+          "items": [
+            {"partner": "klook", "query": "Korea eSIM", "label": "Korea eSIM plans on Klook"},
+            {"partner": "kkday", "query": "Korea eSIM", "label": "Korea eSIM plans on KKday"}
+          ]},
+        {"t": "p", "x": "Once you are online, sort the [airport transfer](/en/seoul/airport-transfer/) and load up [T-money or the Climate Card](/en/seoul/transit-card-tmoney/)."}
+      ],
+      "faq": [
+        {"q": "Does a Korea eSIM work on iPhone?", "a": "Yes on iPhone XS/XR and later, provided the phone is carrier-unlocked. Install the eSIM before you fly and activate the line on landing."},
+        {"q": "Do I need a Korean phone number for Kakao T?", "a": "Kakao T asks for a phone number at signup, which can be your home number while roaming. You can still use regular taxis from ranks and the subway without a Korean number."},
+        {"q": "Is free WiFi common in Seoul?", "a": "Yes in cafes, hotels, subway stations and many airports — but you still want mobile data for maps and taxis on the street. An eSIM is the simplest way."},
+        {"q": "Can I share my eSIM data with a laptop?", "a": "Some Korea eSIM plans allow hotspot tethering, but many data-only tourist eSIMs do not. If you need laptop internet, check the plan details or choose pocket WiFi."}
+      ]
+    },
+    {
+      "kind": "guide",
+      "url": "/en/seoul/money-tax-refund/",
+      "nav_label": "Money & tax refund",
+      "title": "Money in Seoul: Cards, Cash, Tipping & Korea Tax Refund Rules (2026)",
+      "description": "How money works in Seoul: cards and cash, tipping, the KRW 15,000 Korea tax refund rule, immediate vs airport refund, ICN kiosks and a typical daily budget.",
+      "eyebrow": "Area 06 · eSIM, WiFi & Money · Money & tax refund",
+      "h1": "Money, tipping and tax refunds in Seoul, without the guesswork",
+      "lede": "Seoul is a card city, but a little cash still matters at markets. And if you shop over ₩15,000 at a tax-free store, you can get the 10% VAT back — if you follow the process before you check your bags.",
+      "reading_min": 8,
+      "sections": [
+        {"t": "qa", "title": "Quick answer", "x": "Pay by **Visa or Mastercard** almost everywhere, and carry **₩20,000–50,000 in cash** for market stalls. **Tipping is not expected.** For the tax refund: spend **₩15,000 or more at one store**, bring your **passport**, take an **immediate refund** at the till (purchases under ₩1,000,000) or a refund voucher to the airport kiosk within **3 months** of departure."},
+        {"t": "h2", "id": "cards-cash", "x": "Cards, cash and tipping"},
+        {"t": "ul", "items": [
+          "**Cards:** Visa and Mastercard are accepted in hotels, malls, cafes, convenience stores and most restaurants. Some small shops ask for a minimum spend or are cash only.",
+          "**Cash:** needed at market stalls, some street-food carts, old-school restaurants and for topping up T-money. ATMs are everywhere; airport and bank ATMs are the most reliable for foreign cards.",
+          "**Tipping:** not expected anywhere in Korea. Rounding up or leaving a tip is not standard; service is included in the price.",
+          "**Exchange:** Myeongdong has many currency exchange booths with competitive rates; the airport is convenient but usually costs a little more. Check the rate board before handing over your money.",
+          "**WOWPASS card:** a prepaid tourist card that combines currency exchange, T-money transit and a payment card with cashback. Useful if you want one card for everything — check the current terms and fees before loading a large amount."
+        ]},
+        {"t": "h2", "id": "tax-refund-rules", "x": "Korea tax refund: the rules"},
+        {"t": "table",
+          "head": ["Rule", "Detail"],
+          "rows": [
+            ["Minimum spend", "₩15,000 or more per store (tax included goods)"],
+            ["Who can claim", "Foreign visitors staying under 6 months; overseas Koreans away 2+ years and staying under 3 months"],
+            ["Time limit", "Goods must leave Korea within 3 months of purchase"],
+            ["Immediate refund", "Single purchase under ₩1,000,000, total immediate refunds up to ₩5,000,000 per entry — VAT is deducted at the till; no airport step needed"],
+            ["General refund", "Pay the tax-inclusive price, get a refund voucher, validate it at the airport and receive the refund after immigration — no upper limit"],
+            ["Eligible goods", "Unused goods in personal luggage, not duty-free items; opened or used goods cannot be refunded"],
+            ["Refund amount", "The 10% VAT less a handling fee — expect less than the full 10% back"]
+          ],
+          "note": "Rules checked against VisitKorea and Visit Seoul tax-refund guides (December 2026). Stores must be official 'Tax Free' retailers."},
+        {"t": "h2", "id": "airport", "x": "At the airport (ICN T1/T2)"},
+        {"t": "ul", "items": [
+          "**Before you check your bags:** if your tax-free goods go in checked luggage, visit customs first so the goods can be inspected.",
+          "**Incheon T1:** customs near counters E and J on level 3; refund counter near Gate 28 on level 3 (staffed 07:00–22:00, kiosks open 24h).",
+          "**Incheon T2:** customs near counters F and G on level 3; refund counters near gates 225, 249 and 274 (staffed 07:30–21:30, kiosks 24h).",
+          "**Refund methods:** cash (KRW, USD, CNY, JPY) at staffed counters, or Alipay/WeChat Pay and card refunds at kiosks."
+        ]},
+        {"t": "h2", "id": "budget", "x": "Typical travel budget (estimates only)"},
+        {"t": "table",
+          "head": ["Item", "Typical cost (estimate)", "Note"],
+          "rows": [
+            ["Subway ride", "₩1,550", "₩1,650 with a single ticket"],
+            ["Street food snack", "₩3,000–8,000", "Hotteok, tteokbokki, mandu"],
+            ["Simple local meal", "₩10,000–15,000", "Bibimbap, noodles, soup sets"],
+            ["Casual dinner", "₩20,000–35,000 per person", "BBQ, fried chicken sharing"],
+            ["Coffee", "₩4,500–6,500", "Cafes are everywhere"],
+            ["Palace entry", "₩3,000", "Free in hanbok"],
+            ["Mid-range daily budget", "₩120,000–250,000", "Excluding hotel and flights — an estimate"]
+          ],
+          "note": "All figures are typical editor estimates in KRW (December 2026), except the subway fare which is the official base fare."},
+        {"t": "affbox", "eyebrow": "Plan ahead", "title": "Sort the essentials before you fly", "x": "Data and transport passes can be bought in advance on the approved partners.",
+          "items": [
+            {"partner": "klook", "query": "Korea eSIM", "label": "Korea eSIM on Klook"},
+            {"partner": "kkday", "query": "Seoul", "label": "Seoul passes & tickets on KKday"}
+          ]}
+      ],
+      "faq": [
+        {"q": "Can I get a tax refund in Korea on purchases under ₩15,000?", "a": "No — ₩15,000 per store is the minimum spend. If you spread purchases across stores, each store's total is counted separately."},
+        {"q": "What is the difference between immediate and general tax refunds in Korea?", "a": "Immediate refund: the tax is deducted at the till for purchases under ₩1,000,000. General refund: you pay the full price, get a refund voucher, validate it at the airport and receive the refund after immigration."},
+        {"q": "Do you tip in Seoul?", "a": "No. Tipping is not part of Korean culture; service is included in the price and tips are not expected in restaurants, taxis or hotels."},
+        {"q": "How much cash should I carry in Seoul?", "a": "Around ₩20,000–50,000 is enough for market stalls, street food and topping up T-money; use a card for everything else."}
+      ]
+    }
+  ]
+}
