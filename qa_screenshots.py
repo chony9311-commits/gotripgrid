@@ -62,10 +62,22 @@ def main() -> int:
 
     chrome = find_chrome()
     shots = [
-        ("home_desktop.png", "/", 1440, 900, False, "en-US"),
-        ("seoul_en_desktop.png", "/en/seoul/", 1440, 900, False, "en-US"),
-        ("tokyo_ko_desktop.png", "/ko/tokyo/", 1440, 900, False, "ko-KR"),
-        ("tokyo_ko_mobile.png", "/ko/tokyo/", 390, 844, True, "ko-KR"),
+        # brief-required v2 shots
+        ("v2_home_desktop.png", "/", 1440, 900, False, "en-US"),
+        ("v2_home_mobile.png", "/", 390, 844, True, "ko-KR"),
+        ("v2_calendar.png", "/calendar/", 1440, 900, False, "ko-KR"),
+        ("v2_radar.png", "/price-radar/", 1440, 900, False, "ko-KR"),
+        # extra v2 QA shots
+        ("v2_korea_hub_desktop.png", "/ko/korea/", 1440, 900, False, "ko-KR"),
+        ("v2_korea_hub_mobile.png", "/ko/korea/", 390, 844, True, "ko-KR"),
+        ("v2_stay_desktop.png", "/stays/deokgu-onsen/", 1440, 900, False, "ko-KR"),
+        ("v2_stays_mobile.png", "/stays/", 390, 844, True, "ko-KR"),
+        ("v2_weekend.png", "/weekend/", 1440, 900, False, "ko-KR"),
+        ("v2_ko_home.png", "/ko/", 1440, 900, False, "ko-KR"),
+        ("v2_en_home.png", "/en/", 1440, 900, False, "en-US"),
+        ("v2_seoul_desktop.png", "/en/seoul/", 1440, 900, False, "en-US"),
+        ("v2_tokyo_desktop.png", "/ko/tokyo/", 1440, 900, False, "ko-KR"),
+        ("v2_disclosure.png", "/disclosure/", 1440, 900, False, "en-US"),
     ]
     report = []
     with sync_playwright() as p:

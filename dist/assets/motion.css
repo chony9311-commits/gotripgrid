@@ -1,0 +1,124 @@
+/* ==========================================================================
+   TripGrid — motion layer (progressive enhancement, loaded after styles.css)
+   - Layout, reading order and contrast do not depend on this file.
+   - Nothing starts hidden here: scroll reveal runs from motion.js with the
+     Web Animations API, so with JavaScript off every block stays opacity: 1.
+   - All transitions/animations are switched off under
+     prefers-reduced-motion: reduce.
+   ========================================================================== */
+
+/* 1. Sticky header gains a soft shadow once the page scrolls (class set by JS) */
+.site-header { transition: box-shadow .28s ease, background-color .28s ease; }
+.site-header.is-scrolled {
+  background: rgba(248, 246, 241, .97);
+  box-shadow: 0 14px 32px -24px rgba(11, 31, 58, .55);
+}
+
+/* 2. Nav pills, chips, footer and TOC links: quick colour shift + tactile press */
+.main-nav a,
+.area-chip,
+.topbar-links a,
+.crumbs a,
+.toc a,
+.side-list a,
+.footer-col a {
+  transition: background-color .18s ease, color .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.main-nav a,
+.area-chip {
+  transition: background-color .18s ease, color .18s ease, box-shadow .18s ease,
+    transform .2s cubic-bezier(.2, .75, .25, 1);
+}
+.main-nav a:active,
+.area-chip:active { transform: scale(.96); }
+.topbar-links a:hover { text-decoration: none; box-shadow: inset 0 -1px 0 currentColor; }
+
+/* 3. Buttons and cards: slightly longer eased lift + tactile press */
+.btn-primary,
+.btn-ghost,
+.header-cta,
+.btn-aff,
+.hub-card-cta,
+.card,
+.area-tile,
+.xbox-item,
+.stay-card,
+.radar-card,
+.weekend-card {
+  transition-timing-function: cubic-bezier(.2, .75, .25, 1);
+}
+.btn-primary, .btn-ghost, .header-cta { transition-duration: .22s; }
+.btn-primary:active, .btn-ghost:active, .header-cta:active, .btn-aff:active {
+  transform: translateY(0) scale(.975);
+}
+.stay-card:active, .radar-card:active, .weekend-card:active, .area-tile:active, .card:active {
+  transform: translateY(-1px) scale(.99);
+}
+.hub-card { transition: transform .22s cubic-bezier(.2, .75, .25, 1), box-shadow .22s ease; }
+.hub-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+.hub-card-cta { transition: background-color .18s ease, color .18s ease, transform .18s ease; }
+
+/* Arrows nudge a few pixels when their link/button is hovered or focused */
+a span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform .22s cubic-bezier(.2, .75, .25, 1);
+}
+a:hover span[aria-hidden="true"],
+a:focus-visible span[aria-hidden="true"] { transform: translateX(3px); }
+.btn-aff:hover .btn-aff-go { transform: translate(2px, -2px); }
+a:active span[aria-hidden="true"] { transform: translateX(1px); }
+
+/* Icon-ish tiles: the web-map nodes wake up when the hero panel is hovered */
+.home-panel:hover .web-node { border-color: rgba(255, 255, 255, .26); }
+.web-node { transition: border-color .2s ease, background-color .2s ease; }
+
+/* 4. FAQ accordion: summary feedback + answer fades in when opened */
+.faq summary { transition: background-color .18s ease, color .18s ease; }
+.faq summary:hover { background: rgba(240, 237, 229, .55); }
+.faq summary::after { transition: transform .22s cubic-bezier(.2, .75, .25, 1), background-color .18s ease, color .18s ease; }
+.faq summary:hover::after { transform: translateY(-50%) scale(1.06); }
+.faq details[open] .faq-a { animation: tg-faq-in .26s cubic-bezier(.2, .75, .25, 1) both; }
+@keyframes tg-faq-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 5. Numbers that motion.js interpolates keep a fixed digit width while tweening */
+[data-tween] { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+/* 6. Skip link slides in / out cleanly */
+.skip-link { transition: transform .18s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .main-nav a,
+  .area-chip,
+  .topbar-links a,
+  .crumbs a,
+  .toc a,
+  .side-list a,
+  .footer-col a,
+  .btn-primary,
+  .btn-ghost,
+  .header-cta,
+  .btn-aff,
+  .hub-card,
+  .hub-card-cta,
+  .card,
+  .area-tile,
+  .xbox-item,
+  .stay-card,
+  .radar-card,
+  .weekend-card,
+  .faq summary,
+  .faq summary::after,
+  a span[aria-hidden="true"],
+  .web-node,
+  .skip-link {
+    transition: none !important;
+  }
+  .faq details[open] .faq-a { animation: none; }
+  a:hover span[aria-hidden="true"],
+  a:focus-visible span[aria-hidden="true"],
+  .btn-aff:hover .btn-aff-go { transform: none; }
+}

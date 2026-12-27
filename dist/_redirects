@@ -1,8 +1,8 @@
 # Cloudflare Pages redirects (single root domain — no subdomains)
-/en /en/seoul/ 301
-/ko /ko/tokyo/ 301
+# v2: /en/ and /ko/ are real language hubs now (no redirect).
 /seoul /en/seoul/ 301
 /tokyo /ko/tokyo/ 301
+/korea /ko/korea/ 301
 /en/seoul /en/seoul/ 301
 /ko/tokyo /ko/tokyo/ 301
 /en/seoul/where-to-stay /en/seoul/where-to-stay/ 301
@@ -11,5 +11,8 @@
 /ko/tokyo/where-to-stay /ko/tokyo/where-to-stay/ 301
 /ko/tokyo/hotels /ko/tokyo/hotels/budget/ 301
 /ko/tokyo/itineraries /ko/tokyo/itineraries/3-days/ 301
+/affiliate-disclosure /disclosure/ 301
+/affiliate-disclosure/ /disclosure/ 301
 /llms /llms.txt 200
 /sitemap /sitemap.xml 200
+/rss /rss.xml 200

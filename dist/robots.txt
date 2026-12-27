@@ -1,5 +1,6 @@
 # TripGrid robots.txt — all crawlers, including AI search, are welcome.
 # Human/AI readable guide map: https://gotripgrid.com/llms.txt
+# RSS feed: https://gotripgrid.com/rss.xml
 User-agent: *
 Allow: /
 

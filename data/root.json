@@ -1,15 +1,29 @@
 {
-  "title": "TripGrid — Honest Travel Guides & Comparisons for Seoul and Tokyo",
-  "description": "Independent, human-edited travel comparisons for Seoul (English) and Tokyo (Korean): where to stay, hotel price bands, airport transfers, tours, eSIM and 3–5 day itineraries. No fake ratings.",
+  "title": "TripGrid — Honest Travel Guides: Seoul (EN) · Tokyo (KO) · Korea Winter Stays (KO)",
+  "description": "Independent, human-edited travel comparisons for Seoul (English), Tokyo (Korean) and Korea winter stays (Korean): 10-second comparison matrix, weekday-vs-weekend price radar, D-day calendar, weekend picks. No fake ratings, no invented live prices.",
   "h1": "Two cities. Zero fake ratings.",
-  "kicker": "Seoul · Tokyo · Independent travel comparisons",
-  "lede": "TripGrid breaks a trip into the 8 decisions that actually cost you money — where to sleep, how to get in from the airport, what to book ahead — and compares them with honest price bands, not invented live prices.",
+  "kicker": "Seoul · Tokyo · Korea winter stays · Independent travel comparisons",
+  "lede": "TripGrid breaks a trip into the decisions that actually cost you money — where to sleep, how to get in from the airport, what to book ahead — and compares them with honest, sourced figures instead of invented live prices. New in v2: a 10-second companion · budget · mobility matrix for Korean winter stays, a weekday-vs-weekend price radar, a D-day calendar and weekly weekend picks.",
   "actions": [
-    {"label": "Start with Seoul (English)", "url": "/en/seoul/"},
-    {"label": "도쿄 가이드 보기 (한국어)", "url": "/ko/tokyo/"}
+    {
+      "label": "Start with Seoul (English)",
+      "url": "/en/seoul/"
+    },
+    {
+      "label": "국내 겨울 여행 보기 (한국어)",
+      "url": "/ko/korea/"
+    },
+    {
+      "label": "도쿄 가이드 보기 (한국어)",
+      "url": "/ko/tokyo/"
+    }
   ],
-  "proof": ["No invented prices", "No fake star ratings", "Affiliate links always disclosed"],
-  "panel_title": "The 8-area link web",
+  "proof": [
+    "No invented prices — sourced figures or 'check the booking site'",
+    "No fake star ratings",
+    "Affiliate links always disclosed"
+  ],
+  "panel_title": "The 8-area link web + Korea hub",
   "hubs_section": {
     "eyebrow": "Choose your city",
     "title": "Two hubs, one root domain",
@@ -20,14 +34,28 @@
       "lang_tag": "English · for international visitors",
       "title": "Seoul, South Korea",
       "sub": "Best time to visit, the four neighbourhoods worth comparing, Incheon airport transfers, DMZ & day trips, eSIM and 3–5 day plans.",
-      "links": ["overview", "stay", "hotels", "transit", "tours", "esim"],
+      "links": [
+        "overview",
+        "stay",
+        "hotels",
+        "transit",
+        "tours",
+        "esim"
+      ],
       "cta": "Open the Seoul guide"
     },
     "tokyo": {
       "lang_tag": "한국어 · 한국인 여행자용",
       "title": "도쿄, 일본",
       "sub": "가기 좋은 시기, 신주쿠·시부야·긴자·우에노 숙소 비교, 나리타·하네다 공항 교통, 하코네·가마쿠라·디즈니, eSIM·면세와 3·4·5일 일정.",
-      "links": ["overview", "stay", "hotels", "transit", "tours", "esim"],
+      "links": [
+        "overview",
+        "stay",
+        "hotels",
+        "transit",
+        "tours",
+        "esim"
+      ],
       "cta": "도쿄 가이드 열기"
     }
   },
@@ -36,9 +64,21 @@
     "title": "How we decide what goes on a page",
     "sub": "Three rules keep the guides useful for travellers — and citable for search engines and AI assistants.",
     "items": [
-      {"num": "01", "title": "Facts with a date, estimates as estimates", "x": "Official fares and ticket prices are checked against the operator and labelled with a date. Hotel price bands are editor estimates in local currency — never dressed up as live rates."},
-      {"num": "02", "title": "Structure first, blog posts second", "x": "Each city is built as an 8-area internal-link web (overview → stay → hotels → transit → tours → eSIM → itinerary → pre-trip). Every guide links to the next decision."},
-      {"num": "03", "title": "Money on the table, not hidden", "x": "Outbound booking links are affiliate links, marked rel=sponsored and disclosed on every page. We do not publish star ratings or aggregateRating markup, and no partner pays for a recommendation."}
+      {
+        "num": "01",
+        "title": "Facts with a date, estimates as estimates",
+        "x": "Official fares and ticket prices are checked against the operator and labelled with a date. Hotel price bands are editor estimates in local currency — never dressed up as live rates."
+      },
+      {
+        "num": "02",
+        "title": "Structure first, blog posts second",
+        "x": "Each city is built as an 8-area internal-link web (overview → stay → hotels → transit → tours → eSIM → itinerary → pre-trip). Every guide links to the next decision."
+      },
+      {
+        "num": "03",
+        "title": "Money on the table, not hidden",
+        "x": "Outbound booking links are affiliate links, marked rel=sponsored and disclosed on every page. We do not publish star ratings or aggregateRating markup, and no partner pays for a recommendation."
+      }
     ]
   },
   "areas_section": {

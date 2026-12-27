@@ -1,11 +1,16 @@
 # TripGrid 배포 가이드 — gotripgrid.com (GitHub + Cloudflare Pages)
 
-기준일 2026-12-25 · 로컬 저장소 `work/travel-affiliate-web/` · branch `main`
+기준일 2026-12-27 (v2) · 로컬 저장소 `work/travel-affiliate-web-v2/` · branch `main` (v1 폴더 `work/travel-affiliate-web/`는 건드리지 않음)
+
+> **v2 바뀐 점**: `dist/`가 52 → **73 sitemap 페이지(+404)** 로 늘었고 `rss.xml`이 추가됐습니다.
+> `/en/`·`/ko/`가 실제 허브 페이지가 되며(리다이렉트 제거), `/affiliate-disclosure/`는 `/disclosure/`로 301, `/terms/`·`/rss.xml`이 새로 생겼습니다.
+> 업로드 전 `python3 build.py && python3 verify.py` → **FAILURES 0** 확인. `dist/` 통째로 올리면 됩니다.
+> GitHub·Cloudflare 연결은 v1 때와 동일한 저장소 `chony9311-commits/gotripgrid`를 쓸 수 있지만, **이 작업에서는 push·배포하지 않았습니다.**
 
 | 항목 | 값 |
 | --- | --- |
 | 사이트 | https://gotripgrid.com (루트 도메인 하나, 서브도메인 없음) |
-| 빌드 산출물 | `dist/` — 52 sitemap 페이지 + `404.html` + `assets/`(3) + `robots.txt`·`sitemap.xml`·`llms.txt`·`_headers`·`_redirects` = **61파일** |
+| 빌드 산출물 | `dist/` — **73** sitemap 페이지 + `404.html` + `assets/`(3) + `robots.txt`·`sitemap.xml`·`llms.txt`·`rss.xml`·`_headers`·`_redirects` = **83파일** |
 | 용량 | dist 약 1.4MB (압축 zip **0.43MB**) |
 | Direct Upload용 zip | `work/gotripgrid-dist-20261225.zip` (dist 내용물만, 루트에 `index.html`) |
 | 원격 저장소 | `origin` = https://github.com/chony9311-commits/gotripgrid.git (아직 push 안 함) |
@@ -22,7 +27,7 @@
 2. 터미널에서 이 한 줄:
 
 ```bash
-cd work/travel-affiliate-web && git push -u origin main
+cd work/travel-affiliate-web-v2 && git push -u origin main
 ```
 
 - 인증 창이 뜨면 GitHub 로그인(브라우저 창) 또는 PAT로 인증한다. GitHub는 비밀번호 직접 입력을 막아 두었다.

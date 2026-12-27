@@ -1,7 +1,17 @@
-# TripGrid — 한/영 여행 제휴 비교 웹사이트 (1차 MVP)
+# TripGrid v2 — 한/영 여행 제휴 비교 웹사이트 (2026-12-27 업그레이드)
 
 `@mato_kor` 방식(8개 영역 내부링크 거미줄)과 `hotdealbox.kr` SEO 교훈(메인 정적 HTML · 서브도메인 통합 · Bing · `llms.txt` · `robots.txt` · `sitemap.xml` · Schema.org)을 반영한 **단일 루트 도메인 한/영 여행 제휴 비교 사이트**입니다.
-Python 표준 라이브러리만으로 `dist/` 정적 HTML을 생성하며, `dist/` 폴더를 그대로 Cloudflare Pages에 올리면 바로 라이브 됩니다. **JS 0줄(순수 HTML+CSS)**, 글자·표·링크·FAQ 아코디언(`<details>`) 모두 JS 없이 동작합니다.
+Python 표준 라이브러리만으로 `dist/` 정적 HTML을 생성하며, `dist/` 폴더를 그대로 Cloudflare Pages에 올리면 바로 라이브 됩니다. **글자·표·링크·FAQ 아코디언(`<details>`) 모두 JS 없이 동작**하고, 모션은 `assets/motion.css` + `assets/motion.js`(defer, 약 5KB 바닐라)의 **점진적 향상**으로만 얹습니다. JS가 꺼져 있으면 모든 블록이 `opacity: 1`로 그대로 보입니다. `prefers-reduced-motion: reduce`에서는 모션이 전부 꺼집니다.
+
+
+> **v2 업그레이드 (2026-12-27)** — `work/travel-affiliate-web-v2/` (v1 `work/travel-affiliate-web/`는 그대로 보존)
+> - **총 73 sitemap 페이지 + 404.html** (v1 52 → v2 73) · `verify.py` PASS
+> - **한/영 이중 언어 통합**: `/ko/`(국내 겨울·온천·호캉스 + 도쿄) · `/en/`(서울 + 한국 인바운드 예고) · 기존 `/en/seoul/` 24p · `/ko/tokyo/` 24p 유지
+> - **신규**: `/ko/korea/` 허브 + 테마 가이드 5편(`onsen`·`winter-ski`·`hotelcation`·`family`·`sunrise`) + `/stays/` 숙소 비교 카드 8곳(개별 `/stays/{slug}/`) + `/price-radar/`(주중 vs 주말 가격 레이더) + `/calendar/`(2026-12~2027-05 D-day 캘린더) + `/weekend/`(주말 추천) + `/disclosure/`·`/terms/` (`/affiliate-disclosure/` → `/disclosure/` 301) + `/rss.xml`
+> - **10초 비교 매트릭스**(부모님 온천 · 아이 동반 · 커플 프라이빗 · 가성비 10만 원대 · 역세권·뚜벅이)를 홈·`/ko/korea/`·`/ko/`·`/en/` 상단에 배치
+> - **다중 예약처 교차 버튼**: 링크프라이스 6곳 + **쿠팡 트래블 슬롯(준비 중, 비활성)** — 실측 결과는 `config/affiliates.json`의 `coupang_partners`에 기록
+> - **매일 유입 운영**: `DAILY_TRAFFIC_PLAN.md` (일일 가이드 1편 템플릿 + 주간 갱신 + 채널 훅 샘플 3종)
+> - **가짜 가격 0 · 허위 방문 후기 0**: 공개 확인된 값만 숫자로, 나머지는 `가격 확인 전 · 예약처 확인`
 
 ## 3줄 요약 (도메인 · 배포 · 제휴 ID)
 
@@ -12,7 +22,7 @@ Python 표준 라이브러리만으로 `dist/` 정적 HTML을 생성하며, `dis
 ## 폴더 구조
 
 ```
-travel-affiliate-web/
+travel-affiliate-web-v2/
 ├── build.py                 # 정적 사이트 생성기 (stdlib only) → dist/, site_architecture.md
 ├── verify.py                # QA 게이트 → verify_report.txt (exit 0/1)
 ├── qa_screenshots.py        # 로컬 서버 + Playwright 스크린샷 → previews/
@@ -20,10 +30,11 @@ travel-affiliate-web/
 ├── config/
 │   ├── site.json            # SITE_URL 단일 상수 · 브랜드 · 인증 placeholder
 │   └── affiliates.json      # LinkPrice A100709656 + 6개 승인 머천트 · disabled placeholder
-├── data/                    # 영역별 콘텐츠 JSON 18개 (도시별 8개 파일 + root + policies)
-├── assets/                  # styles.css · favicon.svg · og-cover.png
-├── dist/                    # 빌드 결과 (Cloudflare Pages 업로드 대상, 53 HTML)
-├── previews/                # 스크린샷 4종(+full) · screenshot_report.json · qa_extra/
+├── data/                    # v1 콘텐츠 JSON 18개 + korea.json (v2 국내 허브·숙소 8·가이드 5·레이더·캘린더·주말)
+├── assets/                  # styles.css · motion.css · motion.js · favicon.svg · og-cover.png
+├── dist/                    # 빌드 결과 (Cloudflare Pages 업로드 대상, 74 HTML + rss.xml)
+├── previews/                # v2 스크린샷(v2_home_desktop/mobile·v2_calendar·v2_radar 등) + full · screenshot_report.json
+├── DAILY_TRAFFIC_PLAN.md    # 매일 유입 운영 플랜 (일일 1편 템플릿 + 훅 샘플 3종)
 ├── site_architecture.md     # 8개 영역 × 전체 페이지 노드 · 내부링크 매트릭스 (자동 생성)
 └── verify_report.txt        # 최신 QA 결과
 ```
@@ -31,21 +42,22 @@ travel-affiliate-web/
 ## 빌드 · 검수
 
 ```bash
-cd work/travel-affiliate-web
-python3 build.py          # → dist/ (52 sitemap 페이지 + 404.html) / site_architecture.md
+cd work/travel-affiliate-web-v2
+python3 build.py          # → dist/ (73 sitemap 페이지 + 404.html + rss.xml) / site_architecture.md
 python3 verify.py         # 깨진 링크·JSON-LD·canonical·sitemap·제휴 버튼 검증 (PASS면 exit 0)
-python3 qa_screenshots.py # previews/home_desktop.png 등 4장 + full 캡처
+python3 qa_screenshots.py # previews/v2_home_desktop.png 등 v2 스크린샷 + full 캡처
 ```
 
 `qa_screenshots.py`는 `/workspace/.browserdeps`의 Chromium 의존성과 로컬 Chromium을 자동으로 찾습니다(다른 환경에서는 일반 Playwright 설치로 동작).
 
-## 페이지 구성 (총 52 sitemap 페이지 + 404)
+## 페이지 구성 (총 73 sitemap 페이지 + 404 · v2)
 
 | 도시(언어) | 01 개요 | 02 숙소 | 03 호텔 | 04 교통 | 05 투어 | 06 eSIM·머니 | 07 일정 | 08 출발 전 | 합계 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Seoul (English) `/en/seoul/` | 1 | 5 | 4 | 3 | 5 | 2 | 3 | 1 | **24** |
 | Tokyo (한국어) `/ko/tokyo/` | 1 | 5 | 4 | 3 | 5 | 2 | 3 | 1 | **24** |
-| 루트 + 정책 (`/` · `/about/` · `/affiliate-disclosure/` · `/privacy/`) | | | | | | | | | **4** |
+| 루트 + 정책 (`/` · `/about/` · `/disclosure/` · `/terms/` · `/privacy/`) | | | | | | | | | **5** |
+| v2 국내(한국어): `/ko/`·`/en/`·`/ko/korea/`·가이드 5·`/stays/`·숙소 8·`/price-radar/`·`/calendar/`·`/weekend/` | | | | | | | | | **20** |
 
 ## 제휴 링크 구조 (LinkPrice `A100709656`)
 

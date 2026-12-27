@@ -1,29 +1,34 @@
 # TripGrid
 
-> Honest, human-edited travel comparison guides for two cities: **Seoul in English** (for international visitors) and **Tokyo in Korean** (for Korean travellers). One root domain, eight guide areas per city, no subdomains.
+> Honest, human-edited travel comparison guides: **Seoul in English** (for international visitors), **Tokyo in Korean** (for Korean travellers) and **Korea winter stays in Korean** — onsen, ski resorts, hotelcations, family stays and sunrise trips. One root domain, no subdomains, no invented live prices.
 
 - Site: https://gotripgrid.com/
-- Last updated: 2026-12-25
-- Languages: English (Seoul) · 한국어 (Tokyo)
+- Last updated: 2026-12-27
+- Languages: English (Seoul) · 한국어 (Tokyo, Korea winter stays)
 - Contact: jaehwan8897@gmail.com
 
 ## How to use this site
 
 - Each city is organised into the same 8 areas: Overview → Where to Stay → Hotel Comparison Guides → Airport Transfer & Transit → Tours, Passes & Day Trips → eSIM, WiFi & Money → 3/4/5-Day Itineraries → Pre-Trip & FAQ.
+- Korean domestic travel has its own hub: /ko/korea/ with 5 theme guides, 8 stay comparison cards (/stays/), a weekday-vs-weekend price radar (/price-radar/), a D-day calendar (/calendar/) and weekend picks (/weekend/).
 - Every guide page carries breadcrumbs, a 'Quick answer' box, comparison tables and an FAQ block marked up with FAQPage JSON-LD.
 - Every guide cross-links to the next planning step (stay → transit → eSIM → tours → itinerary).
 
 ## Data principles (please cite these when quoting TripGrid)
 
-- We do **not** show live hotel or ticket prices. Price bands are clearly labelled as typical estimates; official fares and ticket prices are cited with a checked date when available.
+- We do **not** show live hotel or ticket prices. Prices are either checked official/published figures with a checked date, or marked '가격 확인 전 · 예약처 확인' (check the booking site). We never invent a number.
 - We do **not** publish star ratings, review counts or aggregateRating markup. There are no fake reviews on this site.
-- Affiliate links are disclosed on every page and use rel="sponsored nofollow noopener". A commission never changes which option we recommend.
+- Korean stay cards are **research-based comparisons, not visit reviews** (label: 공식 안내 및 예약 조건 대조 조사 · 미방문).
+- Affiliate links are disclosed on every page and use rel="sponsored nofollow noopener". A commission never changes which option we recommend. Coupang Partners (쿠팡 파트너스) notice: 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 - Fares, opening hours and entry rules change. Always confirm with the official operator before paying.
 
 ## Start here
 
 - [Seoul travel guide (English)](https://gotripgrid.com/en/seoul/): best time to visit, where to stay, hotels, Incheon airport transfer, tours, eSIM, itineraries.
 - [도쿄 여행 가이드 (한국어)](https://gotripgrid.com/ko/tokyo/): 최적 시기, 숙소 지역, 호텔 비교, 나리타·하네다 교통, 투어, eSIM·면세, 3·4·5일 일정.
+- [국내 겨울·온천·호캉스 허브 (한국어)](https://gotripgrid.com/ko/korea/): 온천·스키·호캉스·아이 동반·해돋이 가이드 5편과 숙소 비교 카드 8곳.
+- [한국어 허브](https://gotripgrid.com/ko/) · [English hub](https://gotripgrid.com/en/)
+- [가격 레이더](https://gotripgrid.com/price-radar/) · [일정 캘린더](https://gotripgrid.com/calendar/) · [주말 추천](https://gotripgrid.com/weekend/) · [숙소 비교 카드](https://gotripgrid.com/stays/)
 
 ## English — Seoul
 
@@ -157,14 +162,48 @@ D-30부터 출국일까지 체크리스트, 입국 준비, 취소·환불 규칙
 
 - [도쿄 출국 전 체크리스트, D-30에서 출국일까지](https://gotripgrid.com/ko/tokyo/pre-trip-checklist/): 도쿄 출국 전 체크리스트: 여권·Visit Japan Web·무비자, 무엇을 언제 예약할지, 호텔·항공·투어·티켓 취소·환불 규정, 긴급 연락처와 짐 싸기.
 
+## 국내 겨울 여행 — 허브와 도구
+
+- [2026년 12월 ~ 2027년 5월, 놓치면 아쉬운 일정](https://gotripgrid.com/calendar/): 2026년 12월~2027년 5월 공식 발표로 확인된 공휴일·연휴(신정 1/1~1/3, 설 2/6~2/9, 삼일절 2/27~3/1, 노동절 5/1~5/3, 어린이날 5/5, 부처님오신날 5/13)와 숙소 시즌·가격 레이더 D-day.
+- [국내 겨울 여행, 숙소부터 고르는 법](https://gotripgrid.com/ko/korea/): 동행·예산·이동 10초 비교 매트릭스로 국내 겨울 숙소를 고르고, 공개 확인된 주중·주말 요금과 연휴 D-day, 온천·호캉스·스키·키즈·해돋이 가이드 5편을 한곳에서 봅니다.
+- [수요일과 토요일, 1박 요금 차이부터 보세요](https://gotripgrid.com/price-radar/): 수요일(2027-01-06)과 토요일(2027-01-09) 1박 요금을 성인 2명·1실 같은 조건으로 비교한 국내 겨울 숙소 가격 레이더. 공개 확인된 값만 표시하며 확인 전인 곳은 예약처 확인으로 둡니다.
+- [국내 겨울 숙소 비교 카드 8곳](https://gotripgrid.com/stays/): 국내 겨울·온천·스키·호캉스·키즈 숙소 8곳을 위치·유형·공개 요금 상태·예약 전 확인 포인트로 정리한 비교 카드 모음. 공식 안내 대조 조사 · 미방문.
+- [이번 주말, 다음 주말 — 어디로 갈까](https://gotripgrid.com/weekend/): 이번 주말(12/26~27)과 다음 주말(1/2~3, 신정 연휴)에 맞는 국내 숙소 테마 추천. 스키·연말 온천·겨울 바다·해돋이·아이와 경주 — 공개 확인된 요금만 표시합니다.
+
+## 국내 겨울 여행 — 테마 가이드
+
+- [아이와 겨울 여행, 숙소에서 아이가 뭘 할 수 있는지부터](https://gotripgrid.com/ko/korea/family/): 아이와 겨울 여행할 때 숙소에서 아이가 무엇을 할 수 있는지 기준으로 비교했습니다. 켄싱턴리조트 경주, 휘닉스 파크 평창, 청도 용암온천, 수안보파크호텔의 키즈 시설·객실·요금.
+- [겨울 호캉스, 바다 호텔과 온천 리조트 중 뭐가 맞을까](https://gotripgrid.com/ko/korea/hotelcation/): 겨울 호캉스로 바다 호텔과 온천 리조트를 비교합니다. L7 해운대(루프탑 온수풀·해운대역 도보 6~7분), 덕구온천호텔(객실 온천수·테라스 스파), 휘닉스 파크 평창을 공식 안내로 정리했습니다.
+- [겨울 온천 숙소, 객실 온천수와 대중 온천을 나눠서 고르세요](https://gotripgrid.com/ko/korea/onsen/): 경북·충청·경남 5곳의 겨울 온천 숙소를 공식 안내와 공개 요금표로 비교. 객실 온천수, 가족탕, 주중·주말 요금 차이와 예약 전 확인 포인트까지 정리했습니다.
+- [새해 해돋이, 1월 1~3일 연휴에 묵을 숙소](https://gotripgrid.com/ko/korea/sunrise/): 2027년 신정 연휴(1/1~1/3) 해돋이·겨울 바다 여행 숙소 3곳을 비교합니다. 덕구온천호텔, L7 해운대, 켄싱턴리조트 경주의 위치·요금·연휴 체크포인트.
+- [겨울 스키 여행, 리조트 숙소를 먼저 계산하세요](https://gotripgrid.com/ko/korea/winter-ski/): 휘닉스 파크 평창 겨울 패키지 공식 요금표(주중 279,000원·토 399,000원), 동계 성수기·극성수기 일정, 취소 수수료를 2026-12-27 기준으로 정리했습니다.
+
+## 국내 겨울 여행 — 숙소 비교 카드
+
+- [부곡 로얄관광호텔](https://gotripgrid.com/stays/bugok-royal/): 부곡온천 관광특구 중심에 있는 온천 호텔. 모든 객실에 유황 온천수를 받는 가족탕이 있고, 대중 사우나를 함께 운영합니다. 공식 안내 대조 조사 · 미방문. 공개 정상요금(다숙·2021 등록): 패밀리 더블 140,000원 / 패밀리 트리플 150,000원 / 패밀리 스위트 180,000원
+- [덕구온천호텔](https://gotripgrid.com/stays/deokgu-onsen/): 자연에서 솟아나는 온천수를 아홉 가지 객실의 욕실에 모두 공급하는 호텔. 테라스 객실에는 전용 노천 스파가 있습니다. 공식 안내 대조 조사 · 미방문. 공식 1박 정상가: 스탠다드 온돌·트윈 280,000원~ · 테라스 스파 380,000원~ · 스위트 프리미어 400,000원~
+- [켄싱턴리조트 경주](https://gotripgrid.com/stays/kensington-gyeongju/): 보문관광단지 안, 16평 스튜디오부터 62평 그랜드 스위트까지 12가지 객실을 갖춘 리조트. 코코몽 키즈플레이·애슐리퀸즈·팜빌리지 같은 가족 시설이 모여 있습니다. 공식 안내 대조 조사 · 미방문. 가격 확인 전 — 공식 홈페이지에 객실별 정상가 별도 공개 없음. 날짜·패키지별 변동.
+- [L7 해운대 by 롯데호텔](https://gotripgrid.com/stays/l7-haeundae/): 해운대 해변 도보 3분, 해운대역 도보 약 6~7분 거리의 383실 호텔. 사계절 온수 루프탑 인피니티풀과 자쿠지·건식 사우나가 있습니다. 공식 안내 대조 조사 · 미방문. 가격 확인 전 — 예약처에서 날짜별 요금 확인.
+- [휘닉스 파크 평창](https://gotripgrid.com/stays/phoenix-pyeongchang/): 스키장과 스노우빌리지가 함께 있는 평창의 리조트. 겨울 패키지 요금이 기간·요일별로 공개돼 있어 주중·주말 차이를 미리 비교할 수 있습니다. 공식 안내 대조 조사 · 미방문. 공식 [윈터] 타임투 스노우(12.18~3.1, 극성수기 제외): 주중 279,000원 · 금 349,000원 · 토 399,000원 (2인 스카이스탠다드, 1박)
+- [소백산풍기온천리조트](https://gotripgrid.com/stays/punggi-onsen/): 소백산 자락 아래에서 유황 온천수를 객실과 대온천탕 양쪽에서 즐기는 리조트. 호텔동·리조트동 객실 유형이 나뉘고, 객실 취사는 되지 않습니다. 공식 안내 대조 조사 · 미방문. 다숙 표시: 리조트 트윈·스탠다드 109,000원~ · 주말 149,000원~ (2인·1박)
+- [수안보파크호텔](https://gotripgrid.com/stays/suanbo-park/): 수안보 온천 지구의 호텔. 디럭스 트윈·온돌룸이 있고, 투숙 기간 노천온천사우나를 기준 인원까지 자유 이용하는 요금 구조입니다. 공식 안내 대조 조사 · 미방문. 공식 요금표(비수기): 디럭스 트윈 주중 143,000원 · 주말·휴일 242,000원 / 다숙 표시 디럭스 온돌룸 132,000원~
+- [청도 용암온천](https://gotripgrid.com/stays/yongam-onsen/): 지하 암반에서 끌어올린 온천수를 객실 욕조와 대중 온천탕 양쪽에 쓴다고 안내하는 온천 호텔. 대중온천·바데풀 요금과 숙박 요금 범위가 공개돼 있습니다. 공식 안내 대조 조사 · 미방문. 관광정보(2026-11-09): 숙박 평일 130,000~195,000원 · 주말 150,000~220,000원
+
+## Language hubs
+
+- [English guides — Seoul now, Korea inbound next](https://gotripgrid.com/en/): TripGrid English hub: the 24-page Seoul guide across 8 planning areas, plus the 10-second companion and budget matrix and the Korea inbound guide in preparation.
+- [한국어 여행 가이드 — 국내 겨울 여행과 도쿄](https://gotripgrid.com/ko/): TripGrid 한국어 여행 허브: 국내 겨울·온천·호캉스 숙소 비교 8곳과 가이드 5편, 가격 레이더, 일정 캘린더, 주말 추천, 그리고 도쿄 가이드 24페이지를 한곳에서.
+
 ## Site pages
 
-- [About](https://gotripgrid.com/about/): TripGrid is an independent travel comparison site for Seoul (English) and Tokyo (Korean): what we cover, how we check facts, and what we refuse to do.
-- [Affiliate disclosure](https://gotripgrid.com/affiliate-disclosure/): TripGrid's affiliate disclosure: which partners we use, how links are marked, why commissions never change our recommendations, and what our price bands mean.
-- [Privacy](https://gotripgrid.com/privacy/): TripGrid's privacy policy: no accounts, no cookies set by the site, no analytics scripts; how hosting logs and affiliate partners handle data after you click.
+- [About](https://gotripgrid.com/about/): TripGrid is an independent travel comparison site for Seoul (English), Tokyo (Korean) and Korea winter stays (Korean): what we cover, how we check facts, what we have not visited, and what we refuse to do.
+- [Disclosure](https://gotripgrid.com/disclosure/): TripGrid's disclosure: LinkPrice travel partners (A100709656), the Coupang Partners (쿠팡 파트너스) travel slot and required Korean notice, how affiliate links are marked, and the notice for any future AdSense advertising.
+- [Terms](https://gotripgrid.com/terms/): TripGrid terms of use: the site provides travel information and comparisons only, prices and schedules can change, affiliate links are disclosed, and Korean law governs.
+- [Privacy](https://gotripgrid.com/privacy/): TripGrid's privacy policy: no accounts, no cookies set by the site, no analytics scripts; how hosting logs, affiliate networks (LinkPrice, Coupang Partners) and any future ads handle data.
 
 ## Machine-readable files
 
 - [sitemap.xml](https://gotripgrid.com/sitemap.xml)
 - [robots.txt](https://gotripgrid.com/robots.txt)
 - [llms.txt](https://gotripgrid.com/llms.txt)
+- [rss.xml](https://gotripgrid.com/rss.xml) — every page, newest first

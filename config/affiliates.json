@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "disclosure_url_path": "/affiliate-disclosure/",
+  "version": 3,
+  "disclosure_url_path": "/disclosure/",
   "note": "ACTIVE buttons use the site owner's approved LinkPrice account A100709656 (6 travel merchants verified with a live HTTP 302 tracking redirect). Disabled entries (enabled:false) are placeholders for not-yet-approved programs (booking, yeogi, hotels) and direct-partner candidates (trip, viator, getyourguide, airalo) — they render no buttons until enabled:true with real IDs. Never store real direct-partner IDs in a public repo.",
   "network": {
     "name": "LinkPrice",
@@ -192,6 +192,41 @@
       "templates": {
         "search": "https://www.yeogi.com/?aid={aid}"
       }
+    },
+    "coupang_travel": {
+      "name": "Coupang Travel",
+      "name_ko": "쿠팡 트래블",
+      "enabled": false,
+      "network": "coupang_partners",
+      "status": "slot ready — awaiting Partner short links (간편 링크) or Deeplink API keys. Verified 2026-12-27: a Coupang Partners short link (lptag) redirects to trip.coupang.com travel product pages; a hand-built AFFSDP pageKey link lands on www.coupang.com instead, so links must be generated inside Coupang Partners.",
+      "category": "Hotels, resorts, tickets & travel packages (domestic + overseas)",
+      "category_ko": "국내외 호텔·리조트·티켓·여행 패키지",
+      "host": "trip.coupang.com",
+      "domain": "trip.coupang.com",
+      "partner_id": "AF9948729",
+      "disclosure_ko": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "short_urls": {},
+      "target": "https://trip.coupang.com/tp/products/{product_id}",
+      "notes": "Do not enable with invented links. Fill short_urls from the owner's Coupang Partners console, then set enabled=true. Keep the Coupang Partners disclosure phrase visible next to every Coupang button."
     }
+  },
+  "disclosure_phrase_ko": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "coupang_partners": {
+    "name": "Coupang Partners (쿠팡 파트너스)",
+    "partner_id": "AF9948729",
+    "status": "slot ready — not active (Partner short links not generated yet)",
+    "checked_on": "2026-12-27",
+    "findings": [
+      "쿠팡 파트너스에 여행 카테고리가 열려 있음: 공개된 공식 여행 기획전 안내는 국내 호텔·리조트·펜션·풀빌라·캠핑·글램핑·워터파크·액티비티·테마파크·여행 패키지를 나열하고 '최저 3%부터' 수수료를 안내한다(2026년 기획전을 인용한 공개 글 2건, 2026-12-27 확인). 파트너스 Open API 상품 카테고리에도 국내여행(1025)·해외여행(1026)이 있다.",
+      "실측(2026-12-27): 공개된 쿠팡 파트너스 단축 링크 link.coupang.com/a/iX3hgJKSGa 가 HTTP 302로 trip.coupang.com/m/tp/products/30000011565506?...&lptag=AF2140601 로 이동함을 확인 — 쿠팡트래블 상품도 파트너스 링크(lptag)로 추적된다.",
+      "실측(2026-12-27): 손으로 조립한 link.coupang.com/re/AFFSDP?lptag=AF9948729&pageKey=30000011565506 는 trip.coupang.com 이 아니라 www.coupang.com/vp/products/30000011565506 으로 302 이동함 — 쿠팡트래블 상품 링크는 파트너스 사이트의 '간편 링크 만들기' 또는 딥링크 API에 trip.coupang.com 상품 URL을 넣어 생성해야 한다.",
+      "수수료율: 공식 기획전의 '최저 3%부터' 외에 카테고리·상품별 정확한 지급률은 파트너스 콘솔에서만 확인 가능(미확인). 블로그마다 1~2%·3~6%·8% 등으로 엇갈려 사용하지 않는다.",
+      "제외·조건(일반 쿠팡 파트너스 정책): 접속 시점부터 24시간 내 구매만 집계, 본인 링크 자가구매 제외, 취소·반품 시 실적 제외, 최종 승인 전에는 API 미제공. 여행 상품의 예약 취소·환불 시 수수료 처리 세부 규정은 미확인."
+    ],
+    "next_steps": [
+      "쿠팡 파트너스 로그인 → 링크 생성 → '간편 링크 만들기'에 trip.coupang.com 상품 URL을 넣어 단축 링크를 만든다(또는 Tools → 파트너스 API에서 Access/Secret Key 발급 후 딥링크 API 사용).",
+      "config/affiliates.json 의 partners.coupang_travel.short_urls 에 상품별 단축 링크를 넣고 enabled 를 true 로 바꾼 뒤 build.py 를 실행.",
+      "숙소 페이지·가격 레이더의 '쿠팡 트래블에서 보기' 버튼과 공정위 문구가 자동으로 열린다."
+    ]
   }
 }

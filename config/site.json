@@ -1,9 +1,9 @@
 {
   "site_url": "https://gotripgrid.com",
   "site_name": "TripGrid",
-  "site_tagline": "Honest travel comparisons for Seoul and Tokyo",
+  "site_tagline": "Honest travel comparisons — Seoul (EN) · Tokyo (KO) · Korea winter stays (KO)",
   "default_lang": "en",
-  "last_updated": "2026-12-25",
+  "last_updated": "2026-12-27",
   "organization_name": "TripGrid Editorial",
   "contact_email": "jaehwan8897@gmail.com",
   "verification": {
@@ -13,7 +13,8 @@
   },
   "notes": [
     "SITE_URL is the single source of truth. Replace it with your purchased domain and run `python3 build.py`.",
-    "canonical, og:url, sitemap.xml, robots.txt and llms.txt all rebuild from this value.",
-    "verification values are placeholders rendered as <meta> tags; paste the real codes from Google Search Console, Naver Search Advisor and Bing Webmaster Tools."
+    "canonical, og:url, rss.xml, sitemap.xml, robots.txt and llms.txt all rebuild from this value.",
+    "verification values are placeholders rendered as <meta> tags; paste the real codes from Google Search Console, Naver Search Advisor and Bing Webmaster Tools.",
+    "v2 (2026-12-27): added Korean domestic Korea hub, price radar, D-day calendar, weekend picks, /stays/ comparison cards, /ko/ and /en/ language hubs, /disclosure/ + /terms/, RSS feed, 10-second comparison matrix."
   ]
 }
