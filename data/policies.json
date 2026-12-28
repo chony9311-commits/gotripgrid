@@ -132,12 +132,12 @@
       "url": "/disclosure/",
       "nav_label": "Disclosure",
       "title": "Disclosure: Affiliate Links, Coupang Partners & Future Ads | TripGrid",
-      "description": "TripGrid's disclosure: LinkPrice travel partners (A100709656), the Coupang Partners (쿠팡 파트너스) travel slot and required Korean notice, how affiliate links are marked, and the notice for any future AdSense advertising.",
+      "description": "TripGrid's disclosure: LinkPrice travel partners (A100709656), Coupang Partners (쿠팡 파트너스 · AF9948729) Coupang Travel links and the required Korean notice, how affiliate links are marked, and the notice for any future AdSense advertising.",
       "eyebrow": "Disclosure · Affiliate & ads",
       "h1": "How we make money — in plain words",
-      "lede": "TripGrid is free to read. Some of the links you click are affiliate links, which means a booking partner may pay us a commission if you book — at no extra cost to you. This page covers our LinkPrice partners, the Coupang Partners slot and any future advertising.",
+      "lede": "TripGrid is free to read. Some of the links you click are affiliate links, which means a booking partner may pay us a commission if you book — at no extra cost to you. This page covers our LinkPrice partners, our active Coupang Partners (쿠팡 트래블) links and any future advertising.",
       "reading_min": 4,
-      "updated": "2026-12-27",
+      "updated": "2026-12-28",
       "sections": [
         {
           "t": "callout",
@@ -198,7 +198,7 @@
         {
           "t": "h2",
           "id": "coupang",
-          "x": "Coupang Partners (쿠팡 파트너스) — travel slot"
+          "x": "Coupang Partners (쿠팡 파트너스) — Coupang Travel (active)"
         },
         {
           "t": "callout",
@@ -208,15 +208,15 @@
         },
         {
           "t": "p",
-          "x": "TripGrid has a **Coupang Travel (쿠팡 트래블)** slot in config/affiliates.json tied to the owner's Coupang Partners account (AF9948729). What we verified on **2026-12-27**: a Coupang Partners short link (`link.coupang.com/a/…`, carrying an `lptag` tag) redirects with HTTP 302 to `trip.coupang.com/...` travel product pages — so Coupang Travel products are tracked through Coupang Partners. A hand-built `link.coupang.com/re/AFFSDP?lptag=…&pageKey=…` link instead lands on `www.coupang.com` (not `trip.coupang.com`), so travel links must be generated inside Coupang Partners ('간편 링크 만들기' or the Deeplink API)."
+          "x": "TripGrid links to **Coupang Travel (쿠팡 트래블)** through the owner's Coupang Partners account (**AF9948729**). On **2026-12-28** the Deeplink API (POST /v2/providers/affiliate_open_api/apis/openapi/v1/deeplink) was verified — HTTP 200, rCode 0, lptag=AF9948729 — and short links of the form `link.coupang.com/a/…` that redirect to `trip.coupang.com` are live in the cross-booking boxes: Korea winter hub, stay cards, price radar, calendar, weekend picks and the travel tools."
         },
         {
           "t": "ul",
           "items": [
-            "**Status**: slot ready, **not active yet** — the owner has not generated partner short links for specific travel products. No Coupang button is rendered until `enabled: true` with real short links.",
-            "**Commission**: the official travel promotion we reviewed advertises commissions 'from 3%' (최저 3%부터). Exact category/product rates are only visible in the Coupang Partners console — we do not quote unverified rates.",
+            "**Status**: active — home short link `https://link.coupang.com/a/jQpIBk5iZp` (trip.coupang.com) plus product short links issued through the Coupang Partners Deeplink API. API keys are kept only in the owner's vault and never written to files, code or logs.",
+            "**Commission**: the official travel promotion advertises commissions 'from 3%' (최저 3%부터). Exact category/product rates are only visible in the Coupang Partners console — we do not quote unverified rates.",
             "**Conditions (general Coupang Partners policy)**: purchases within 24 hours of the click, self-purchases excluded, cancelled/returned orders excluded. Travel-specific cancellation rules are **미확인 (unconfirmed)**.",
-            "**Notice**: wherever a Coupang Partners link appears, the Korean notice above is displayed next to it."
+            "**Notice**: wherever a Coupang Partners link appears, the Korean notice above is displayed right next to it."
           ]
         },
         {
@@ -283,7 +283,7 @@
         },
         {
           "q": "Is Coupang Travel live on TripGrid now?",
-          "a": "Not yet. The Coupang Partners slot is prepared and disclosed, but buttons appear only after the owner generates real partner short links. Until then the page shows a '준비 중' note."
+          "a": "Yes. Coupang Travel buttons (Coupang Partners, lptag AF9948729) are live in the cross-booking boxes, each with the required Korean notice right beside it. LinkPrice partners (6 merchants) remain alongside them."
         },
         {
           "q": "Does TripGrid show Google AdSense ads?",

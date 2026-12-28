@@ -36,12 +36,64 @@ SITE_NAME = SITE["site_name"]
 LAST_UPDATED = SITE["last_updated"]
 AS_OF = KOREA.get("as_of", LAST_UPDATED)
 
-V2_ARTICLE_KINDS = ("korea_hub", "korea_guide", "stay_index", "stay", "tool", "lang_hub")
+V2_ARTICLE_KINDS = ("korea_hub", "korea_guide", "stay_index", "stay", "tool", "lang_hub", "tool_hub")
 STAYS_BY_SLUG = {s["slug"]: s for s in KOREA["stays"]}
 GUIDES_BY_KEY = {g["key"]: g for g in KOREA["guides"]}
 V2_GUIDES = KOREA["guides"]
 V2_STAYS = KOREA["stays"]
 V2_PAGES = KOREA["pages"]
+
+# --------------------------------------------------------------------------
+# v3: real photos (Pexels, assets/images/sources.json) + tools data
+# --------------------------------------------------------------------------
+TOOLS = json.loads((DATA_DIR / "tools.json").read_text("utf-8"))
+DESTINATIONS = TOOLS["destinations"]
+DEST_BY_ID = {d["id"]: d for d in DESTINATIONS}
+IMAGE_META = json.loads((ASSETS_DIR / "images" / "sources.json").read_text("utf-8"))
+IMAGES = {im["id"]: im for im in IMAGE_META["images"]}
+
+STAY_IMAGES = {s["slug"]: f"stay-{s['slug']}" for s in KOREA["stays"]}
+GUIDE_IMAGES = {
+    "/ko/korea/onsen/": "guide-onsen",
+    "/ko/korea/winter-ski/": "guide-winter-ski",
+    "/ko/korea/hotelcation/": "guide-hotelcation",
+    "/ko/korea/family/": "guide-family",
+    "/ko/korea/sunrise/": "guide-sunrise",
+}
+HUB_IMAGES = {
+    "/en/": "hero-en",
+    "/ko/": "hero-ko",
+    "/en/seoul/": "hero-seoul",
+    "/ko/tokyo/": "hero-tokyo",
+    "/ko/korea/": "hero-korea",
+    "/stays/": "hero-stays",
+    "/price-radar/": "hero-radar",
+    "/calendar/": "hero-calendar",
+    "/weekend/": "hero-weekend",
+    "/ko/tools/": "hero-atlas",
+    "/ko/tools/atlas/": "hero-atlas",
+    "/ko/tools/calculators/": "hero-calculators",
+    "/ko/tools/packing/": "hero-packing",
+}
+TOOL_CARDS = [
+    {"url": "/ko/tools/atlas/", "img": "hero-atlas", "eyebrow": "3초 비교표", "title": "16개국 전압·콘센트·입국허가·수질",
+     "x": "한국 2구 그대로 꽂힘? 사전 전자입국 필수? 수돗물 마셔도 됨? — 진짜 궁금한 질문으로 바로 거르는 비교표.", "cta": "비교표 열기"},
+    {"url": "/ko/tools/calculators/", "img": "hero-calculators", "eyebrow": "계산기 4종", "title": "보조배터리 Wh · 액체 100ml · 여권 · 경비",
+     "x": "숫자만 넣으면 즉시 통과/주의/반입불가 판정, 해야 할 일 한 줄, 결과 복사까지.", "cta": "계산기 열기"},
+    {"url": "/ko/tools/packing/", "img": "hero-packing", "eyebrow": "짐 싸기 체크리스트", "title": "일본·유럽·동남아·국내 겨울 체크리스트",
+     "x": "체크하면 이 브라우저에 자동 저장. 미완료만 보기·진행률 바·규정 항목 공식 출처 패널.", "cta": "체크리스트 열기"},
+]
+
+DEST_FILTERS = {
+    "region": {"label": "권역", "values": [("전체", "전체")] + [(r, r) for r in TOOLS["atlas"]["regions"]]},
+    "flight": {"label": "비행시간", "values": [("전체", "전체"), ("4h", "4시간 이내"), ("8h", "8시간 이내"), ("far", "8시간 이상")]},
+    "visa": {"label": "입국허가", "values": [("전체", "전체"), ("free", "무비자만")]},
+    "preauth": {"label": "사전 전자입국", "values": [("전체", "전체"), ("yes", "필수(ETA·ESTA·eTA)"), ("no", "불필요")]},
+    "krfit": {"label": "한국 2구 그대로 꽂힘?", "values": [("전체", "전체"), ("yes", "그대로 꽂힘"), ("partial", "일부 호환"), ("no", "변환 플러그 필요")]},
+    "water": {"label": "수돗물 마셔도 됨?", "values": [("전체", "전체"), ("yes", "마셔도 됨"), ("no", "직접 음용 비권장")]},
+    "budget": {"label": "예산", "values": [("전체", "전체"), ("저", "저렴"), ("중", "중간"), ("고", "높음")]},
+    "season": {"label": "추천 시즌", "values": [("전체", "전체"), ("겨울", "겨울"), ("봄·가을", "봄·가을"), ("여름", "여름"), ("연중", "연중")]},
+}
 
 from datetime import date as _date, timezone as _timezone
 from email.utils import format_datetime as _format_datetime
@@ -100,6 +152,46 @@ def attr(s) -> str:
     return html.escape(str(s), quote=True)
 
 
+def img_alt(im_id: str, lang: str = "ko", alt: str | None = None) -> str:
+    if alt:
+        return alt
+    im = IMAGES[im_id]
+    if lang == "en":
+        return im.get("alt_en") or im["alt"]
+    return im["alt"]
+
+
+def photo_img(im_id: str, lang: str = "ko", cls: str = "", eager: bool = False, alt: str | None = None) -> str:
+    """Real photo tag from assets/images/sources.json. Hero images are eager, everything else lazy."""
+    im = IMAGES[im_id]
+    loading = "eager" if eager else "lazy"
+    fp = ' fetchpriority="high"' if eager else ""
+    cls_attr = f' class="{attr(cls)}"' if cls else ""
+    return (
+        f'<img src="/assets/images/{im["file"]}" alt="{attr(img_alt(im_id, lang, alt))}" '
+        f'width="{im["width"]}" height="{im["height"]}" loading="{loading}" decoding="async"{fp}{cls_attr}>'
+    )
+
+
+def photo_credit(im_id: str, lang: str = "ko") -> str:
+    im = IMAGES[im_id]
+    txt = ("Photo: Pexels · " if lang == "en" else "사진: Pexels · ") + im["author"]
+    if im.get("illustrative"):
+        txt += " · Atmosphere photo (not the property)" if lang == "en" else " · 분위기 예시 · 실제 숙소 사진 아님"
+    return txt
+
+
+def illustrative_tag(lang: str = "ko") -> str:
+    if lang == "en":
+        return '<span class="img-tag">Atmosphere photo</span>'
+    return '<span class="img-tag">분위기 예시 · 실제 숙소 사진 아님</span>'
+
+
+def card_media(im_id: str, lang: str = "ko", cls: str = "card-img") -> str:
+    tag = illustrative_tag(lang) if IMAGES[im_id].get("illustrative") else ""
+    return f'<span class="{cls}">{photo_img(im_id, lang)}{tag}</span>'
+
+
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
 ITAL_RE = re.compile(r"(?<!\*)\*([^*\n]+)\*(?!\*)")
@@ -155,6 +247,13 @@ def resolve_aff(partner: str, query: str) -> str:
         raise SystemExit(f"[build] unknown partner: {partner}")
     if not p.get("enabled", False):
         raise SystemExit(f"[build] partner '{partner}' is disabled (placeholder) — use an enabled LinkPrice partner")
+    if p.get("network") == "coupang_partners":
+        su = p.get("short_urls") or {}
+        key = (str(query) or "").strip()
+        url = su.get(key) or su.get("home") or p.get("default_short_url")
+        if not url or not url.startswith("https://link.coupang.com/a/"):
+            raise SystemExit("[build] coupang_travel enabled but no valid link.coupang.com/a/ short link")
+        return url
     if p.get("network") == "linkprice":
         net = AFF["network"]
         target = p["target"].format(query=quote(str(query), safe=""))
@@ -174,7 +273,7 @@ def resolve_aff(partner: str, query: str) -> str:
 
 AREA_FILES = sorted(
     p for p in DATA_DIR.glob("*.json")
-    if p.name not in ("root.json", "policies.json", "korea.json")
+    if p.name not in ("root.json", "policies.json", "korea.json", "tools.json")
 )
 
 
@@ -381,7 +480,9 @@ def topbar_html(lang: str, current_city: str | None) -> str:
         '<div class="topbar"><div class="wrap topbar-in">'
         f'<span class="topbar-note">{esc(t["topbar"])}</span>'
         '<nav class="topbar-links" aria-label="Utility">'
-        f'<a href="/disclosure/">{esc(t["how_we_make"])}</a>'
+        f'<a href="/disclosure/" class="topbar-hide-sm">{esc(t["how_we_make"])}</a>'
+        '<span class="sep topbar-hide-sm" aria-hidden="true">·</span>'
+        f'<a href="/weekend/">주말어때</a>'
         '<span class="sep" aria-hidden="true">·</span>'
         f'<a href="/ko/korea/">국내 여행</a>'
         '<span class="sep" aria-hidden="true">·</span>'
@@ -408,12 +509,13 @@ def header_html(city: dict | None, kind: str, current_url: str | None = None) ->
     radar_cur = nav_cls("/price-radar/")
     cal_cur = nav_cls("/calendar/")
     wk_cur = nav_cls("/weekend/")
+    tools_cur = nav_cls("/ko/tools/")
     if lang == "ko":
-        labels = ("서울", "도쿄", "국내 여행", "가격 레이더", "일정 캘린더", "주말 추천", "소개")
+        labels = ("서울", "도쿄", "국내 여행", "가격 레이더", "일정 캘린더", "주말 추천", "여행 도구", "소개")
         cta_url = "/ko/korea/"
         cta_label = "국내 겨울 여행 보기"
     else:
-        labels = ("Seoul", "Tokyo", "Korea", "Price radar", "Calendar", "Weekend", "About")
+        labels = ("Seoul", "Tokyo", "Korea", "Price radar", "Calendar", "Weekend", "Travel tools", "About")
         cta_url = "/en/seoul/"
         cta_label = "Open the Seoul guide"
     return (
@@ -426,7 +528,8 @@ def header_html(city: dict | None, kind: str, current_url: str | None = None) ->
         f'<a href="/price-radar/" class="{radar_cur.strip()}">{esc(labels[3])}</a>'
         f'<a href="/calendar/" class="{cal_cur.strip()}">{esc(labels[4])}</a>'
         f'<a href="/weekend/" class="{wk_cur.strip()}">{esc(labels[5])}</a>'
-        f'<a href="/about/" class="{about_cur.strip()}">{esc(labels[6])}</a>'
+        f'<a href="/ko/tools/" class="{tools_cur.strip()}">{esc(labels[6])}</a>'
+        f'<a href="/about/" class="{about_cur.strip()}">{esc(labels[7])}</a>'
         "</nav>"
         f'<a class="header-cta" href="{cta_url}">{esc(cta_label)} <span aria-hidden="true">→</span></a>'
         "</div></header>"
@@ -493,16 +596,18 @@ def footer_html(cities: dict, lang: str) -> str:
         )
 
     korea_links = [
+        ("/weekend/", "OFF DAY. 주말어때 픽"),
         ("/ko/korea/", "국내 겨울·온천 허브"),
+        ("/ko/tools/", "여행 도구 3초 비교"),
+        ("/ko/tools/atlas/", "16개국 전압·입국 표"),
+        ("/ko/tools/calculators/", "기내반입·액체·여권 계산기"),
+        ("/ko/tools/packing/", "짐 싸기 체크리스트"),
         ("/price-radar/", "가격 레이더"),
         ("/calendar/", "일정 캘린더"),
-        ("/weekend/", "주말 추천"),
         ("/stays/", "숙소 비교 카드"),
         ("/ko/korea/onsen/", "온천 숙소 비교"),
         ("/ko/korea/winter-ski/", "스키 리조트 숙소"),
         ("/ko/korea/hotelcation/", "겨울 호캉스"),
-        ("/ko/korea/family/", "아이 동반 숙소"),
-        ("/ko/korea/sunrise/", "해돋이·겨울 바다"),
     ]
     korea_col = (
         '<div class="footer-col footer-col--korea"><h4>한국 · Korea</h4><ul>'
@@ -586,6 +691,7 @@ def staycards_html(b: dict) -> str:
         tags = "".join(f'<span class="stay-tag">{esc(t)}</span>' for t in s.get("tags", []))
         cards.append(
             f'<a class="stay-card" href="/stays/{s["slug"]}/">'
+            f'{card_media(STAY_IMAGES[s["slug"]], "en" if False else "ko", "stay-card-img")}'
             f'<span class="stay-card-top"><span class="stay-badge">{esc(s["badge"])}</span>'
             f'<span class="stay-region">{esc(s["region"])} · {esc(s["type"])}</span></span>'
             f'<h3 class="stay-card-name">{esc(s["name"])}</h3>'
@@ -599,23 +705,37 @@ def staycards_html(b: dict) -> str:
     return f'<div class="stay-grid">{"".join(cards)}</div>{cap}'
 
 
-def coupang_pending_html(lang: str = "ko") -> str:
+def coupang_button_html(lang: str = "ko") -> str:
+    """Coupang Travel button (enabled 2026-12-28) or the pending note when disabled."""
+    p = AFF["partners"].get("coupang_travel", {})
     cp = AFF.get("coupang_partners", {})
-    phrase = cp.get("disclosure_ko") or AFF.get("disclosure_phrase_ko", "")
-    if lang == "en":
+    phrase = p.get("disclosure_ko") or cp.get("disclosure_ko") or AFF.get("disclosure_phrase_ko", "")
+    if not p.get("enabled"):
+        if lang == "en":
+            return (
+                '<div class="aff-pending" role="note">'
+                '<span class="aff-pending-kicker">쿠팡 트래블 · Coupang Partners</span>'
+                '<span class="aff-pending-title">Slot ready — button opens after partner links are issued</span>'
+                f'<span class="aff-pending-note">{esc(phrase)}</span></div>'
+            )
         return (
             '<div class="aff-pending" role="note">'
-            '<span class="aff-pending-kicker">쿠팡 트래블 · Coupang Partners</span>'
-            '<span class="aff-pending-title">Slot ready — button opens after partner links are issued</span>'
-            '<span class="aff-pending-note">Coupang Travel products are tracked through Coupang Partners (verified 2026-12-27), but no partner short link has been issued yet, so no button is shown. '
-            f'{esc(phrase)}</span></div>'
+            '<span class="aff-pending-kicker">쿠팡 트래블 · 쿠팡 파트너스</span>'
+            '<span class="aff-pending-title">파트너스 링크 발급 후 열립니다</span>'
+            f'<span class="aff-pending-note">{esc(phrase)}</span></div>'
         )
+    url = resolve_aff("coupang_travel", "home")
+    label = "쿠팡 트래블에서 보기" if lang == "ko" else "Open Coupang Travel"
+    kicker = "쿠팡 파트너스 · 쿠팡 트래블 (AF9948729)" if lang == "ko" else "Coupang Partners · Coupang Travel (AF9948729)"
+    tag = L[lang]["ad_tag"]
     return (
-        '<div class="aff-pending" role="note">'
-        '<span class="aff-pending-kicker">쿠팡 트래블 · 쿠팡 파트너스</span>'
-        '<span class="aff-pending-title">파트너스 링크 발급 후 열립니다 (준비 중)</span>'
-        '<span class="aff-pending-note">쿠팡 파트너스 여행 카테고리 슬롯은 준비됐지만 아직 전용 단축 링크가 없어 버튼을 표시하지 않습니다. '
-        f'{esc(phrase)}</span></div>'
+        f'<div class="aff-solo aff-solo--coupang">'
+        f'<span class="ad-tag">{esc(tag)}</span>'
+        f'<div class="aff-btn-wrap"><a class="btn-aff btn-aff--coupang" href="{attr(url)}" target="_blank" rel="sponsored nofollow noopener">'
+        f'<span class="btn-aff-body"><span class="btn-aff-kicker">{esc(kicker)}</span>'
+        f'<span class="btn-aff-label">{esc(label)}</span></span>'
+        f'<span class="btn-aff-go" aria-hidden="true">↗</span></a></div>'
+        f'<span class="aff-note coupang-notice">{esc(phrase)}</span></div>'
     )
 
 
@@ -625,6 +745,7 @@ def crossbook_html(b: dict, lang: str) -> str:
     btns = "".join(
         aff_btn(p, query, b.get("label") or ("예약처에서 확인" if lang == "ko" else "Check live rates"), None, "", lang=lang, with_tag=False)
         for p in partners
+        if p != "coupang_travel"
     )
     eyebrow = b.get("eyebrow") or ("예약처 교차 비교" if lang == "ko" else "Cross-booking")
     note = b.get("note") or (
@@ -639,7 +760,7 @@ def crossbook_html(b: dict, lang: str) -> str:
         f'<h3 class="affbox-title">{inline(b.get("title", ""))}</h3>'
         + (f'<p class="affbox-text">{inline(b["x"])}</p>' if b.get("x") else "")
         + '</div>'
-        + f'<div class="aff-grid">{btns}{coupang_pending_html(lang)}</div>'
+        + f'<div class="aff-grid">{btns}{coupang_button_html(lang)}</div>'
         + f'<span class="aff-note">광고/제휴 링크 · {esc(note)}</span></div>'
     )
 
@@ -659,6 +780,7 @@ def radar_html(b: dict, lang: str = "ko") -> str:
             saving = f'<span class="radar-saving radar-saving--same" data-tween>{esc(it["saving_text"])}</span>'
         cards.append(
             f'<a class="radar-card radar-card--{st}" href="/stays/{it["slug"]}/">'
+            f'{card_media(STAY_IMAGES[it["slug"]], "ko", "radar-img")}'
             f'<span class="radar-top"><span class="radar-region">{esc(it["region"])}</span>'
             f'<span class="radar-status radar-status--{st}">{esc(it["status_text"])}</span></span>'
             f'<h3 class="radar-name">{esc(it["name"])}</h3>'
@@ -789,6 +911,7 @@ def weekendpicks_html(b: dict) -> str:
         for pk in wk["picks"]:
             cards.append(
                 f'<a class="weekend-card" href="/stays/{pk["slug"]}/">'
+                f'{card_media(STAY_IMAGES[pk["slug"]], "ko", "weekend-img")}'
                 f'<span class="weekend-theme">{esc(pk["theme"])} · {esc(pk["region"])}</span>'
                 f'<h3 class="weekend-title">{esc(pk["title"])}</h3>'
                 f'<span class="weekend-why">{esc(pk["why"])}</span>'
@@ -862,6 +985,245 @@ def sources_html(b: dict) -> str:
     )
 
 
+def dest_attrs(d: dict) -> str:
+    kw = (d["name_ko"] + " " + d["name_en"] + " " + d["region"] + " " + d["visa"] + " " + d["season_txt"] + " " + d["plug"] + " " + d["kr_fit_txt"]).lower()
+    return (
+        f'data-region="{attr(d["region"])}" data-flight="{d["flight_h"]}" '
+        f'data-visa-free="{1 if d["visa_free"] else 0}" data-preauth="{1 if d["preauth"] else 0}" '
+        f'data-krfit="{d["kr_fit"]}" data-water="{1 if d["water_ok"] else 0}" '
+        f'data-budget="{attr(d["budget"])}" data-seasons="{attr(",".join(d["seasons"]))}" data-keywords="{attr(kw)}"'
+    )
+
+
+def filter_widget_html(groups: list[str], scope: str, total: int, lang: str = "ko") -> str:
+    rows = []
+    for g in groups:
+        f = DEST_FILTERS[g]
+        chips = "".join(
+            f'<button type="button" class="chip{" is-active" if val == "전체" else ""}" data-filter-key="{g}" data-filter-val="{attr(val)}" aria-pressed="{"true" if val == "전체" else "false"}">{esc(label)}</button>'
+            for val, label in f["values"]
+        )
+        rows.append(
+            f'<div class="filter-row"><span class="filter-label">{esc(f["label"])}</span>'
+            f'<div class="chips" role="group" aria-label="{attr(f["label"])}">{chips}</div></div>'
+        )
+    count_label = f'<b data-filter-count>{total}</b>개국 표시' if lang == "ko" else f'<b data-filter-count>{total}</b> countries shown'
+    return (
+        f'<div class="filterbar" data-filter-widget="{scope}">{"".join(rows)}'
+        f'<div class="filter-foot"><p class="filter-count" aria-live="polite">{count_label}</p>'
+        f'<button type="button" class="filter-reset" data-filter-reset>필터 초기화</button></div></div>'
+    )
+
+
+def destfilter_html(b: dict, lang: str = "ko") -> str:
+    groups = b.get("groups") or ["region", "flight", "visa", "budget", "season"]
+    cards = []
+    for d in DESTINATIONS:
+        cards.append(
+            f'<article class="dest-card" data-dest-card {dest_attrs(d)}>'
+            f'<div class="dest-head"><span class="dest-flag" aria-hidden="true">{d["flag"]}</span><div>'
+            f'<h3 class="dest-name">{esc(d["name_ko"])} <small>{esc(d["name_en"])}</small></h3>'
+            f'<span class="dest-region">{esc(d["region"])} · {esc(d["flight_txt"])}</span></div></div>'
+            f'<dl class="dest-facts">'
+            f'<div><dt>입국허가</dt><dd>{esc(d["visa"])}</dd></div>'
+            f'<div><dt>전압·콘센트</dt><dd>{esc(d["freq_txt"])} · {esc(d["plug"])} — {esc(d["kr_fit_txt"])}</dd></div>'
+            f'<div><dt>예산</dt><dd>{esc(d["budget"])} · {esc(d["budget_txt"])}</dd></div>'
+            f'<div><dt>추천 시즌</dt><dd>{esc(d["season_txt"])}</dd></div>'
+            f'</dl>'
+            f'<a class="dest-link" href="/ko/tools/atlas/#atlas-{d["id"]}">전체 비교표에서 보기 <span aria-hidden="true">→</span></a>'
+            f'</article>'
+        )
+    return (
+        f'<div class="destfilter" data-filter-scope="dest">{filter_widget_html(groups, "dest", len(DESTINATIONS), lang)}'
+        f'<div class="dest-grid" data-filter-cards="dest">{"".join(cards)}</div>'
+        '<p class="filter-empty" data-filter-empty hidden>조건에 맞는 나라가 없어요 — 필터를 하나씩 풀어 보세요.</p></div>'
+    )
+
+
+def atlas_html(b: dict, lang: str = "ko") -> str:
+    groups = b.get("groups") or ["krfit", "preauth", "water", "region", "flight"]
+    rows = []
+    cards = []
+    for d in DESTINATIONS:
+        attrs = dest_attrs(d)
+        kr_cls = {"yes": "ok", "partial": "warn", "no": "no"}[d["kr_fit"]]
+        wt_cls = "ok" if d["water_ok"] else "warn"
+        pre_txt = "필수" if d["preauth"] else "불필요"
+        rows.append(
+            f'<tr data-atlas-row {attrs}>'
+            f'<th scope="row"><span class="atlas-flag" aria-hidden="true">{d["flag"]}</span>{esc(d["name_ko"])} <small>{esc(d["name_en"])}</small></th>'
+            f'<td>{esc(d["region"])}</td>'
+            f'<td><span class="yn yn--{kr_cls}">{esc(d["kr_fit_txt"])}</span></td>'
+            f'<td>{pre_txt}</td><td><span class="yn yn--{wt_cls}">{esc(d["water_txt"])}</span></td>'
+            f'<td>{esc(d["freq_txt"])}</td><td>{esc(d["plug"])}</td><td>{esc(d["visa"])}</td>'
+            f'<td>{esc(d["tip"])}</td><td>{esc(d["pay"])}</td>'
+            f'</tr>'
+        )
+        cards.append(
+            f'<article class="atlas-card" id="atlas-{d["id"]}" data-atlas-card {attrs}>'
+            f'<header class="atlas-card-head"><span class="dest-flag" aria-hidden="true">{d["flag"]}</span><div>'
+            f'<h3>{esc(d["name_ko"])} <small>{esc(d["name_en"])}</small></h3>'
+            f'<span class="dest-region">{esc(d["region"])} · {esc(d["flight_txt"])}</span></div></header>'
+            f'<dl class="atlas-dl">'
+            f'<div><dt>한국 2구 그대로?</dt><dd><span class="yn yn--{kr_cls}">{esc(d["kr_fit_txt"])}</span></dd></div>'
+            f'<div><dt>전압·주파수</dt><dd>{esc(d["freq_txt"])}</dd></div>'
+            f'<div><dt>콘센트</dt><dd>{esc(d["plug"])}</dd></div>'
+            f'<div><dt>입국허가</dt><dd>{esc(d["visa"])}</dd></div>'
+            f'<div><dt>사전 전자입국</dt><dd>{pre_txt}</dd></div>'
+            f'<div><dt>수돗물</dt><dd><span class="yn yn--{wt_cls}">{esc(d["water_txt"])}</span></dd></div>'
+            f'<div><dt>팁</dt><dd>{esc(d["tip"])}</dd></div>'
+            f'<div><dt>결제·교통</dt><dd>{esc(d["pay"])}</dd></div>'
+            f'<div><dt>예산</dt><dd>{esc(d["budget"])} · {esc(d["budget_txt"])}</dd></div>'
+            f'</dl><p class="atlas-note">{esc(d["note"])}</p></article>'
+        )
+    widget = filter_widget_html(groups, "atlas", len(DESTINATIONS), lang)
+    return (
+        f'<div class="atlas" data-filter-scope="atlas">'
+        '<div class="atlas-search"><label class="field"><span>국가·도시·키워드 검색</span>'
+        '<input type="search" data-atlas-search placeholder="예: 일본, 유럽, 무비자, G형" aria-label="국가 검색" autocomplete="off"></label></div>'
+        f'{widget}'
+        '<div class="atlas-table-wrap"><div class="table-scroll"><table class="atlas-table"><thead><tr>'
+        '<th>국가</th><th>권역</th><th>한국 2구 그대로?</th><th>사전 전자입국</th><th>수돗물 마셔도?</th>'
+        '<th>전압·주파수</th><th>콘센트</th><th>입국허가</th><th>팁</th><th>결제·교통</th>'
+        f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div></div>'
+        f'<div class="atlas-cards" data-atlas-cards>{"".join(cards)}</div>'
+        '<p class="filter-empty" data-filter-empty hidden>조건에 맞는 나라가 없어요 — 검색어나 필터를 바꿔 보세요.</p>'
+        '</div>'
+    )
+
+
+def calculators_html(lang: str = "ko") -> str:
+    def card(cid, num, title, sub, fields, out_idle, action, formula):
+        dis = " disabled" if False else ""
+        return (
+            f'<section class="calc-card" id="{cid}" data-calc="{cid}">'
+            f'<header class="calc-head"><span class="calc-num">{num}</span><div><h3>{title}</h3><p>{sub}</p></div></header>'
+            f'<div class="calc-fields">{fields}</div>'
+            f'<div class="calc-out" data-out="{cid}" aria-live="polite">'
+            f'<span class="calc-verdict calc-verdict--idle">{out_idle}</span>'
+            f'<p class="calc-detail">{formula}</p>'
+            f'<p class="calc-action">{action}</p></div>'
+            f'<div class="calc-foot"><button type="button" class="calc-copy" data-copy="{cid}">결과 복사</button>'
+            f'<span class="calc-copy-state" data-copy-state aria-live="polite"></span></div>'
+            f'</section>'
+        )
+
+    power_fields = (
+        '<label class="field"><span>보조배터리 용량 (mAh)</span><input type="number" inputmode="numeric" min="0" step="500" placeholder="예: 20000" data-in="mah" id="pb-mah"></label>'
+        '<label class="field"><span>공칭 전압 (V)</span><select data-in="volt" id="pb-volt">'
+        '<option value="3.7" selected>3.7V (리튬이온)</option><option value="3.85">3.85V</option><option value="5">5V (표기 기준)</option><option value="custom">직접 입력</option></select></label>'
+        '<label class="field" data-custom="volt" hidden><span>전압 직접 입력 (V)</span><input type="number" inputmode="decimal" min="0" step="0.1" placeholder="예: 3.7" data-in="volt-custom" id="pb-volt-custom"></label>'
+    )
+    liquid_fields = (
+        '<label class="field"><span>용기 1개 용량 (ml)</span><input type="number" inputmode="decimal" min="0" step="10" placeholder="예: 120" data-in="ml" id="lq-ml"></label>'
+        '<label class="field"><span>용기 개수</span><input type="number" inputmode="numeric" min="1" step="1" value="1" data-in="count" id="lq-count"></label>'
+    )
+    passport_fields = (
+        '<label class="field"><span>출국일</span><input type="date" data-in="depart" id="pp-depart"></label>'
+        '<label class="field"><span>여권 만료일</span><input type="date" data-in="expiry" id="pp-expiry"></label>'
+    )
+    budget_fields = (
+        '<label class="field"><span>환율 (1 외화 = ? 원) — 직접 입력</span><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="예: 950" data-in="rate" id="bg-rate"></label>'
+        '<label class="field"><span>현지 경비 합계 (외화)</span><input type="number" inputmode="decimal" min="0" step="1" placeholder="예: 800" data-in="amount" id="bg-amount"></label>'
+        '<label class="field"><span>여행 일수</span><input type="number" inputmode="numeric" min="1" step="1" value="3" data-in="days" id="bg-days"></label>'
+        '<label class="field"><span>인원</span><input type="number" inputmode="numeric" min="1" step="1" value="2" data-in="people" id="bg-people"></label>'
+    )
+    return (
+        '<div class="calc-grid">'
+        + card("calc-power", "01", "보조배터리 기내 반입 (Wh)",
+               "mAh와 전압을 넣으면 Wh로 바꿔 100Wh·160Wh 기준으로 즉시 판정합니다.", power_fields,
+               "용량을 입력하면 바로 판정해요",
+               "100Wh 이하: 기내 반입 가능 · 100~160Wh: 항공사 승인 필요(최대 2개) · 160Wh 초과: 반입 금지",
+               "Wh = mAh × V ÷ 1,000 · 위탁수하물에는 넣을 수 없어요")
+        + card("calc-liquid", "02", "액체·젤 100ml 용기 체크",
+               "용기 용량과 개수를 넣으면 기내 반입 가능 여부를 바로 판정합니다.", liquid_fields,
+               "용기 용량을 입력하면 바로 판정해요",
+               "기내 반입 액체는 용기당 100ml 이하, 1인당 투명 1L 지퍼백 1개예요",
+               "용기 자체 용량 기준 — 반만 채워도 150ml 용기는 반입 불가")
+        + card("calc-passport", "03", "여권 만료일 판정 (6개월·3개월)",
+               "출국일과 여권 만료일을 넣으면 잔여 기간과 판정을 바로 보여줍니다.", passport_fields,
+               "출국일과 만료일을 입력하면 바로 판정해요",
+               "대부분 6개월 이상을 권장하고, 솅겐 등 일부 국가는 3개월 기준이에요",
+               "출국일 기준 잔여 일수로 계산 — 항공사·목적지 규정을 꼭 확인하세요")
+        + card("calc-budget", "04", "여행 경비·환율 계산",
+               "환율은 실시간이 아니에요. 직접 넣은 환율로만 원화 환산과 1인 1일 경비를 계산합니다.", budget_fields,
+               "환율을 직접 입력하면 바로 계산해요",
+               "환율은 사용자가 직접 입력한 값 기준이며 실시간 환율이 아닙니다",
+               "원화 = 외화 × 환율 · 1인 1일 = 원화 ÷ 인원 ÷ 일수")
+        + '</div>'
+    )
+
+
+def packing_html(lang: str = "ko") -> str:
+    blocks = []
+    for t in TOOLS["packing"]["themes"]:
+        items = []
+        for it in t["items"]:
+            pid = f'{t["id"]}:{it["id"]}'
+            reg = '<span class="packing-reg">규정</span>' if it.get("reg") else ""
+            src = ""
+            if it.get("src"):
+                src = f'<details class="packing-src"><summary>공식 출처</summary><p>{esc(it["src"])}</p></details>'
+            items.append(
+                f'<li class="packing-item" data-pack-item>'
+                f'<label class="packing-label"><input type="checkbox" data-pack-id="{attr(pid)}"><span>{esc(it["label"])}</span>{reg}</label>{src}</li>'
+            )
+        n = len(t["items"])
+        blocks.append(
+            f'<section class="packing-theme" data-packing-theme="{t["id"]}">'
+            f'<header class="packing-head"><div class="packing-title"><span class="packing-emoji" aria-hidden="true">{t["emoji"]}</span>'
+            f'<div><h3>{esc(t["name"])}</h3><span class="packing-sub">{esc(t["sub"])}</span></div></div>'
+            f'<div class="packing-meter"><div class="packing-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-pack-bar><span data-pack-fill></span></div>'
+            f'<span class="packing-count" data-pack-count>0 / {n} 완료 · 0%</span></div></header>'
+            f'<div class="packing-tools"><label class="packing-toggle"><input type="checkbox" data-pack-hide-done><span>미완료만 보기</span></label>'
+            f'<button type="button" class="packing-reset" data-pack-reset>이 테마 초기화</button></div>'
+            f'<ul class="packing-list">{"".join(items)}</ul></section>'
+        )
+    return (
+        f'<div class="packing" data-packing>{"".join(blocks)}</div>'
+        '<p class="packing-save-note"><b>자동 저장</b> · 체크 상태는 이 브라우저(localStorage)에만 저장돼요 — 다른 기기와 동기화되지 않습니다. '
+        '새로고침해도 그대로 남아 있어요.</p>'
+    )
+
+
+def offday_hub_html(lang: str = "ko") -> str:
+    od = TOOLS["offday"]
+    quick = "".join(
+        f'<a class="offday-btn" href="{q["url"]}"><span class="offday-emoji" aria-hidden="true">{q["emoji"]}</span>'
+        f'<span class="offday-btn-body"><b>{esc(q["label"])}</b><small>{esc(q["sub"])}</small></span>'
+        f'<span class="offday-arrow" aria-hidden="true">→</span></a>'
+        for q in od["quick"]
+    )
+    courses = "".join(
+        f'<a class="offday-course" href="{c["url"]}"><span class="offday-course-img">{photo_img(c["img"], "ko")}</span>'
+        f'<span class="offday-course-body"><span class="offday-course-theme">{esc(c["theme"])} · {esc(c["meta"])}</span>'
+        f'<b>{esc(c["title"])}</b><span>{esc(c["x"])}</span></span></a>'
+        for c in od["courses"]
+    )
+    return (
+        f'<section class="offday-hub" id="offday-hub" aria-label="{attr(od["badge"])}">'
+        f'<div class="offday-head"><span class="offday-badge">{esc(od["badge"])}</span>'
+        f'<h2 class="offday-title">{esc(od["title"])}</h2><p class="offday-sub">{esc(od["sub"])}</p></div>'
+        f'<div class="offday-quick">{quick}</div>'
+        f'<h3 class="offday-courses-title">주말 코스 3선 — 사진으로 먼저 보기</h3>'
+        f'<div class="offday-courses">{courses}</div></section>'
+    )
+
+
+def photocards_html(b: dict, lang: str = "ko") -> str:
+    cards = []
+    for it in b["items"]:
+        im_id = it["img"]
+        tag = illustrative_tag(lang) if IMAGES[im_id].get("illustrative") else ""
+        cards.append(
+            f'<a class="photo-card" href="{it["url"]}"><span class="photo-card-img">{photo_img(im_id, lang)}{tag}</span>'
+            f'<span class="photo-card-body"><span class="photo-card-k">{esc(it["k"])}</span>'
+            f'<h3>{esc(it["t"])}</h3><p>{esc(it["x"])}</p>'
+            f'<span class="photo-card-cta">{esc(it.get("cta", ""))} <span aria-hidden="true">→</span></span></span></a>'
+        )
+    return f'<div class="photo-cards">{"".join(cards)}</div>'
+
+
 def render_blocks(blocks: list[dict], page: dict, cities: dict) -> tuple[str, list[dict]]:
     """Return (html, toc entries). Dictated by block "t" field."""
     lang = page["lang"]
@@ -917,8 +1279,11 @@ def render_blocks(blocks: list[dict], page: dict, cities: dict) -> tuple[str, li
                 eyebrow = f'<span class="card-eyebrow">{inline(it["eyebrow"])}</span>' if it.get("eyebrow") else ""
                 meta = f'<span class="card-meta">{inline(it["meta"])}</span>' if it.get("meta") else ""
                 cta = f'<span class="card-cta">{inline(it.get("cta", "Read guide"))} <span aria-hidden="true">→</span></span>' if url else ""
+                im_id = it.get("img") or GUIDE_IMAGES.get(url or "")
+                media = card_media(im_id, lang) if im_id else ""
+                media_cls = " card--media" if media else ""
                 items.append(
-                    f'<{tag} class="card"{href}>{eyebrow}<h3 class="card-title">{inline(it["title"])}</h3>'
+                    f'<{tag} class="card{media_cls}"{href}>{media}{eyebrow}<h3 class="card-title">{inline(it["title"])}</h3>'
                     f'<p class="card-text">{inline(it["x"])}</p>{meta}{cta}</{tag}>'
                 )
             out.append(f'<div class="cards cards--{cols}">{"".join(items)}</div>')
@@ -986,6 +1351,18 @@ def render_blocks(blocks: list[dict], page: dict, cities: dict) -> tuple[str, li
             out.append(matrix_html(b, lang))
         elif kind == "sources":
             out.append(sources_html(b))
+        elif kind == "destfilter":
+            out.append(destfilter_html(b, lang))
+        elif kind == "atlas":
+            out.append(atlas_html(b, lang))
+        elif kind == "calculators":
+            out.append(calculators_html(lang))
+        elif kind == "packing":
+            out.append(packing_html(lang))
+        elif kind == "offday_hub":
+            out.append(offday_hub_html(lang))
+        elif kind == "photocards":
+            out.append(photocards_html(b, lang))
         else:
             raise SystemExit(f"[build] unknown block type {kind} in {page['url']}")
     return "\n".join(out), toc
@@ -1133,14 +1510,37 @@ def hero_html(page: dict) -> str:
         card = f'<aside class="hero-card" aria-label="{attr(label)}"><p class="hero-card-title">{esc(label)}</p><dl class="hero-facts">{facts}</dl></aside>'
 
     grid_cls = "hero-grid" if card else ""
-    return (
-        f'<header class="hero {grid_cls}"><div class="hero-main">'
+    badge = f'<span class="offday-badge">{esc(page["hero_badge"])}</span>' if page.get("hero_badge") else ""
+    quick = ""
+    if page.get("hero_quick"):
+        quick = '<div class="hero-quick">' + "".join(
+            f'<a class="hero-quick-btn" href="{q["url"]}"><span class="hero-quick-emoji" aria-hidden="true">{q["emoji"]}</span>'
+            f'<span class="hero-quick-body"><b>{esc(q["label"])}</b><small>{esc(q["sub"])}</small></span></a>'
+            for q in page["hero_quick"]
+        ) + "</div>"
+    jumps = ""
+    if page.get("jump_links"):
+        jumps = '<nav class="jump-links" aria-label="바로가기">' + "".join(
+            f'<a class="jump-link" href="{j["href"]}">{esc(j["label"])} <span aria-hidden="true">↓</span></a>' for j in page["jump_links"]
+        ) + "</nav>"
+    inner = (
+        f'<div class="hero-main">{badge}'
         f'<p class="eyebrow">{esc(page["eyebrow"])}</p>'
-        f'<h1 class="hero-title">{inline(page["h1"])}</h1>'
+        f'<h1 class="hero-title">{inline(page["h1"])}</h1>{quick}'
         f'<p class="hero-lede">{inline(page["lede"])}</p>'
-        f'<div class="hero-meta">{meta_html}</div>'
-        f"</div>{card}</header>"
+        f'<div class="hero-meta">{meta_html}</div>{jumps}'
+        f"</div>{card}"
     )
+    if page.get("hero_image"):
+        im_id = page["hero_image"]
+        credit = photo_credit(im_id, lang)
+        compact = " hero-photo--compact" if (page.get("hero_compact") or page.get("kind") in ("tool", "tool_hub")) else ""
+        fig = (
+            f'<figure class="hero-photo{compact}">{photo_img(im_id, lang, eager=True)}'
+            f'<figcaption class="photo-credit">{esc(credit)}</figcaption></figure>'
+        )
+        return f'<header class="hero hero--photo">{fig}<div class="hero-body {grid_cls}">{inner}</div></header>'
+    return f'<header class="hero {grid_cls}">{inner}</header>'
 
 
 def faq_html(page: dict) -> str:
@@ -1387,6 +1787,7 @@ def head_html(page: dict) -> str:
 <link rel="alternate" type="application/rss+xml" title="TripGrid RSS" href="/rss.xml">
 {jsonld_script(ld)}
 <script src="/assets/motion.js" defer></script>
+<script src="/assets/tools.js" defer></script>
 </head>"""
 
 
@@ -1476,6 +1877,7 @@ def render_root(root: dict, cities: dict) -> str:
         )
         return (
             f'<article class="{cls}">'
+            f'<div class="hub-card-media">{photo_img("hero-" + key, "en" if info["lang"] == "en" else "ko")}</div>'
             f'<div class="hub-card-top"><div class="hub-card-lang">{esc(h["lang_tag"])}</div>'
             f'<h3 class="hub-card-title">{esc(h["title"])}</h3><p class="hub-card-sub">{esc(h["sub"])}</p></div>'
             f'<div class="hub-card-body">{stats}<ul class="hub-card-links">{"".join(links)}</ul>'
@@ -1489,6 +1891,7 @@ def render_root(root: dict, cities: dict) -> str:
 
     korea_card = (
         '<article class="hub-card hub-card--korea">'
+        f'<div class="hub-card-media">{photo_img("hero-korea", "ko")}</div>'
         '<div class="hub-card-top"><div class="hub-card-lang">한국어 · 국내 여행</div>'
         '<h3 class="hub-card-title">국내 겨울, 온천·호캉스</h3>'
         '<p class="hub-card-sub">공개 확인된 요금과 일정만으로 국내 겨울 숙소를 고릅니다. 온천·스키·호캉스·키즈·해돋이 가이드 5편과 숙소 카드 8곳.</p></div>'
@@ -1502,6 +1905,36 @@ def render_root(root: dict, cities: dict) -> str:
         '<li><a href="/calendar/"><span class="n">06</span><span>일정 캘린더</span></a></li>'
         '</ul>'
         '<a class="hub-card-cta" href="/ko/korea/">국내 허브 열기 <span aria-hidden="true">→</span></a></div></article>'
+    )
+
+    offday = TOOLS["offday"]
+    offday_teaser = (
+        '<section class="offday-band" id="offday" aria-label="OFF DAY. 주말어때 픽">'
+        '<div class="wrap offday-band-in">'
+        '<div class="offday-band-copy"><span class="offday-badge">🌿 ' + esc(offday["badge"]) + '</span>'
+        '<h2>이번 주말, 3초 만에 정하기</h2>'
+        '<p>OFF DAY.에서 온 주말 나들이를 위한 5개 바로가기 + 실제 사진의 주말 코스·숙소 카드. '
+        '이번·다음 주말 추천, 겨울 온천·호캉스, 설 연휴 D-day까지 한 번에.</p>'
+        '<div class="offday-band-actions"><a class="offday-band-cta" href="/weekend/">OFF DAY. 주말어때 허브 열기 <span aria-hidden="true">→</span></a>'
+        '<a class="offday-band-ghost" href="/ko/tools/atlas/">16개국 전압·입국 표</a>'
+        '<a class="offday-band-ghost" href="/ko/tools/calculators/">기내반입 계산기</a></div></div>'
+        f'<a class="offday-band-thumb" href="/weekend/" aria-label="OFF DAY. 주말어때 픽">{photo_img("card-weekend", "ko")}</a>'
+        '</div></section>'
+    )
+
+    photo_dest = photocards_html({"items": [
+        {"img": "card-seoul", "k": "Seoul · English", "t": "서울 24페이지 가이드", "x": "최적 시기·숙소 지역·호텔·인천 공항 교통·투어·eSIM·3~5일 일정.", "url": "/en/seoul/", "cta": "Seoul guide"},
+        {"img": "card-tokyo", "k": "Tokyo · 한국어", "t": "도쿄 24페이지 가이드", "x": "최적 시기·숙소·호텔 비교·나리타·하네다 교통·투어·eSIM·면세.", "url": "/ko/tokyo/", "cta": "도쿄 가이드"},
+        {"img": "card-korea", "k": "국내 겨울 · 한국어", "t": "온천·스키·호캉스·해돋이", "x": "가이드 5편 + 숙소 비교 카드 8곳 + 주중·주말 가격 레이더.", "url": "/ko/korea/", "cta": "국내 허브"},
+        {"img": "card-weekend", "k": "OFF DAY. 주말어때", "t": "이번 주말 나들이", "x": "주말 코스·숙소 카드 6선, 설 연휴 D-day, 7곳 제휴 교차 비교.", "url": "/weekend/", "cta": "주말어때 픽"},
+    ]}, "ko")
+
+    tool_cards = "".join(
+        f'<a class="tool-card" href="{c["url"]}"><span class="tool-card-img">{photo_img(c["img"], "ko")}</span>'
+        f'<span class="tool-card-body"><span class="card-eyebrow">{esc(c["eyebrow"])}</span>'
+        f'<h3 class="tool-card-title">{esc(c["title"])}</h3><p class="tool-card-text">{esc(c["x"])}</p>'
+        f'<span class="card-cta">{esc(c["cta"])} <span aria-hidden="true">→</span></span></span></a>'
+        for c in TOOL_CARDS
     )
 
     # 8-area columns, both languages
@@ -1523,25 +1956,44 @@ def render_root(root: dict, cities: dict) -> str:
         '<section class="xbox" aria-label="Pick a city and start">'
         '<div class="xbox-head"><div><span class="eyebrow">Start planning</span><h2 class="xbox-title">Pick a city and start</h2></div>'
         '<p class="xbox-sub">Each hub opens the same 8-area link web in its language.</p></div>'
-        '<div class="xbox-grid xbox-grid--4">'
+        '<div class="xbox-grid">'
         f'<a class="xbox-item" href="{seoul["hub_url"]}"><span class="xbox-k">English · 서울</span><span class="xbox-t">Seoul travel guide</span><span class="xbox-note">Best time, neighbourhoods, hotels, Incheon transfers, tours, eSIM, 3–5 day plans.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
         f'<a class="xbox-item" href="{tokyo["hub_url"]}"><span class="xbox-k">한국어 · 도쿄</span><span class="xbox-t">도쿄 여행 가이드</span><span class="xbox-note">최적 시기, 숙소 지역, 호텔, 나리타·하네다 교통, 투어, eSIM·면세, 3·4·5일 일정.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
         '<a class="xbox-item" href="/ko/korea/"><span class="xbox-k">한국어 · 국내</span><span class="xbox-t">국내 겨울·온천·호캉스</span><span class="xbox-note">온천·스키·호캉스·키즈·해돋이 가이드 5편, 숙소 카드 8곳, 가격 레이더·일정 캘린더.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
-        '<a class="xbox-item" href="/disclosure/"><span class="xbox-k">Transparency</span><span class="xbox-t">Disclosure & future ads</span><span class="xbox-note">LinkPrice partners, the Coupang Partners slot and the AdSense notice — no fake ratings, no invented live prices.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
+        '<a class="xbox-item" href="/weekend/"><span class="xbox-k">OFF DAY. 주말어때</span><span class="xbox-t">이번 주말 나들이 허브</span><span class="xbox-note">주말 코스·숙소 카드 6선, 바로가기 5개, 7곳 제휴 교차 비교.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
+        '<a class="xbox-item" href="/ko/tools/"><span class="xbox-k">여행 도구</span><span class="xbox-t">16개국 비교표 · 계산기 4종 · 짐싸기</span><span class="xbox-note">전압·입국·수질 3초 비교표, 보조배터리·액체·여권·경비 계산기, 체크리스트.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
+        '<a class="xbox-item" href="/disclosure/"><span class="xbox-k">Transparency</span><span class="xbox-t">Disclosure & future ads</span><span class="xbox-note">LinkPrice partners, Coupang Partners (AF9948729) and the AdSense notice — no fake ratings, no invented live prices.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
         '</div></section>'
     )
     return (
         f"{head}\n{chrome}\n"
         '<main id="main" class="home-main">\n'
-        '<section class="home-hero"><div class="wrap home-hero-in">'
+        '<section class="home-hero">'
+        f'<img class="home-hero-bg" src="/assets/images/hero-home.webp" alt="{attr(img_alt("hero-home", "en"))}" width="1400" height="788" loading="eager" fetchpriority="high" decoding="async">'
+        '<span class="home-hero-shade" aria-hidden="true"></span>'
+        '<div class="wrap home-hero-in">'
         f'<div><p class="home-kicker">{esc(root["kicker"])}</p><h1 class="home-title">{root["h1"]}</h1>'
         f'<p class="home-lede">{inline(root["lede"])}</p>'
-        f'<div class="home-actions">{actions}</div><ul class="home-proof">{proof}</ul></div>'
+        f'<div class="home-actions">{actions}</div><ul class="home-proof">{proof}</ul>'
+        f'<p class="photo-credit photo-credit--hero">{esc(photo_credit("hero-home", "en"))}</p></div>'
         f'<aside class="home-panel" aria-label="8-area site map"><p class="home-panel-title"><span>{esc(root["panel_title"])}</span><span>{total_pages} city pages</span></p>'
         f'<div class="web-map">{nodes}</div>'
         f'<div class="web-legend"><span><b>1</b> root domain · no subdomains</span><span><b>8</b> areas × 2 cities</span><span><b>0</b> fake ratings</span></div></aside>'
         "</div></section>\n"
         f'<div class="wrap"><div class="disclosure-strip home-disclosure"><span class="tag">{esc(t["ad_tag"])}</span><span>{t["ad_text"]}</span></div></div>\n'
+        f'{offday_teaser}\n'
+        f'<section class="home-section" id="photo-dest"><div class="wrap">'
+        f'<div class="section-head"><div><p class="eyebrow">실사 사진으로 먼저 보기 · Photo guide</p><h2>어디로 갈까 — 사진으로 먼저 고르기</h2></div>'
+        f'<p>모든 사진은 Pexels 라이선스 실사 사진입니다(출처는 <a href="/assets/images/sources.json">sources.json</a>). <a href="/weekend/">OFF DAY. 주말어때 →</a></p></div>'
+        f'{photo_dest}</div></section>\n'
+        f'<section class="home-section" id="tools"><div class="wrap">'
+        f'<div class="section-head"><div><p class="eyebrow">여행 준비 3초 도구 · Tools</p><h2>출발 전 폰으로 꺼내 쓰는 도구 3종</h2></div>'
+        f'<p>비교표·계산기·체크리스트는 로그인 없이 브라우저에서 바로 작동합니다. <a href="/ko/tools/">도구 허브 →</a></p></div>'
+        f'<div class="tool-grid">{tool_cards}</div></div></section>\n'
+        f'<section class="home-section" id="destfilter"><div class="wrap">'
+        f'<div class="section-head"><div><p class="eyebrow">목적지 3초 비교 · When & Where</p><h2>어디로 갈지, 칩 하나로 3초 만에 거르기</h2></div>'
+        f'<p>권역·비행시간·무비자·예산·추천 시즌을 누르면 카드가 바로 걸러집니다. <a href="/ko/tools/atlas/">16개국 전압·입국 표 →</a></p></div>'
+        f'{destfilter_html({"groups": ["region", "flight", "visa", "budget", "season"]}, "ko")}</div></section>\n'
         f'<section class="home-section home-section--matrix" id="quick-matrix"><div class="wrap">'
         f'<div class="section-head"><div><p class="eyebrow">10초 비교 · Companion · Budget · Mobility</p><h2>동행·예산·이동으로 10초 만에 고르기</h2></div>'
         f'<p>Who you travel with, budget and how you move — pick a row and open the stay card. Only sourced figures appear as numbers.</p></div>'
@@ -1606,11 +2058,11 @@ def sitemap_xml(pages: list[dict], all_urls: list[str]) -> str:
         if p["url"] == "/404.html":
             continue
         prio = {
-            "root": "1.0", "lang_hub": "0.9", "hub": "0.9", "korea_hub": "0.9",
+            "root": "1.0", "lang_hub": "0.9", "hub": "0.9", "korea_hub": "0.9", "tool_hub": "0.8",
             "area_index": "0.8", "stay_index": "0.8", "tool": "0.8",
             "guide": "0.7", "korea_guide": "0.7", "stay": "0.7", "policy": "0.3",
         }.get(p["kind"], "0.5")
-        freq = "weekly" if p["kind"] in ("root", "hub", "area_index", "lang_hub", "korea_hub", "stay_index", "tool") else "monthly"
+        freq = "weekly" if p["kind"] in ("root", "hub", "area_index", "lang_hub", "korea_hub", "stay_index", "tool", "tool_hub") else "monthly"
         entries.append(
             "  <url>\n"
             f"    <loc>{SITE_URL}{p['url']}</loc>\n"
@@ -1687,6 +2139,11 @@ def llms_txt(cities: dict, policies: list[dict], v2_pages: list[dict] | None = N
         f"- [Seoul travel guide (English)]({SITE_URL}/en/seoul/): best time to visit, where to stay, hotels, Incheon airport transfer, tours, eSIM, itineraries.",
         f"- [도쿄 여행 가이드 (한국어)]({SITE_URL}/ko/tokyo/): 최적 시기, 숙소 지역, 호텔 비교, 나리타·하네다 교통, 투어, eSIM·면세, 3·4·5일 일정.",
         f"- [국내 겨울·온천·호캉스 허브 (한국어)]({SITE_URL}/ko/korea/): 온천·스키·호캉스·아이 동반·해돋이 가이드 5편과 숙소 비교 카드 8곳.",
+        f"- [OFF DAY. 주말어때 픽 (한국어)]({SITE_URL}/weekend/): 이번·다음 주말 추천 6선, 주말 코스 3선, 바로가기 5개, 7곳 제휴 교차 비교.",
+        f"- [여행 도구 허브 (한국어)]({SITE_URL}/ko/tools/): 목적지 3초 비교 필터와 비교표·계산기·체크리스트.",
+        f"- [16개국 전압·콘센트·입국허가 3초 비교표]({SITE_URL}/ko/tools/atlas/): 한국 2구 그대로 꽂힘? 사전 전자입국 필수? 수돗물 마셔도 됨? 질문 필터.",
+        f"- [여행 계산기 4종]({SITE_URL}/ko/tools/calculators/): 보조배터리 Wh, 액체 100ml, 여권 만료일, 경비·환율 — 즉시 판정·해야 할 일·결과 복사.",
+        f"- [짐 싸기 체크리스트]({SITE_URL}/ko/tools/packing/): 일본·유럽·동남아·국내 겨울 53개 항목, localStorage 자동 저장, 미완료만 보기, 공식 출처 패널.",
         f"- [한국어 허브]({SITE_URL}/ko/) · [English hub]({SITE_URL}/en/)",
         f"- [가격 레이더]({SITE_URL}/price-radar/) · [일정 캘린더]({SITE_URL}/calendar/) · [주말 추천]({SITE_URL}/weekend/) · [숙소 비교 카드]({SITE_URL}/stays/)",
         "",
@@ -1705,7 +2162,7 @@ def llms_txt(cities: dict, policies: list[dict], v2_pages: list[dict] | None = N
             lines.append("")
     if v2_pages:
         groups = [
-            ("국내 겨울 여행 — 허브와 도구", ("korea_hub", "stay_index", "tool")),
+            ("국내 겨울 여행·여행 도구 — 허브와 도구", ("korea_hub", "stay_index", "tool_hub", "tool")),
             ("국내 겨울 여행 — 테마 가이드", ("korea_guide",)),
             ("국내 겨울 여행 — 숙소 비교 카드", ("stay",)),
             ("Language hubs", ("lang_hub",)),
@@ -1874,8 +2331,8 @@ def build_stay_page(stay: dict) -> dict:
         {"t": "h2", "id": "sources", "x": "공식 안내 · 출처"},
         {"t": "sources", "items": stay["sources"]},
         {"t": "h2", "id": "book", "x": "예약처 교차 비교"},
-        {"t": "crossbook", "query": stay["booking_query"], "title": stay["name"] + " — 예약처 6곳에서 교차 비교",
-         "x": "제휴 예약처 6곳으로 이동합니다. 쿠팡 트래블은 파트너스 링크 발급 후 버튼이 열립니다(현재 비활성).", "partners": ALL6},
+        {"t": "crossbook", "query": stay["booking_query"], "title": stay["name"] + " — 예약처 7곳에서 교차 비교",
+         "x": "제휴 예약처 7곳(쿠팡 트래블 포함)으로 이동합니다. 쿠팡 트래블 버튼 아래에는 공정위 고지 문구가 함께 표시됩니다.", "partners": ALL6},
         {"t": "callout", "tone": "warn", "title": "미방문 · 조사 안내",
          "x": "이 카드는 공식 안내 및 예약 조건 대조 조사이며 직접 방문한 후기가 아닙니다. 요금·운영시간은 예약 시점에 달라질 수 있습니다."},
         {"t": "xbox", "kicker": "이어서 보기", "title": "관련 가이드와 도구", "sub": "비교 카드에서 가이드·가격·일정으로 이어집니다.", "items": xitems},
@@ -1890,6 +2347,7 @@ def build_stay_page(stay: dict) -> dict:
         "kind": "stay",
         "lang": "ko",
         "url": f"/stays/{stay['slug']}/",
+        "hero_image": STAY_IMAGES[stay["slug"]],
         "nav_label": stay["name"],
         "title": f"{stay['name']} 숙소 비교 카드: {stay['region']} {stay['type']} | TripGrid",
         "description": (stay["summary"] + " 공식 안내 대조 조사 · 미방문. " + stay["price_memo"])[:300],
@@ -1911,6 +2369,266 @@ def build_stay_page(stay: dict) -> dict:
         "sections": sections,
         "faq": faq,
     }
+
+
+def build_tools_pages() -> list[dict]:
+    """v3: /ko/tools/ hub + atlas + calculators + packing (kind tool_hub / tool)."""
+    out: list[dict] = []
+    tools_as_of = TOOLS["as_of"]
+    cr_hub = CR_KO + [("여행 도구", None)]
+    cr_tool = lambda label: CR_KO + [("여행 도구", "/ko/tools/"), (label, None)]
+
+    shared_xbox = lambda kicker, title, sub, items: {"t": "xbox", "kicker": kicker, "title": title, "sub": sub, "items": items}
+
+    hub = {
+        "kind": "tool_hub", "lang": "ko", "url": "/ko/tools/", "nav_label": "여행 도구",
+        "title": "여행 도구 — 16개국 전압·입국 비교표, 계산기 4종, 짐 싸기 체크리스트 | TripGrid",
+        "description": "출발 전 폰으로 꺼내 쓰는 여행 도구 3종: 16개국 전압·콘센트·입국허가·수질 3초 비교표, 보조배터리 Wh·액체 100ml·여권·경비 계산기 4종, 일본·유럽·동남아·국내 겨울 짐 싸기 체크리스트. 로그인 없이 브라우저에서 바로 작동합니다.",
+        "eyebrow": "여행 도구 · 3초 비교",
+        "h1": "출발 전 3초 도구 — 비교표, 계산기, 체크리스트",
+        "lede": "출발 전 궁금한 건 세 가지입니다 — '한국 플러그 그대로 꽂히나?', '보조배터리 기내 반입 되나?', '짐 뭐 챙기지?'. 로그인 없이 브라우저에서 바로 쓰는 도구 3종과 16개국 목적지 필터를 모았습니다.",
+        "reading_min": 4,
+        "hero_facts": [
+            {"k": "비교표", "v": "16개국 · 전압·콘센트·입국허가·수질"},
+            {"k": "계산기", "v": "4종 (보조배터리·액체·여권·경비)"},
+            {"k": "체크리스트", "v": "4개 테마 · 53개 항목 · 자동 저장"},
+            {"k": "로그인", "v": "없음 · 브라우저에서 바로"},
+        ],
+        "hero_facts_title": "여행 도구 3종 한눈에",
+        "section_label": "여행 도구 — 허브",
+        "about_name": "여행 준비 도구",
+        "updated": tools_as_of,
+        "crumbs": cr_hub,
+        "jump_links": [
+            {"label": "목적지 3초 비교", "href": "#destfilter"},
+            {"label": "여행 도구 3종", "href": "#tools"},
+            {"label": "주말어때", "href": "#weekend"},
+            {"label": "제휴 7곳 비교", "href": "#book"},
+        ],
+        "item_list": [
+            ("16개국 전압·입국 비교표", "/ko/tools/atlas/"),
+            ("기내반입·액체·여권·경비 계산기", "/ko/tools/calculators/"),
+            ("짐 싸기 체크리스트", "/ko/tools/packing/"),
+            ("OFF DAY. 주말어때 픽", "/weekend/"),
+        ],
+        "item_list_name": "TripGrid 여행 도구",
+        "sections": [
+            {"t": "qa", "title": "한 줄 결론", "x": "**전압·입국허가·수돗물**은 16개국 비교표에서 질문으로 거르고, **보조배터리·액체·여권·경비**는 계산기에 숫자만 넣으면 즉시 판정, **짐**은 4개 테마 체크리스트로 챙기세요. 전부 로그인 없이 브라우저에서 작동합니다."},
+            {"t": "h2", "id": "destfilter", "x": "목적지 3초 비교 — 칩 하나로 거르기"},
+            {"t": "p", "x": "권역·비행시간·무비자·예산·추천 시즌을 누르면 16개국 카드가 바로 걸러집니다. 마음에 드는 나라를 누르면 전압·콘센트·입국허가까지 한 번에 보여줍니다."},
+            {"t": "destfilter", "groups": ["region", "flight", "visa", "budget", "season"]},
+            {"t": "h2", "id": "tools", "x": "여행 도구 3종"},
+            {"t": "cards", "cols": 3, "items": TOOL_CARDS},
+            {"t": "h2", "id": "why", "x": "이 도구들이 믿을 수 있는 이유"},
+            {"t": "ul", "items": [
+                "**가짜 가격·가짜 별점을 넣지 않습니다** — 계산 결과는 입력한 숫자와 공개된 공식 기준으로만 산출합니다.",
+                "**공식 출처를 붙였습니다** — 인천공항·외교부 해외안전여행·국토교통부·관세청 안내를 근거로 적었습니다.",
+                "**로그인·설치가 없습니다** — 브라우저에서 바로 열리고, 체크리스트는 이 기기(localStorage)에만 저장됩니다.",
+                "**환율은 직접 입력합니다** — 실시간 환율을 아는 척하지 않습니다.",
+            ]},
+            {"t": "callout", "tone": "info", "title": "확인일 2026-12-28", "x": "입국허가·보조배터리 규정은 바뀔 수 있습니다. 출국 전 외교부 해외안전여행(0404.go.kr)과 항공사 공지를 다시 확인하세요."},
+            {"t": "h2", "id": "weekend", "x": "OFF DAY. 주말어때 — 이번 주말 나들이"},
+            {"t": "photocards", "items": [
+                {"img": "card-weekend", "k": "OFF DAY. 주말어때 픽", "t": "이번 주말 나들이 허브", "x": "주말 코스·숙소 카드 6선, 바로가기 5개, 7곳 제휴 교차 비교.", "url": "/weekend/", "cta": "주말어때 열기"},
+                {"img": "card-korea", "k": "국내 겨울", "t": "온천·스키·호캉스", "x": "가이드 5편 + 숙소 카드 8곳 + 주중·주말 가격 레이더.", "url": "/ko/korea/", "cta": "국내 허브"},
+            ]},
+            {"t": "h2", "id": "book", "x": "제휴 예약처 7곳 교차 비교"},
+            {"t": "crossbook", "query": "해외여행 숙소 항공", "title": "숙소·항공을 예약처 7곳에서 교차 비교", "x": "LinkPrice 6곳(아고다·익스피디아·야놀자·마이리얼트립·클룩·KKday)과 쿠팡 트래블에서 바로 확인합니다.", "partners": ALL6},
+            shared_xbox("이어서 보기", "여행 도구와 가이드", "도구에서 가이드로 이어집니다.", [
+                {"k": "3초 비교표", "t": "16개국 전압·콘센트·입국허가", "note": "한국 2구 그대로? 사전 전자입국? 수돗물?", "url": "/ko/tools/atlas/"},
+                {"k": "계산기 4종", "t": "보조배터리 Wh·액체·여권·경비", "note": "즉시 판정 + 해야 할 일 + 결과 복사", "url": "/ko/tools/calculators/"},
+                {"k": "체크리스트", "t": "일본·유럽·동남아·국내 겨울", "note": "체크하면 자동 저장 · 미완료만 보기", "url": "/ko/tools/packing/"},
+                {"k": "OFF DAY. 주말어때", "t": "주말어때 픽", "note": "이번 주말 나들이 5개 바로가기", "url": "/weekend/"},
+                {"k": "국내 겨울", "t": "온천·호캉스·스키 허브", "note": "가이드 5편 + 숙소 카드 8곳", "url": "/ko/korea/"},
+                {"k": "도쿄 가이드", "t": "도쿄 여행 가이드", "note": "숙소·교통·투어·eSIM·일정", "url": "/ko/tokyo/"},
+            ]),
+        ],
+        "faq": [
+            {"q": "여행 도구는 로그인이 필요한가요?", "a": "아니요. 모든 도구는 로그인·설치 없이 브라우저에서 바로 작동합니다. 체크리스트만 이 기기의 localStorage에 저장됩니다."},
+            {"q": "계산기 결과가 실시간 가격·환율인가요?", "a": "아니요. 계산기는 사용자가 넣은 숫자와 공개된 공식 기준(100Wh·160Wh, 100ml·1L, 여권 6개월·3개월)으로만 판정합니다. 환율도 사용자가 직접 입력한 값만 씁니다."},
+            {"q": "정보는 언제 확인했나요?", "a": "전압·콘센트·입국허가·수질 정보는 2026-12-28에 공개 자료를 대조해 정리했습니다. 입국 규정은 출국 전 외교부 해외안전여행에서 다시 확인하세요."},
+            {"q": "주말 나들이는 어디서 보나요?", "a": "OFF DAY. 주말어때 픽(/weekend/)에서 이번·다음 주말 추천, 겨울 온천·호캉스, 설 연휴 D-day, 도구 바로가기를 한 번에 볼 수 있습니다."},
+        ],
+    }
+    out.append(hub)
+
+    # ---------------- atlas ----------------
+    atlas = {
+        "kind": "tool", "lang": "ko", "url": "/ko/tools/atlas/", "nav_label": "16개국 비교표",
+        "title": "16개국 전압·콘센트·입국허가·수질 3초 비교표 (2026) | TripGrid",
+        "description": "일본·대만·홍콩·중국·베트남·태국·싱가포르·말레이시아·프랑스·영국·스위스·체코·미국·캐나다·호주·UAE 16개국의 전압·콘센트·입국허가·사전 전자입국·팁·수돗물·결제를 질문 필터로 바로 거르는 3초 비교표.",
+        "eyebrow": "여행 도구 · 3초 비교표",
+        "h1": "16개국 전압·콘센트·입국허가 3초 비교표",
+        "lede": "한국 2구 플러그가 그대로 꽂히는 나라인지, 사전 전자입국(ETA·ESTA·eTA)이 필수인지, 수돗물을 마셔도 되는지 — 16개국을 질문으로 바로 거릅니다. 입국허가는 대한민국 여권 소지자 기준 일반 정보이며 확인일은 2026-12-28입니다.",
+        "reading_min": 5,
+        "hero_facts": [
+            {"k": "비교 국가", "v": "16개국 · 5개 권역"},
+            {"k": "질문 필터", "v": "한국 2구 · 전자입국 · 수돗물 · 권역 · 비행시간"},
+            {"k": "입국 기준", "v": "대한민국 여권 소지자 일반 정보"},
+            {"k": "확인일", "v": "2026-12-28"},
+        ],
+        "hero_facts_title": "16개국 비교표 한눈에",
+        "section_label": "여행 도구 — 16개국 전압·입국 비교표",
+        "about_name": "해외여행 국가별 여행 조건",
+        "updated": tools_as_of,
+        "crumbs": cr_tool("16개국 비교표"),
+        "jump_links": [
+            {"label": "16개국 비교표", "href": "#table"},
+            {"label": "알아두면 좋은 3가지", "href": "#tips"},
+            {"label": "공식 출처", "href": "#sources"},
+        ],
+        "item_list": [(d["name_ko"], f"/ko/tools/atlas/#atlas-{d['id']}") for d in DESTINATIONS],
+        "item_list_name": "16개국 전압·입국허가 비교",
+        "sections": [
+            {"t": "qa", "title": "한 줄 결론", "x": "**한국 2구 그대로 꽂힘**은 프랑스·스위스·체코·베트남 4개국(중국·태국은 일부 호환), **사전 전자입국 필수**는 영국(ETA)·미국(ESTA)·캐나다(eTA)·호주(ETA) 4개국, **수돗물 마셔도 됨**은 10개국입니다. 아래 질문 칩으로 바로 거르세요."},
+            {"t": "h2", "id": "table", "x": "질문으로 거르는 16개국 비교표"},
+            {"t": "atlas", "groups": ["krfit", "preauth", "water", "region", "flight"]},
+            {"t": "callout", "tone": "warn", "title": "입국허가는 바뀔 수 있습니다", "x": "중국 무비자 30일 시범은 2026-12-31까지로 안내돼 있고, 태국 무비자 기간은 2025-05 조정 이력이 있습니다. 출국 전 외교부 해외안전여행(0404.go.kr)과 대사관 공지를 꼭 확인하세요."},
+            {"t": "h2", "id": "tips", "x": "알아두면 좋은 3가지"},
+            {"t": "ul", "items": [
+                "**110V 국가(일본·대만·미국·캐나다)** — 변환 플러그만으로는 부족합니다. 220V 기기는 강압기도 필요해요.",
+                "**G형 국가(홍콩·싱가포르·말레이시아·영국·UAE)** — 영국식 3핀 변환 플러그가 필요합니다.",
+                "**수돗물** — '음용 가능' 표시도 지역·배관에 따라 다를 수 있고, '직접 음용 비권장' 국가는 생수·정수기가 안전합니다.",
+            ]},
+            {"t": "h2", "id": "sources", "x": "공식 출처"},
+            {"t": "sources", "items": TOOLS["atlas"]["sources"]},
+            {"t": "callout", "tone": "info", "title": "정리 기준", "x": TOOLS["atlas"]["note"]},
+            {"t": "h2", "id": "book", "x": "제휴 예약처 7곳 교차 비교"},
+            {"t": "crossbook", "query": "해외여행 숙소 항공", "title": "항공·숙소를 예약처 7곳에서 교차 비교", "x": "LinkPrice 6곳(아고다·익스피디아·야놀자·마이리얼트립·클룩·KKday)과 쿠팡 트래블에서 바로 확인합니다.", "partners": ALL6},
+            shared_xbox("이어서 보기", "여행 준비 도구와 주말", "비교표에서 계산기·체크리스트·주말로 이어집니다.", [
+                {"k": "계산기 4종", "t": "보조배터리 Wh·액체·여권·경비", "note": "즉시 판정 + 해야 할 일 + 결과 복사", "url": "/ko/tools/calculators/"},
+                {"k": "체크리스트", "t": "일본·유럽·동남아·국내 겨울", "note": "체크하면 자동 저장 · 미공식 출처 패널", "url": "/ko/tools/packing/"},
+                {"k": "OFF DAY. 주말어때", "t": "주말어때 픽", "note": "이번 주말 나들이 5개 바로가기", "url": "/weekend/"},
+                {"k": "국내 겨울", "t": "온천·호캉스·스키 허브", "note": "가이드 5편 + 숙소 카드 8곳", "url": "/ko/korea/"},
+                {"k": "도쿄 가이드", "t": "도쿄 여행 가이드", "note": "숙소·교통·투어·eSIM·일정", "url": "/ko/tokyo/"},
+                {"k": "도구 허브", "t": "여행 도구 3종", "note": "비교표·계산기·체크리스트", "url": "/ko/tools/"},
+            ]),
+        ],
+        "faq": [
+            {"q": "한국 2구 플러그가 그대로 꽂히는 나라는?", "a": "프랑스·스위스·체코·베트남 4개국입니다(C·F형 호환). 중국·태국은 C형이 일부만 있어 변환 플러그를 권장하고, 나머지 10개국은 변환 플러그가 필요합니다. 110V 국가는 강압기도 챙기세요."},
+            {"q": "사전 전자입국(ETA·ESTA·eTA)이 필요한 나라는?", "a": "영국 ETA, 미국 ESTA, 캐나다 eTA, 호주 ETA 4개국입니다. 모두 출국 전 온라인 신청·승인이 필요합니다."},
+            {"q": "수돗물을 마셔도 되는 나라는?", "a": "일본·홍콩·싱가포르·프랑스·영국·스위스·체코·미국·캐나다·호주 10개국입니다. 대만·중국·베트남·태국·말레이시아·UAE는 직접 음용을 권장하지 않습니다."},
+            {"q": "무비자 체류 기간이 바뀔 수 있나요?", "a": "네. 중국 무비자 30일 시범은 2026-12-31까지로 안내돼 있고 태국은 2025-05 조정 이력이 있습니다. 출국 전 외교부 해외안전여행에서 확인하세요."},
+        ],
+    }
+    out.append(atlas)
+
+    # ---------------- calculators ----------------
+    calc = {
+        "kind": "tool", "lang": "ko", "url": "/ko/tools/calculators/", "nav_label": "여행 계산기 4종",
+        "title": "기내반입 계산기 — 보조배터리 Wh·액체 100ml·여권 만료·여행 경비 | TripGrid",
+        "description": "보조배터리 mAh를 Wh로 바꿔 100Wh·160Wh 기준으로 판정, 액체 100ml 용기·1L 지퍼백 체크, 여권 만료일 6개월·3개월 판정, 여행 경비·환율 계산기. 숫자만 넣으면 즉시 통과/주의/반입불가 판정과 해야 할 일, 결과 복사까지.",
+        "eyebrow": "여행 도구 · 계산기 4종",
+        "h1": "여행 계산기 4종 — 숫자만 넣으면 바로 판정",
+        "lede": "보조배터리 mAh를 Wh로 바꿔 100Wh·160Wh 기준으로 판정하고, 액체 100ml 용기·1L 지퍼백, 여권 만료일 6개월·3개월 기준, 여행 경비·환율까지 — 로그인 없이 브라우저에서 바로 계산하고 결과를 복사하세요. 환율은 실시간이 아니라 직접 입력한 값으로만 계산합니다.",
+        "reading_min": 4,
+        "hero_facts": [
+            {"k": "계산기", "v": "4종 (보조배터리·액체·여권·경비)"},
+            {"k": "로그인", "v": "불필요 · 브라우저에서 바로"},
+            {"k": "환율", "v": "사용자가 직접 입력 (실시간 아님)"},
+            {"k": "기준", "v": "인천공항·항공사 일반 기준"},
+        ],
+        "hero_facts_title": "계산기 4종 한눈에",
+        "section_label": "여행 도구 — 기내반입·여권·경비 계산기",
+        "about_name": "여행 준비 계산기",
+        "updated": tools_as_of,
+        "crumbs": cr_tool("여행 계산기 4종"),
+        "jump_links": [
+            {"label": "보조배터리 Wh", "href": "#calc-power"},
+            {"label": "액체 100ml", "href": "#calc-liquid"},
+            {"label": "여권 만료일", "href": "#calc-passport"},
+            {"label": "경비·환율", "href": "#calc-budget"},
+        ],
+        "sections": [
+            {"t": "qa", "title": "한 줄 결론", "x": "보조배터리는 공칭 전압 3.7V 기준 **20,000mAh = 74Wh**로 100Wh 이하(기내 반입 가능)입니다. **27,000mAh(약 100Wh)**가 100Wh 이하 상한이고, **100~160Wh는 항공사 승인**이 필요하며 160Wh 초과는 반입 금지입니다. 액체는 **용기당 100ml 이하 · 1인 1L 지퍼백 1개**입니다."},
+            {"t": "h2", "id": "calc", "x": "계산기 4종"},
+            {"t": "calculators"},
+            {"t": "h2", "id": "rules", "x": "판정 기준"},
+            {"t": "ul", "items": [
+                "**보조배터리** — 100Wh 이하: 기내 반입 가능(위탁 불가) · 100~160Wh: 항공사 승인 시 최대 2개 · 160Wh 초과: 반입 금지. 2025-03-01부터 국내 항공사는 단자 절연과 좌석 위 선반 보관 금지(좌석 앞 포켓·몸에 지참)를 적용합니다.",
+                "**액체** — 용기당 100ml 이하, 투명 1L 지퍼백 1인 1개. 용기 자체 용량 기준이라 반만 채운 150ml 용기도 반입 불가입니다.",
+                "**여권** — 출국일 기준 6개월 이상 잔여를 권장합니다. 솅겐 등 일부 국가는 3개월 기준에 발급 10년 이내 조건이 붙습니다.",
+                "**경비·환율** — 직접 입력한 환율로만 계산하는 참고용 도구입니다. 실제 카드 환율·수수료와 다를 수 있습니다.",
+            ]},
+            {"t": "callout", "tone": "info", "title": "실시간 환율·가격이 아닙니다", "x": "환율은 사용자가 직접 입력하고, 계산 결과는 입력값 기준 참고용입니다. 예약 가격·잔여 객실은 예약처 사이트에서 확인하세요."},
+            {"t": "h2", "id": "sources", "x": "공식 출처"},
+            {"t": "sources", "items": [
+                {"label": "인천국제공항 — 여객 안내(기내 반입 제한 품목·보안검색)", "url": "https://www.airport.kr/", "note": "액체류 100ml 용기·1L 지퍼백 1개, 보조배터리 기내 반입 일반 안내."},
+                {"label": "국토교통부 — 항공 보안·위험물 안내", "url": "https://www.molit.go.kr/", "note": "리튬이온 보조배터리(100Wh·160Wh) 등 위험물 반입 기준."},
+                {"label": "외교부 해외안전여행 — 여권 유효기간·입국 규정", "url": "https://www.0404.go.kr/", "note": "여권 잔여 유효기간(6개월·3개월)과 국가별 입국 요건."},
+                {"label": "대한항공 — 수하물 안내", "url": "https://www.koreanair.com/", "note": "보조배터리 단자 절연·보관 위치 등 항공사별 기내 규정은 탑승 전 공지 확인."},
+            ]},
+            {"t": "h2", "id": "book", "x": "제휴 예약처 7곳 교차 비교"},
+            {"t": "crossbook", "query": "해외여행 항공 숙소", "title": "항공·숙소를 예약처 7곳에서 교차 비교", "x": "LinkPrice 6곳(아고다·익스피디아·야놀자·마이리얼트립·클룩·KKday)과 쿠팡 트래블에서 바로 확인합니다.", "partners": ALL6},
+            shared_xbox("이어서 보기", "여행 준비 도구와 주말", "계산기에서 비교표·체크리스트·주말로 이어집니다.", [
+                {"k": "3초 비교표", "t": "16개국 전압·콘센트·입국허가", "note": "한국 2구 그대로? 사전 전자입국? 수돗물?", "url": "/ko/tools/atlas/"},
+                {"k": "체크리스트", "t": "일본·유럽·동남아·국내 겨울", "note": "체크하면 자동 저장 · 미완료만 보기", "url": "/ko/tools/packing/"},
+                {"k": "OFF DAY. 주말어때", "t": "주말어때 픽", "note": "이번 주말 나들이 5개 바로가기", "url": "/weekend/"},
+                {"k": "국내 겨울", "t": "온천·호캉스·스키 허브", "note": "가이드 5편 + 숙소 카드 8곳", "url": "/ko/korea/"},
+                {"k": "도쿄 가이드", "t": "도쿄 여행 가이드", "note": "숙소·교통·투어·eSIM·일정", "url": "/ko/tokyo/"},
+                {"k": "도구 허브", "t": "여행 도구 3종", "note": "비교표·계산기·체크리스트", "url": "/ko/tools/"},
+            ]),
+        ],
+        "faq": [
+            {"q": "보조배터리 20,000mAh는 몇 Wh인가요?", "a": "공칭 전압 3.7V 기준 20,000 × 3.7 ÷ 1,000 = 74Wh로 100Wh 이하입니다. 기내 반입은 가능하지만 위탁수하물에는 넣을 수 없습니다."},
+            {"q": "100Wh를 넘으면 반입이 안 되나요?", "a": "100~160Wh는 항공사 승인을 받으면 최대 2개까지 기내 반입이 가능합니다. 160Wh를 넘으면 반입이 금지됩니다."},
+            {"q": "액체 100ml는 용기 기준인가요, 내용물 기준인가요?", "a": "용기 자체 용량 기준입니다. 150ml 용기에 반만 담아도 반입이 불가합니다. 투명 1L 지퍼백 1인 1개에 담아야 합니다."},
+            {"q": "환율은 실시간인가요?", "a": "아니요. 환율은 사용자가 직접 입력한 값으로만 계산합니다. 실제 카드사 환율·수수료와 다를 수 있어요."},
+        ],
+    }
+    out.append(calc)
+
+    # ---------------- packing ----------------
+    pack = {
+        "kind": "tool", "lang": "ko", "url": "/ko/tools/packing/", "nav_label": "짐 싸기 체크리스트",
+        "title": "짐 싸기 체크리스트 — 일본·유럽·동남아·국내 겨울 (자동 저장) | TripGrid",
+        "description": "일본·유럽·동남아·국내 겨울 4개 테마 짐 싸기 체크리스트 53개 항목. 체크하면 브라우저에 자동 저장되고 새로고침해도 유지, 미완료만 보기·진행률 바·규정 항목 공식 출처 패널 포함.",
+        "eyebrow": "여행 도구 · 짐 싸기 체크리스트",
+        "h1": "짐 싸기 체크리스트 4종 — 체크하면 자동 저장",
+        "lede": "일본·유럽·동남아·국내 겨울 4개 테마. 체크한 내용은 이 브라우저(localStorage)에 자동 저장돼 새로고침해도 그대로 남습니다. 미완료만 보기와 진행률 바, 규정 항목의 공식 출처 패널까지 들어 있습니다.",
+        "reading_min": 4,
+        "hero_facts": [
+            {"k": "테마", "v": "4종 (일본·유럽·동남아·국내 겨울)"},
+            {"k": "항목", "v": "53개 체크 항목"},
+            {"k": "저장", "v": "브라우저 localStorage 자동 저장"},
+            {"k": "규정 출처", "v": "인천공항·외교부·국토부·관세청·항공사"},
+        ],
+        "hero_facts_title": "체크리스트 한눈에",
+        "section_label": "여행 도구 — 짐 싸기 체크리스트",
+        "about_name": "여행 짐 싸기 체크리스트",
+        "updated": tools_as_of,
+        "crumbs": cr_tool("짐 싸기 체크리스트"),
+        "jump_links": [
+            {"label": "일본\u00b7유럽\u00b7동남아\u00b7국내 겨울 체크리스트", "href": "#packing"},
+            {"label": "규정 항목 공식 출처", "href": "#sources"},
+        ],
+        "sections": [
+            {"t": "qa", "title": "한 줄 결론", "x": "체크리스트는 테마별로 따로 저장됩니다. **'미완료만 보기'**를 켜면 남은 항목만 보이고, 규정 항목에는 인천공항·외교부·국토교통부·관세청·항공사 공식 출처가 붙어 있습니다."},
+            {"t": "h2", "id": "packing", "x": "테마별 짐 싸기 체크리스트"},
+            {"t": "packing"},
+            {"t": "h2", "id": "sources", "x": "규정 항목 공식 출처"},
+            {"t": "sources", "items": TOOLS["packing"]["sources"]},
+            {"t": "callout", "tone": "warn", "title": "항공사별 기내 규정이 다릅니다", "x": "보조배터리·액체 규정은 항공사와 공항에서 바뀔 수 있습니다. 탑승 전 항공사 공지와 인천공항 안내를 다시 확인하세요."},
+            {"t": "h2", "id": "book", "x": "제휴 예약처 7곳 교차 비교"},
+            {"t": "crossbook", "query": "해외여행 준비물", "title": "숙소·투어를 예약처 7곳에서 교차 비교", "x": "LinkPrice 6곳(아고다·익스피디아·야놀자·마이리얼트립·클룩·KKday)과 쿠팡 트래블에서 바로 확인합니다.", "partners": ALL6},
+            shared_xbox("이어서 보기", "여행 준비 도구와 주말", "체크리스트에서 계산기·비교표·주말로 이어집니다.", [
+                {"k": "계산기 4종", "t": "보조배터리 Wh·액체·여권·경비", "note": "즉시 판정 + 해야 할 일 + 결과 복사", "url": "/ko/tools/calculators/"},
+                {"k": "3초 비교표", "t": "16개국 전압·콘센트·입국허가", "note": "한국 2구 그대로? 사전 전자입국? 수돗물?", "url": "/ko/tools/atlas/"},
+                {"k": "OFF DAY. 주말어때", "t": "주말어때 픽", "note": "이번 주말 나들이 5개 바로가기", "url": "/weekend/"},
+                {"k": "국내 겨울", "t": "온천·호캉스·스키 허브", "note": "가이드 5편 + 숙소 카드 8곳", "url": "/ko/korea/"},
+                {"k": "도쿄 가이드", "t": "도쿄 여행 가이드", "note": "숙소·교통·투어·eSIM·일정", "url": "/ko/tokyo/"},
+                {"k": "도구 허브", "t": "여행 도구 3종", "note": "비교표·계산기·체크리스트", "url": "/ko/tools/"},
+            ]),
+        ],
+        "faq": [
+            {"q": "체크한 내용이 저장되나요?", "a": "네. 이 브라우저의 localStorage에 테마별로 자동 저장돼 새로고침해도 유지됩니다. 다른 기기와는 동기화되지 않습니다."},
+            {"q": "'미완료만 보기'는 어떻게 쓰나요?", "a": "테마별 '미완료만 보기'를 켜면 이미 체크한 항목을 숨기고 남은 항목만 보여줍니다. 진행률 바와 개수도 같이 줄어듭니다."},
+            {"q": "규정 항목의 출처는 어디인가요?", "a": "인천국제공항, 외교부 해외안전여행, 국토교통부, 관세청, 대한항공 공식 안내를 기준으로 적었습니다. 항공사별 세부 규정은 탑승 전 공지를 확인하세요."},
+            {"q": "체크리스트를 초기화하려면?", "a": "테마별 '이 테마 초기화' 버튼을 누르면 그 테마의 체크만 지워집니다."},
+        ],
+    }
+    out.append(pack)
+    return out
 
 
 def build_v2_pages(cities: dict) -> list[dict]:
@@ -1959,11 +2677,18 @@ def build_v2_pages(cities: dict) -> list[dict]:
         out.append(build_stay_page(st))
 
     # tools (radar / calendar / weekend)
-    for key, cr_label in (("radar_page", "가격 레이더"), ("calendar_page", "일정 캘린더"), ("weekend_page", "주말 추천")):
+    for key, cr_label in (("radar_page", "가격 레이더"), ("calendar_page", "일정 캘린더"), ("weekend_page", "OFF DAY. 주말어때 픽")):
         pg = dict(V2_PAGES[key])
         pg.update({"kind": "tool", "lang": "ko", "updated": AS_OF,
                    "crumbs": CR_KOREA + [(cr_label, None)]})
+        if key == "weekend_page":
+            pg["hero_badge"] = TOOLS["offday"]["badge"]
+            pg["hero_compact"] = True
+            pg["hero_quick"] = TOOLS["offday"]["quick"]
+            pg["sections"] = [{"t": "offday_hub"}] + list(pg["sections"])
         out.append(pg)
+    # v3 tools: /ko/tools/ hub + atlas + calculators + packing
+    out.extend(build_tools_pages())
     return out
 
 
@@ -1989,6 +2714,11 @@ def build():
         p["crumbs"] = build_crumbs(p, cities)
 
     all_pages = [root_page] + pages + policy_pages + v2_pages
+    for p in all_pages:
+        if p.get("url") in HUB_IMAGES:
+            p["hero_image"] = HUB_IMAGES[p["url"]]
+        elif p.get("url") in GUIDE_IMAGES:
+            p["hero_image"] = GUIDE_IMAGES[p["url"]]
 
     # clean dist
     if DIST.exists():

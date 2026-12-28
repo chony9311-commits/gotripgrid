@@ -1,0 +1,937 @@
+{
+  "as_of": "2026-12-28",
+  "note": "16개국 전압·콘센트·입국허가·팁·수질·결제 정보와 여행 준비 계산기·짐 싸기 체크리스트 데이터. 입국허가는 대한민국 여권 소지자 기준 일반 정보이며, 출국 전 외교부 해외안전여행·대사관·항공사 공지를 다시 확인해야 합니다. 가격·환율은 실시간이 아닙니다.",
+  "destinations": [
+    {
+      "id": "japan",
+      "name_ko": "일본",
+      "name_en": "Japan",
+      "flag": "🇯🇵",
+      "region": "동아시아",
+      "flight_h": 2.2,
+      "flight_txt": "약 2시간 10분",
+      "visa": "무비자 90일",
+      "visa_free": true,
+      "preauth": false,
+      "voltage": "100V",
+      "freq": "50/60Hz",
+      "plug": "A·B",
+      "kr_plug": "변환 플러그 필요 (100V 강압기도)",
+      "tip": "없음 (일부 서비스료)",
+      "water": "수돗물 음용 가능",
+      "shower": "샤워필터 불필요",
+      "pay": "IC 교통카드·현금·QR",
+      "budget": "중",
+      "budget_txt": "하루 8~12만 원",
+      "seasons": [
+        "봄·가을",
+        "겨울"
+      ],
+      "season_txt": "봄·가을(벚꽃·단풍), 겨울(온천·스키)",
+      "note": "100V A·B형이라 한국 220V 기기는 변환 플러그와 강압기가 필요합니다. 110V 호환 기기는 플러그만.",
+      "kr_fit": "no",
+      "kr_fit_txt": "변환 플러그 필요 (100V A·B)",
+      "water_ok": true,
+      "water_txt": "음용 가능",
+      "freq_txt": "100V · 50/60Hz"
+    },
+    {
+      "id": "taiwan",
+      "name_ko": "대만",
+      "name_en": "Taiwan",
+      "flag": "🇹🇼",
+      "region": "동아시아",
+      "flight_h": 2.5,
+      "flight_txt": "약 2시간 30분",
+      "visa": "무비자 90일",
+      "visa_free": true,
+      "preauth": false,
+      "voltage": "110V",
+      "freq": "60Hz",
+      "plug": "A·B",
+      "kr_plug": "변환 플러그 필요 (110V 강압기도)",
+      "tip": "없음 (호텔·식당 일부)",
+      "water": "수돗물 직접 음용 비권장 (정수기 보편)",
+      "shower": "샤워필터 선택",
+      "pay": "이지카드·현금·카드",
+      "budget": "저",
+      "budget_txt": "하루 6~10만 원",
+      "seasons": [
+        "겨울",
+        "봄·가을"
+      ],
+      "season_txt": "11~3월 건조·선선",
+      "note": "110V A·B형. 지하철·편의점 결제는 이지카드(悠遊卡)가 편합니다.",
+      "kr_fit": "no",
+      "kr_fit_txt": "변환 플러그 필요 (110V A·B)",
+      "water_ok": false,
+      "water_txt": "직접 음용 비권장 (정수)",
+      "freq_txt": "110V · 60Hz"
+    },
+    {
+      "id": "hongkong",
+      "name_ko": "홍콩",
+      "name_en": "Hong Kong",
+      "flag": "🇭🇰",
+      "region": "동아시아",
+      "flight_h": 3.5,
+      "flight_txt": "약 3시간 30분",
+      "visa": "무비자 90일",
+      "visa_free": true,
+      "preauth": false,
+      "voltage": "220V",
+      "freq": "50Hz",
+      "plug": "G형 (영국식 3핀)",
+      "kr_plug": "변환 플러그 필요",
+      "tip": "관행 있음 (서비스료 10% 별도)",
+      "water": "수돗물 음용 가능 (정수 권장)",
+      "shower": "샤워필터 불필요",
+      "pay": "옥토퍼스 카드·현금·카드",
+      "budget": "고",
+      "budget_txt": "하루 12~18만 원",
+      "seasons": [
+        "봄·가을",
+        "겨울"
+      ],
+      "season_txt": "10~3월 선선·건조",
+      "note": "220V지만 G형 3핀이라 변환 플러그가 필수입니다.",
+      "kr_fit": "no",
+      "kr_fit_txt": "G형 변환 플러그 필요",
+      "water_ok": true,
+      "water_txt": "음용 가능 (정수 권장)",
+      "freq_txt": "220V · 50Hz"
+    },
+    {
+      "id": "china",
+      "name_ko": "중국",
+      "name_en": "China",
+      "flag": "🇨🇳",
+      "region": "동아시아",
+      "flight_h": 2.5,
+      "flight_txt": "약 2~3시간 (베이징·상하이)",
+      "visa": "무비자 30일 시범 (2026-12-31까지 — 연장 여부 확인)",
+      "visa_free": true,
+      "preauth": false,
+      "voltage": "220V",
+      "freq": "50Hz",
+      "plug": "A·I·C",
+      "kr_plug": "C형은 호텔 일부 — 변환 플러그 권장",
+      "tip": "없음 (관광지 일부)",
+      "water": "수돗물 직접 음용 비권장",
+      "shower": "샤워필터 선택",
+      "pay": "알리페이·위챗페이·현금",
+      "budget": "저",
+      "budget_txt": "하루 6~10만 원",
+      "seasons": [
+        "봄·가을"
+      ],
+      "season_txt": "4~5월·9~10월",
+      "note": "무비자 시범 기간이 2026-12-31까지로 안내돼 있어 출국 전 외교부 공지를 꼭 확인하세요.",
+      "kr_fit": "partial",
+      "kr_fit_txt": "C형 호텔 일부만 호환",
+      "water_ok": false,
+      "water_txt": "직접 음용 비권장",
+      "freq_txt": "220V · 50Hz"
+    },
+    {
+      "id": "vietnam",
+      "name_ko": "베트남",
+      "name_en": "Vietnam",
+      "flag": "🇻🇳",
+      "region": "동남아",
+      "flight_h": 5.5,
+      "flight_txt": "약 5~6시간",
+      "visa": "무비자 45일",
+      "visa_free": true,
+      "preauth": false,
+      "voltage": "220V",
+      "freq": "50Hz",
+      "plug": "A·C·F",
+      "kr_plug": "C·F형 대체로 호환 (A형은 변환)",
+      "tip": "관행 있음 (소액)",
+      "water": "수돗물 음용 불가 · 생수",
+      "shower": "샤워필터 권장",
+      "pay": "현금·QR(모모)·카드 일부",
+      "budget": "저",
+      "budget_txt": "하루 4~8만 원",
+      "seasons": [
+        "봄·가을",
+        "겨울"
+      ],
+      "season_txt": "11~4월 건기",
+      "note": "220V C·F형은 한국 플러그와 대체로 맞습니다. 110V 기기는 강압기 필요.",
+      "kr_fit": "yes",
+      "kr_fit_txt": "C·F 그대로 꽂힘",
+      "water_ok": false,
+      "water_txt": "음용 불가 · 생수",
+      "freq_txt": "220V · 50Hz"
+    },
+    {
+      "id": "thailand",
+      "name_ko": "태국",
+      "name_en": "Thailand",
+      "flag": "🇹🇭",
+      "region": "동남아",
+      "flight_h": 5.5,
+      "flight_txt": "약 5~6시간",
+      "visa": "무비자 30일 (2025-05 조정 — 확인 필요)",
+      "visa_free": true,
+      "preauth": false,
+      "voltage": "230V",
+      "freq": "50Hz",
+      "plug": "A·B·C",
+      "kr_plug": "C형 일부 — 변환 플러그 권장",
+      "tip": "관행 있음 (일부)",
+      "water": "수돗물 음용 불가",
+      "shower": "샤워필터 권장",
+      "pay": "현금·QR·카드",
+      "budget": "저",
+      "budget_txt": "하루 5~9만 원",
+      "seasons": [
+        "겨울"
+      ],
+      "season_txt": "11~2월 건기",
+      "note": "무비자 체류 기간이 조정된 이력이 있어 출국 전 외교부·태국 이민국 공지를 확인하세요.",
+      "kr_fit": "partial",
+      "kr_fit_txt": "C형 일부 호환 · A·B는 변환",
+      "water_ok": false,
+      "water_txt": "음용 불가 · 생수",
+      "freq_txt": "230V · 50Hz"
+    },
+    {
+      "id": "singapore",
+      "name_ko": "싱가포르",
+      "name_en": "Singapore",
+      "flag": "🇸🇬",
+      "region": "동남아",
+      "flight_h": 6.5,
+      "flight_txt": "약 6시간 30분",
+      "visa": "무비자 90일",
+      "visa_free": true,
+      "preauth": false,
+      "voltage": "230V",
+      "freq": "50Hz",
+      "plug": "G형 (영국식 3핀)",
+      "kr_plug": "변환 플러그 필요",
+      "tip": "없음 (세금·서비스료 포함)",
+      "water": "수돗물 음용 가능",
+      "shower": "샤워필터 불필요",
+      "pay": "카드·EZ-Link·페이낫",
+      "budget": "고",
+      "budget_txt": "하루 15~25만 원",
+      "seasons": [
+        "연중"
+      ],
+      "season_txt": "연중 무난 (우기 11~1월)",
+      "note": "플러그는 G형. 초경량 음주·흡연 규정이 엄격합니다.",
+      "kr_fit": "no",
+      "kr_fit_txt": "G형 변환 플러그 필요",
+      "water_ok": true,
+      "water_txt": "음용 가능",
+      "freq_txt": "230V · 50Hz"
+    },
+    {
+      "id": "malaysia",
+      "name_ko": "말레이시아",
+      "name_en": "Malaysia",
+      "flag": "🇲🇾",
+      "region": "동남아",
+      "flight_h": 6.5,
+      "flight_txt": "약 6시간 30분",
+      "visa": "무비자 90일",
+      "visa_free": true,
+      "preauth": false,
+      "voltage": "240V",
+      "freq": "50Hz",
+      "plug": "G형 (영국식 3핀)",
+      "kr_plug": "변환 플러그 필요",
+      "tip": "없음 (서비스료 10%)",
+      "water": "끓여 마시기 권장",
+      "shower": "샤워필터 권장",
+      "pay": "카드·현금·QR",
+      "budget": "저",
+      "budget_txt": "하루 6~10만 원",
+      "seasons": [
+        "연중",
+        "봄·가을"
+      ],
+      "season_txt": "연중 (3~4월·10~11월 건기)",
+      "note": "G형 플러그. 쿠알라룸푸르 시내는 도보+그랩이 편합니다.",
+      "kr_fit": "no",
+      "kr_fit_txt": "G형 변환 플러그 필요",
+      "water_ok": false,
+      "water_txt": "끓여 마시기 권장",
+      "freq_txt": "240V · 50Hz"
+    },
+    {
+      "id": "france",
+      "name_ko": "프랑스",
+      "name_en": "France",
+      "flag": "🇫🇷",
+      "region": "유럽",
+      "flight_h": 12.5,
+      "flight_txt": "약 12~13시간",
+      "visa": "무비자 90일 / 180일 (솅겐)",
+      "visa_free": true,
+      "preauth": false,
+      "voltage": "230V",
+      "freq": "50Hz",
+      "plug": "C·E",
+      "kr_plug": "C형 호환 (E형은 C 대응)",
+      "tip": "관행 있음 (소액·반올림)",
+      "water": "수돗물 음용 가능",
+      "shower": "샤워필터 불필요",
+      "pay": "비접촉 카드·Navigo 교통",
+      "budget": "고",
+      "budget_txt": "하루 15~22만 원",
+      "seasons": [
+        "봄·가을",
+        "여름"
+      ],
+      "season_txt": "4~6월·9~10월",
+      "note": "솅겐 90일/180일 규정. 한국 C형 플러그가 대체로 맞습니다.",
+      "kr_fit": "yes",
+      "kr_fit_txt": "C형 그대로 꽂힘",
+      "water_ok": true,
+      "water_txt": "음용 가능",
+      "freq_txt": "230V · 50Hz"
+    },
+    {
+      "id": "uk",
+      "name_ko": "영국",
+      "name_en": "United Kingdom",
+      "flag": "🇬🇧",
+      "region": "유럽",
+      "flight_h": 12.0,
+      "flight_txt": "약 11~14시간",
+      "visa": "무비자 6개월 · ETA 사전 신청 필요",
+      "visa_free": true,
+      "preauth": true,
+      "voltage": "230V",
+      "freq": "50Hz",
+      "plug": "G형 (영국식 3핀)",
+      "kr_plug": "변환 플러그 필요",
+      "tip": "관행 있음 (10% 내외 선택)",
+      "water": "수돗물 음용 가능",
+      "shower": "샤워필터 불필요",
+      "pay": "비접촉 카드·Oyster·Contactless",
+      "budget": "고",
+      "budget_txt": "하루 15~25만 원",
+      "seasons": [
+        "봄·가을",
+        "여름"
+      ],
+      "season_txt": "5~9월",
+      "note": "전자여행허가(ETA)를 출국 전에 신청해야 합니다. G형 플러그.",
+      "kr_fit": "no",
+      "kr_fit_txt": "G형 변환 플러그 필요",
+      "water_ok": true,
+      "water_txt": "음용 가능",
+      "freq_txt": "230V · 50Hz"
+    },
+    {
+      "id": "switzerland",
+      "name_ko": "스위스",
+      "name_en": "Switzerland",
+      "flag": "🇨🇭",
+      "region": "유럽",
+      "flight_h": 11.5,
+      "flight_txt": "약 11~12시간",
+      "visa": "무비자 90일 / 180일 (솅겐)",
+      "visa_free": true,
+      "preauth": false,
+      "voltage": "230V",
+      "freq": "50Hz",
+      "plug": "C·J",
+      "kr_plug": "C형 호환 (J형은 변환)",
+      "tip": "없음 / 반올림",
+      "water": "수돗물·공공 분수 음용 가능",
+      "shower": "샤워필터 불필요",
+      "pay": "카드·현금(CHF)",
+      "budget": "고",
+      "budget_txt": "하루 20~30만 원",
+      "seasons": [
+        "봄·가을",
+        "여름"
+      ],
+      "season_txt": "6~9월 (겨울 스키 12~3월)",
+      "note": "물가가 최상위권. 교통 패스(Swiss Travel Pass)를 미리 계산해 보세요.",
+      "kr_fit": "yes",
+      "kr_fit_txt": "C형 그대로 꽂힘 (J형 변환)",
+      "water_ok": true,
+      "water_txt": "음용 가능 (공공 분수 포함)",
+      "freq_txt": "230V · 50Hz"
+    },
+    {
+      "id": "czech",
+      "name_ko": "체코",
+      "name_en": "Czechia",
+      "flag": "🇨🇿",
+      "region": "유럽",
+      "flight_h": 11.0,
+      "flight_txt": "약 11시간",
+      "visa": "무비자 90일 / 180일 (솅겐)",
+      "visa_free": true,
+      "preauth": false,
+      "voltage": "230V",
+      "freq": "50Hz",
+      "plug": "C·E",
+      "kr_plug": "C형 호환",
+      "tip": "관행 있음 (10% 내외)",
+      "water": "수돗물 음용 가능",
+      "shower": "샤워필터 불필요",
+      "pay": "카드·현금(CZK)",
+      "budget": "중",
+      "budget_txt": "하루 10~15만 원",
+      "seasons": [
+        "봄·가을",
+        "겨울"
+      ],
+      "season_txt": "5~9월, 겨울 크리스마스 마켓",
+      "note": "체코 코루나(CZK) 현금이 아직 유용한 곳이 있습니다.",
+      "kr_fit": "yes",
+      "kr_fit_txt": "C형 그대로 꽂힘",
+      "water_ok": true,
+      "water_txt": "음용 가능",
+      "freq_txt": "230V · 50Hz"
+    },
+    {
+      "id": "usa",
+      "name_ko": "미국",
+      "name_en": "United States",
+      "flag": "🇺🇸",
+      "region": "미주·오세아니아",
+      "flight_h": 12.5,
+      "flight_txt": "약 11~14시간",
+      "visa": "무비자 90일 · ESTA 사전 승인",
+      "visa_free": true,
+      "preauth": true,
+      "voltage": "120V",
+      "freq": "60Hz",
+      "plug": "A·B",
+      "kr_plug": "변환 플러그 + 강압기 필요",
+      "tip": "필수적 (15~20%)",
+      "water": "수돗물 대부분 음용 가능",
+      "shower": "샤워필터 불필요",
+      "pay": "카드·현금(USD)",
+      "budget": "고",
+      "budget_txt": "하루 20~30만 원",
+      "seasons": [
+        "봄·가을",
+        "여름"
+      ],
+      "season_txt": "4~6월·9~10월",
+      "note": "ESTA를 출국 전 신청. 120V A·B형이라 강압기와 변환 플러그가 필요합니다.",
+      "kr_fit": "no",
+      "kr_fit_txt": "A·B + 120V 강압기 필요",
+      "water_ok": true,
+      "water_txt": "대부분 음용 가능",
+      "freq_txt": "120V · 60Hz"
+    },
+    {
+      "id": "canada",
+      "name_ko": "캐나다",
+      "name_en": "Canada",
+      "flag": "🇨🇦",
+      "region": "미주·오세아니아",
+      "flight_h": 12.0,
+      "flight_txt": "약 11~13시간",
+      "visa": "무비자 6개월 · eTA 필요 (항공)",
+      "visa_free": true,
+      "preauth": true,
+      "voltage": "120V",
+      "freq": "60Hz",
+      "plug": "A·B",
+      "kr_plug": "변환 플러그 + 강압기 필요",
+      "tip": "관행 있음 (15~20%)",
+      "water": "수돗물 음용 가능",
+      "shower": "샤워필터 불필요",
+      "pay": "카드·현금(CAD)",
+      "budget": "고",
+      "budget_txt": "하루 18~28만 원",
+      "seasons": [
+        "봄·가을",
+        "여름"
+      ],
+      "season_txt": "6~9월 (겨울 12~2월)",
+      "note": "항공편 이용 시 eTA가 필요합니다. 120V A·B형.",
+      "kr_fit": "no",
+      "kr_fit_txt": "A·B + 120V 강압기 필요",
+      "water_ok": true,
+      "water_txt": "음용 가능",
+      "freq_txt": "120V · 60Hz"
+    },
+    {
+      "id": "australia",
+      "name_ko": "호주",
+      "name_en": "Australia",
+      "flag": "🇦🇺",
+      "region": "미주·오세아니아",
+      "flight_h": 10.5,
+      "flight_txt": "약 10~11시간",
+      "visa": "무비자 3개월 · ETA 필요",
+      "visa_free": true,
+      "preauth": true,
+      "voltage": "230V",
+      "freq": "50Hz",
+      "plug": "I형",
+      "kr_plug": "변환 플러그 필요",
+      "tip": "없음 (선택)",
+      "water": "수돗물 음용 가능",
+      "shower": "샤워필터 불필요",
+      "pay": "카드·현금(AUD)",
+      "budget": "고",
+      "budget_txt": "하루 15~25만 원",
+      "seasons": [
+        "봄·가을",
+        "여름"
+      ],
+      "season_txt": "남반구 — 12~2월 여름, 9~11월 봄",
+      "note": "I형 플러그. ETA 앱으로 신청합니다.",
+      "kr_fit": "no",
+      "kr_fit_txt": "I형 변환 플러그 필요",
+      "water_ok": true,
+      "water_txt": "음용 가능",
+      "freq_txt": "230V · 50Hz"
+    },
+    {
+      "id": "uae",
+      "name_ko": "아랍에미리트",
+      "name_en": "UAE",
+      "flag": "🇦🇪",
+      "region": "중동",
+      "flight_h": 9.5,
+      "flight_txt": "약 9~10시간",
+      "visa": "무비자 90일",
+      "visa_free": true,
+      "preauth": false,
+      "voltage": "220~240V",
+      "freq": "50Hz",
+      "plug": "G형 (영국식 3핀)",
+      "kr_plug": "변환 플러그 필요",
+      "tip": "관행 있음 (10~15%)",
+      "water": "수돗물 직접 음용 비권장",
+      "shower": "샤워필터 권장",
+      "pay": "카드·현금·애플페이",
+      "budget": "고",
+      "budget_txt": "하루 15~25만 원",
+      "seasons": [
+        "겨울"
+      ],
+      "season_txt": "11~3월 (여름 6~9월 40℃↑)",
+      "note": "G형 플러그. 라마단·금요일 예배 시간 일부 시설 운영이 달라집니다.",
+      "kr_fit": "no",
+      "kr_fit_txt": "G형 변환 플러그 필요",
+      "water_ok": false,
+      "water_txt": "직접 음용 비권장",
+      "freq_txt": "220~240V · 50Hz"
+    }
+  ],
+  "atlas": {
+    "updated": "2026-12-28",
+    "regions": [
+      "동아시아",
+      "동남아",
+      "유럽",
+      "미주·오세아니아",
+      "중동"
+    ],
+    "sources": [
+      {
+        "label": "외교부 해외안전여행 (국가별 입국 규정·여권 유효기간·치안)",
+        "url": "https://www.0404.go.kr/",
+        "note": "입국허가·무비자 체류 기간은 국가별 여행경보·입국 정보에서 확인합니다. 규정은 예고 없이 바뀔 수 있어 출국 전에 다시 확인하세요."
+      },
+      {
+        "label": "인천국제공항 — 여객 안내 (출입국·보안검색)",
+        "url": "https://www.airport.kr/",
+        "note": "기내 반입 제한 품목과 출입국 절차 일반 안내."
+      },
+      {
+        "label": "국토교통부 — 항공 보안·위험물 안내",
+        "url": "https://www.molit.go.kr/",
+        "note": "리튬이온 보조배터리 등 위험물 반입 기준 일반 안내."
+      },
+      {
+        "label": "관세청 — 여행자 휴대품 통관 안내",
+        "url": "https://www.customs.go.kr/",
+        "note": "해외 구매·면세 한도와 반입 신고 일반 안내."
+      }
+    ],
+    "note": "전압·주파수·콘센트 모양은 각국 표준·공개 안내를 대조해 정리했습니다. '한국형 플러그' 열은 한국 220V C·F형 플러그가 그대로 맞는지에 대한 일반 안내이며, 기기(110V 호환 여부)에 따라 강압기가 필요합니다. 팁·수질은 일반적인 관행으로 개별 매장·지역에 따라 다릅니다. 확인일 2026-12-28."
+  },
+  "packing": {
+    "themes": [
+      {
+        "id": "japan",
+        "name": "일본",
+        "sub": "도쿄·오사카 겨울·봄",
+        "emoji": "🇯🇵",
+        "items": [
+          {
+            "id": "passport",
+            "label": "여권 (출국일 기준 6개월 이상 잔여)",
+            "reg": true,
+            "src": "외교부 해외안전여행 — 여권 유효기간 요건"
+          },
+          {
+            "id": "plug",
+            "label": "100V 변환 플러그 (A·B형)",
+            "reg": true,
+            "src": "일본 100V A·B형 콘센트 — 변환 플러그 필요"
+          },
+          {
+            "id": "voltage",
+            "label": "110V 호환 충전기·면도기 (아니면 강압기)",
+            "reg": true,
+            "src": "일본 100V 전원 — 220V 기기는 강압기 필요"
+          },
+          {
+            "id": "powerbank",
+            "label": "보조배터리 (기내 반입, 단자 절연·선반 보관 금지)",
+            "reg": true,
+            "src": "국토교통부·인천공항 — 보조배터리 기내 반입 규정"
+          },
+          {
+            "id": "meds",
+            "label": "상비약 (처방약은 영문 처방전)",
+            "reg": true,
+            "src": "관세청 — 의약품 반입 안내"
+          },
+          {
+            "id": "esim",
+            "label": "eSIM·포켓와이파이"
+          },
+          {
+            "id": "iccard",
+            "label": "IC 교통카드(스이카·ICOCA) 또는 모바일 패스"
+          },
+          {
+            "id": "cash",
+            "label": "엔화 현금 (소액)"
+          },
+          {
+            "id": "warm",
+            "label": "목도리·장갑·얇은 패딩 (겨울)"
+          },
+          {
+            "id": "shoes",
+            "label": "오래 걷는 편한 신발"
+          },
+          {
+            "id": "umbrella",
+            "label": "접이식 우산"
+          },
+          {
+            "id": "copy",
+            "label": "여권 사본·사진"
+          },
+          {
+            "id": "insurance",
+            "label": "여행자보험 증권"
+          }
+        ]
+      },
+      {
+        "id": "europe",
+        "name": "유럽",
+        "sub": "솅겐 4개국·영국",
+        "emoji": "🇪🇺",
+        "items": [
+          {
+            "id": "passport",
+            "label": "여권 (솅겐: 출국일 기준 3개월 이상 + 발급 10년 이내)",
+            "reg": true,
+            "src": "외교부 해외안전여행 — 솅겐 여권 요건"
+          },
+          {
+            "id": "eta",
+            "label": "영국 ETA 등 전자여행허가 사전 신청",
+            "reg": true,
+            "src": "외교부 해외안전여행 — 영국 ETA 안내"
+          },
+          {
+            "id": "plug",
+            "label": "C형 플러그 (영국은 G형 변환 플러그)",
+            "reg": true,
+            "src": "유럽 230V C·E형, 영국 G형"
+          },
+          {
+            "id": "powerbank",
+            "label": "보조배터리 (기내 반입, 단자 절연)",
+            "reg": true,
+            "src": "국토교통부·인천공항 — 보조배터리 기내 반입 규정"
+          },
+          {
+            "id": "meds",
+            "label": "상비약·처방전 영문본",
+            "reg": true,
+            "src": "관세청 — 의약품 반입 안내"
+          },
+          {
+            "id": "cards",
+            "label": "해외 결제 카드 2장 + 현금 소액"
+          },
+          {
+            "id": "bookings",
+            "label": "박물관·열차 시간제 예약 확인서 오프라인 저장"
+          },
+          {
+            "id": "esim",
+            "label": "eSIM·현지 SIM"
+          },
+          {
+            "id": "rain",
+            "label": "방수 재킷·소형 우산"
+          },
+          {
+            "id": "layers",
+            "label": "보온 레이어 (겨울)"
+          },
+          {
+            "id": "bag",
+            "label": "도난 방지 크로스백"
+          },
+          {
+            "id": "transit",
+            "label": "교통 앱·도시 패스"
+          },
+          {
+            "id": "insurance",
+            "label": "여행자보험 증권"
+          }
+        ]
+      },
+      {
+        "id": "sea",
+        "name": "동남아",
+        "sub": "베트남·태국·싱가포르·말레이시아",
+        "emoji": "🌴",
+        "items": [
+          {
+            "id": "passport",
+            "label": "여권 (출국일 기준 6개월 이상 잔여 권장)",
+            "reg": true,
+            "src": "외교부 해외안전여행 — 동남아 입국 요건"
+          },
+          {
+            "id": "visa",
+            "label": "입국 허가·전자신고 해당국 확인 (태국 무비자 기간 등)",
+            "reg": true,
+            "src": "외교부 해외안전여행 — 국가별 입국 규정"
+          },
+          {
+            "id": "powerbank",
+            "label": "보조배터리 (기내 반입, 단자 절연)",
+            "reg": true,
+            "src": "국토교통부·인천공항 — 보조배터리 기내 반입 규정"
+          },
+          {
+            "id": "meds",
+            "label": "위장약·지사제·모기 기피제",
+            "reg": true,
+            "src": "관세청 — 의약품 반입 안내"
+          },
+          {
+            "id": "plug",
+            "label": "C·F형 호환 확인 (A형·G형 국가는 변환 플러그)",
+            "reg": true,
+            "src": "동남아 220~240V — 국가별 콘센트 타입 확인"
+          },
+          {
+            "id": "sun",
+            "label": "자외선 차단제·모자·선글라스"
+          },
+          {
+            "id": "longsleeve",
+            "label": "얇은 긴팔 (냉방·사원 예절)"
+          },
+          {
+            "id": "drybag",
+            "label": "방수팩·건조대"
+          },
+          {
+            "id": "rain",
+            "label": "우비·접이식 우산 (스콜)"
+          },
+          {
+            "id": "tissue",
+            "label": "휴대용 티슈·손소독제"
+          },
+          {
+            "id": "sandals",
+            "label": "슬리퍼·아쿠아슈즈"
+          },
+          {
+            "id": "esim",
+            "label": "eSIM·현지 SIM"
+          },
+          {
+            "id": "cash",
+            "label": "현금(달러·현지화) + 카드"
+          },
+          {
+            "id": "insurance",
+            "label": "여행자보험 증권"
+          }
+        ]
+      },
+      {
+        "id": "korea-winter",
+        "name": "국내 겨울",
+        "sub": "온천·스키·호캉스·해돋이",
+        "emoji": "🇰🇷",
+        "items": [
+          {
+            "id": "id",
+            "label": "신분증·운전면허증 (모바일 신분증 포함)"
+          },
+          {
+            "id": "powerbank",
+            "label": "보조배터리·충전기 (기내반입 시 단자 절연)",
+            "reg": true,
+            "src": "국토교통부·인천공항 — 보조배터리 기내 반입 규정"
+          },
+          {
+            "id": "warm",
+            "label": "방한 패딩·목도리·장갑·핫팩"
+          },
+          {
+            "id": "crampon",
+            "label": "미끄럼 방지 아이젠·등산화 (설산)"
+          },
+          {
+            "id": "ski",
+            "label": "스키·보드 장비 (렌탈 예약 확인)"
+          },
+          {
+            "id": "swim",
+            "label": "수영복·수건 (온천·루프탑 온수풀)"
+          },
+          {
+            "id": "meds",
+            "label": "감기약·진통제·소화제",
+            "reg": true,
+            "src": "관세청 — 의약품 반입 안내"
+          },
+          {
+            "id": "transit",
+            "label": "교통카드·하이패스"
+          },
+          {
+            "id": "booking",
+            "label": "숙소 예약 확인서·무료 취소 마감일 메모"
+          },
+          {
+            "id": "camera",
+            "label": "카메라·삼각대·보조배터리 (해돋이)"
+          },
+          {
+            "id": "chain",
+            "label": "차량 스노우체인·겨울용품 (산간 도로)",
+            "reg": true,
+            "src": "국토교통부 — 겨울철 안전운전·월동장비 안내"
+          },
+          {
+            "id": "thermos",
+            "label": "보온병·간식"
+          },
+          {
+            "id": "insurance",
+            "label": "국내 여행자보험 (선택)"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "인천국제공항 — 여객 안내(기내 반입 제한 품목·보안검색)",
+        "url": "https://www.airport.kr/",
+        "note": "액체류 100ml 용기·1L 지퍼백 1개, 보조배터리 기내 반입 등 일반 안내."
+      },
+      {
+        "label": "외교부 해외안전여행 — 국가별 입국 정보·여권 유효기간",
+        "url": "https://www.0404.go.kr/",
+        "note": "무비자 체류 기간, 여권 잔여 유효기간, 전자여행허가(ETA·ESTA·eTA) 안내."
+      },
+      {
+        "label": "국토교통부 — 항공 보안·위험물",
+        "url": "https://www.molit.go.kr/",
+        "note": "리튬이온 보조배터리(100Wh·160Wh 기준) 등 위험물 반입 기준."
+      },
+      {
+        "label": "관세청 — 여행자 휴대품 통관",
+        "url": "https://www.customs.go.kr/",
+        "note": "면세 한도, 의약품·식품 반입 신고 안내."
+      },
+      {
+        "label": "대한항공 — 수하물 안내",
+        "url": "https://www.koreanair.com/",
+        "note": "보조배터리 단자 절연·좌석 선반 보관 금지 등 항공사별 기내 규정은 탑승 전 공지 확인."
+      }
+    ]
+  },
+  "offday": {
+    "badge": "OFF DAY. 주말어때 픽",
+    "title": "주말어때 — 3초 만에 주말 정하기",
+    "sub": "OFF DAY. 인스타에서 온 주말 나들이러라면, 아래 5개 버튼 중 하나만 누르세요. 실제 사진과 공개 확인된 요금만 적었습니다.",
+    "quick": [
+      {
+        "emoji": "🧭",
+        "label": "이번 주말 나들이",
+        "sub": "이번·다음 주말 추천 6선",
+        "url": "/weekend/#picks"
+      },
+      {
+        "emoji": "♨️",
+        "label": "겨울 온천·호캉스",
+        "sub": "온천·스키·호캉스 가이드 5편",
+        "url": "/ko/korea/"
+      },
+      {
+        "emoji": "📅",
+        "label": "설 연휴 D-day",
+        "sub": "2027 설 연휴 2/6~2/9 · 예약 캘린더",
+        "url": "/calendar/"
+      },
+      {
+        "emoji": "🌐",
+        "label": "16개국 전압·입국 표",
+        "sub": "전압·콘센트·입국허가 3초 비교",
+        "url": "/ko/tools/atlas/"
+      },
+      {
+        "emoji": "🧳",
+        "label": "기내반입 계산기·체크리스트",
+        "sub": "보조배터리 Wh·액체 100ml·여권·짐싸기",
+        "url": "/ko/tools/calculators/"
+      }
+    ],
+    "courses": [
+      {
+        "theme": "스키·설원",
+        "title": "평창 스키 1박2일 — 휘닉스 파크",
+        "x": "스노우빌리지·곤돌라 패키지. 극성수기 1차는 1/3까지.",
+        "img": "guide-winter-ski",
+        "url": "/ko/korea/winter-ski/",
+        "meta": "강원 평창 · 공식 요금표"
+      },
+      {
+        "theme": "온천·노천탕",
+        "title": "충주 수안보 온천 — 호텔 안 노천온천사우나",
+        "x": "온돌방과 온천사우나 동선이 짧은 겨울 주말 코스.",
+        "img": "guide-onsen",
+        "url": "/ko/korea/onsen/",
+        "meta": "충북 충주 · 공개 요금표"
+      },
+      {
+        "theme": "호캉스·겨울 바다",
+        "title": "부산 해운대 — L7 루프탑 온수풀",
+        "x": "해운대역·해변 모두 도보권. 차 없이 가는 겨울 바다.",
+        "img": "guide-hotelcation",
+        "url": "/ko/korea/hotelcation/",
+        "meta": "부산 해운대 · 예약처 확인"
+      }
+    ]
+  }
+}

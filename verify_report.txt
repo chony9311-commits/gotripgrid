@@ -1,36 +1,39 @@
 ==============================================================================
 TripGrid verify.py — QA report
-site_url = https://gotripgrid.com  ·  dist = /workspace/work/travel-affiliate-web-v2/dist
+site_url = https://gotripgrid.com  ·  dist = /workspace/work/gotripgrid-push/dist
 ==============================================================================
-[1] HTML files: total 74 · sitemap pages 73 · 404.html 1
-    Seoul (EN): 24 pages · Tokyo (KO): 24 pages · root + policies: 25
+[1] HTML files: total 78 · sitemap pages 77 · 404.html 1
+    Seoul (EN): 24 pages · Tokyo (KO): 24 pages · root + policies: 29
       seoul: 01 Overview 1 | 02 Stay 5 | 03 Hotels 4 | 04 Transit 3 | 05 Tours 5 | 06 eSIM/Money 2 | 07 Itineraries 3 | 08 Pre-trip 1
       tokyo: 01 Overview 1 | 02 Stay 5 | 03 Hotels 4 | 04 Transit 3 | 05 Tours 5 | 06 eSIM/Money 2 | 07 Itineraries 3 | 08 Pre-trip 1
 [2] <title> missing 0 · description missing 0 · canonical missing 0 · canonical mismatch 0
 [3] JSON-LD parse errors 0 · schema type gaps 0 · aggregateRating/Review 0
 [4] lang issues 0 · h1 issues 0 · JS usage 0 · http outbound 0
-    motion.js (defer, optional) present on 74/74 pages · missing 0
-[5] Internal links checked 5403 · anchors checked 587 · broken 0
-[6] sitemap.xml: 73 URLs · <lastmod> 73 · pages(excl 404) 73
+    motion.js (defer, optional) present on 78/78 pages · missing 0
+[5] Internal links checked 6034 · anchors checked 662 · broken 0
+[6] sitemap.xml: 77 URLs · <lastmod> 77 · pages(excl 404) 77
 [7] Required infra files missing: 0 
     robots.txt: bots missing none · sitemap line ok
-    llms.txt: 209 lines · hubs referenced ok
+    llms.txt: 218 lines · hubs referenced ok
     _headers: 20 lines · _redirects: 18 lines
-[8] Affiliate anchors (rel=sponsored): 227 · merchants used: {'agoda': 42, 'expedia': 37, 'yanolja': 20, 'myrealtrip': 40, 'klook': 50, 'kkday': 38}
+[8] Affiliate anchors (rel=sponsored): 273 · merchants used: {'agoda': 46, 'expedia': 41, 'yanolja': 24, 'myrealtrip': 44, 'klook': 54, 'kkday': 42, 'coupang_travel': 22}
     rel bad 0 · target bad 0 · domain/tu bad 0 · account bad 0 · unknown merchant 0 · missing '광고/제휴 링크' notice 0
+    Coupang Travel: short-link bad 0 · missing Coupang notice 0 · links 22
 [9] Chrome coverage: cross-box missing 0 · breadcrumb missing (non-root) 0 · disclosure strip missing 0 · inline style attrs 0
-[10] rss.xml: items 73 · problems 0
+[10] rss.xml: items 77 · problems 0
 [11] v2 content checks: required pages missing 0 · problems 0
+[12] v3 checks: pages 4 · photos 30 files / 124 <img> tags (lazy 97 · eager 27) · problems 0
 
 Summary
 ------------------------------------------------------------------------------
-  HTML pages (excl. 404) ....... 73
+  HTML pages (excl. 404) ....... 77
   Broken internal links ........ 0
   JSON-LD parse errors ......... 0
   Missing title/desc/canonical . 0 / 0 / 0
-  sitemap URLs ................. 73 (pages 73)
-  Affiliate buttons ............ 227 across 6 merchants
-  RSS items .................... 73 (pages 73)
+  sitemap URLs ................. 77 (pages 77)
+  Affiliate buttons ............ 273 across 7 merchants (incl. coupon: coupang_travel 22)
+  Real photos (WebP + sources) .. 30 files · 124 <img> tags
+  RSS items .................... 77 (pages 77)
   FAILURES ..................... 0
   RESULT: PASS ✅
 ==============================================================================

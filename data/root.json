@@ -1,9 +1,9 @@
 {
   "title": "TripGrid — Honest Travel Guides: Seoul (EN) · Tokyo (KO) · Korea Winter Stays (KO)",
-  "description": "Independent, human-edited travel comparisons for Seoul (English), Tokyo (Korean) and Korea winter stays (Korean): 10-second comparison matrix, weekday-vs-weekend price radar, D-day calendar, weekend picks. No fake ratings, no invented live prices.",
+  "description": "Independent, human-edited travel comparisons for Seoul (English), Tokyo (Korean) and Korea winter stays (Korean) — with real photos, a 16-country voltage & entry atlas, 4 travel calculators (power bank Wh, liquids, passport, budget), packing checklists and the OFF DAY. weekend hub. No fake ratings, no invented live prices.",
   "h1": "Two cities. Zero fake ratings.",
   "kicker": "Seoul · Tokyo · Korea winter stays · Independent travel comparisons",
-  "lede": "TripGrid breaks a trip into the decisions that actually cost you money — where to sleep, how to get in from the airport, what to book ahead — and compares them with honest, sourced figures instead of invented live prices. New in v2: a 10-second companion · budget · mobility matrix for Korean winter stays, a weekday-vs-weekend price radar, a D-day calendar and weekly weekend picks.",
+  "lede": "TripGrid breaks a trip into the decisions that actually cost you money — where to sleep, how to get in from the airport, what to book ahead — and compares them with honest, sourced figures instead of invented live prices. New in v3: real photos on every hub and stay card, a 16-country voltage·plug·entry atlas, 4 travel calculators (power bank Wh, liquids, passport, budget), packing checklists and the OFF DAY. weekend hub.",
   "actions": [
     {
       "label": "Start with Seoul (English)",
@@ -14,8 +14,12 @@
       "url": "/ko/korea/"
     },
     {
-      "label": "도쿄 가이드 보기 (한국어)",
-      "url": "/ko/tokyo/"
+      "label": "여행 도구 보기 (한국어)",
+      "url": "/ko/tools/"
+    },
+    {
+      "label": "OFF DAY. 주말어때 (한국어)",
+      "url": "/weekend/"
     }
   ],
   "proof": [

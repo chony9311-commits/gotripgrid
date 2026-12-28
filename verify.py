@@ -37,7 +37,14 @@ ACCOUNT_ID = AFF["network"]["account_id"]
 ENABLED = {k: v for k, v in AFF["partners"].items() if v.get("enabled")}
 AD_NOTICE = "광고/제휴 링크"
 REQUIRED_BOTS = ["OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Googlebot", "Bingbot"]
-ALLOWED_SCRIPT = "/assets/motion.js"
+ALLOWED_SCRIPTS = ("/assets/motion.js", "/assets/tools.js")
+MOTION_SCRIPT = "/assets/motion.js"
+TOOLS_SCRIPT = "/assets/tools.js"
+COUPANG = AFF["partners"].get("coupang_travel", {})
+COUPANG_PHRASE = COUPANG.get("disclosure_ko") or AFF.get("disclosure_phrase_ko", "")
+COUPANG_SHORT_URLS = set((COUPANG.get("short_urls") or {}).values())
+COUPANG_REQUIRED_PAGES = ["/ko/korea/", "/stays/", "/price-radar/", "/calendar/", "/weekend/",
+                          "/ko/tools/", "/ko/tools/atlas/", "/ko/tools/calculators/", "/ko/tools/packing/"]
 
 
 class PageParser(HTMLParser):
@@ -54,6 +61,7 @@ class PageParser(HTMLParser):
         self.ld_blocks: list[str] = []
         self.script_src = 0
         self.motion_script = 0
+        self.tools_script = 0
         self.inline_handlers = 0
         self.anchors_with_position: list[tuple[int, str, str, str]] = []
         self._in_title = False
@@ -90,8 +98,11 @@ class PageParser(HTMLParser):
                 self._in_ld = True
                 self._buf = []
             src = a.get("src") or ""
-            if src == ALLOWED_SCRIPT and "defer" in a:
-                self.motion_script += 1
+            if src in ALLOWED_SCRIPTS and "defer" in a:
+                if src == MOTION_SCRIPT:
+                    self.motion_script += 1
+                else:
+                    self.tools_script += 1
             elif src:
                 self.script_src += 1
         for k in a:
@@ -249,6 +260,8 @@ def main() -> int:
             js_issues.append(f"{label}: script_src={pp.script_src} inline_handlers={pp.inline_handlers}")
         if pp.motion_script != 1:
             motion_missing.append(f"{label}: motion.js tags={pp.motion_script}")
+        if pp.tools_script > 1:
+            motion_missing.append(f"{label}: tools.js tags={pp.tools_script} (max 1)")
         # JSON-LD
         types: set[str] = set()
         for block in pp.ld_blocks:
@@ -274,7 +287,7 @@ def main() -> int:
             raw_txt_for_kind = f.read_text("utf-8")
             mk = re.search(r'<body class="[^"]*kind-([a-z_]+)', raw_txt_for_kind)
             body_kind = mk.group(1) if mk else ""
-            V2_KINDS = ("korea_hub", "korea_guide", "stay_index", "stay", "tool", "lang_hub")
+            V2_KINDS = ("korea_hub", "korea_guide", "stay_index", "stay", "tool", "lang_hub", "tool_hub")
             if (("/en/seoul/" in u or "/ko/tokyo/" in u) or body_kind in V2_KINDS) and "Article" not in types:
                 ld_type_missing.append(f"{label}: Article missing")
             if 'application/rss+xml' not in raw_txt_for_kind:
@@ -392,6 +405,7 @@ def main() -> int:
     sponsored_total = 0
     merchant_counts: Counter = Counter()
     bad_rel, bad_target, bad_domain, bad_account, unknown_merchant, missing_notice = [], [], [], [], [], []
+    bad_coupang_link, missing_coupang_notice = [], []
     partner_hosts = {v["host"] for v in AFF["partners"].values()}
     synthetic = 0
     for f in html_files:
@@ -415,6 +429,20 @@ def main() -> int:
             if target != "_blank":
                 bad_target.append(f"{urls[f]}: target={target!r}")
             pu = urlparse(href)
+            start = line_starts[max(0, lineno - 12)]
+            end_line = min(len(line_starts) - 1, lineno + 12)
+            end = line_starts[end_line] if lineno + 12 <= len(line_starts) - 1 else len(raw)
+            window = raw[max(0, start - 1500):end + 1500]
+            # --- Coupang Travel (Coupang Partners short links, lptag AF9948729) ---
+            if pu.netloc == "link.coupang.com":
+                if pu.scheme != "https" or not pu.path.startswith("/a/") or href not in COUPANG_SHORT_URLS:
+                    bad_coupang_link.append(f"{urls[f]}: {href[:90]}")
+                merchant_counts["coupang_travel"] += 1
+                if COUPANG_PHRASE not in window:
+                    missing_coupang_notice.append(f"{urls[f]} line {lineno}: {href[:80]}")
+                if AD_NOTICE not in window:
+                    missing_notice.append(f"{urls[f]} line {lineno}: {href[:80]}")
+                continue
             if pu.scheme != "https" or pu.netloc != "click.linkprice.com" or pu.path != "/click.php":
                 bad_domain.append(f"{urls[f]}: {href[:90]}")
                 continue
@@ -429,21 +457,21 @@ def main() -> int:
             if not qs.get("tu", [""])[0].startswith("https://"):
                 bad_domain.append(f"{urls[f]}: bad tu")
             # visible notice near the anchor: look at ±1500 chars around the anchor's line offset
-            start = line_starts[max(0, lineno - 12)]
-            end_line = min(len(line_starts) - 1, lineno + 12)
-            end = line_starts[end_line] if lineno + 12 <= len(line_starts) - 1 else len(raw)
-            if AD_NOTICE not in raw[start:end] and AD_NOTICE not in raw[max(0, start - 1500):end + 1500]:
+            if AD_NOTICE not in window:
                 missing_notice.append(f"{urls[f]} line {lineno}: {href[:80]}")
 
     out(f"[8] Affiliate anchors (rel=sponsored): {sponsored_total} · merchants used: {dict(merchant_counts)}")
     out(f"    rel bad {len(bad_rel)} · target bad {len(bad_target)} · domain/tu bad {len(bad_domain)} · account bad {len(bad_account)} · unknown merchant {len(unknown_merchant)} · missing '광고/제휴 링크' notice {len(missing_notice)}")
+    out(f"    Coupang Travel: short-link bad {len(bad_coupang_link)} · missing Coupang notice {len(missing_coupang_notice)} · links {merchant_counts.get('coupang_travel', 0)}")
     for name, arr in (("rel", bad_rel), ("target", bad_target), ("domain", bad_domain), ("account", bad_account),
-                      ("merchant", unknown_merchant), ("notice", missing_notice)):
+                      ("merchant", unknown_merchant), ("notice", missing_notice),
+                      ("coupang link", bad_coupang_link), ("coupang notice", missing_coupang_notice)):
         for x in arr[:10]:
             out(f"      - {name}: {x}")
     failures += [f"affiliate rel: {x}" for x in bad_rel] + [f"affiliate target: {x}" for x in bad_target]
     failures += [f"affiliate domain: {x}" for x in bad_domain] + [f"affiliate account: {x}" for x in bad_account]
     failures += [f"affiliate merchant: {x}" for x in unknown_merchant] + [f"affiliate notice: {x}" for x in missing_notice]
+    failures += [f"coupang link: {x}" for x in bad_coupang_link] + [f"coupang notice: {x}" for x in missing_coupang_notice]
     for m in ENABLED:
         if merchant_counts.get(m, 0) == 0:
             failures.append(f"approved merchant never used: {m}")
@@ -541,8 +569,20 @@ def main() -> int:
         if must not in disc_html:
             content_problems.append(f"/disclosure/ missing '{must}'")
     ct = AFF.get("partners", {}).get("coupang_travel")
-    if not ct or ct.get("enabled") is not False:
-        content_problems.append("affiliates.json coupang_travel slot missing or unexpectedly enabled")
+    if not ct or ct.get("enabled") is not True:
+        content_problems.append("affiliates.json coupang_travel missing or not enabled:true")
+    else:
+        if not str(ct.get("default_short_url", "")).startswith("https://link.coupang.com/a/"):
+            content_problems.append("coupang_travel default_short_url is not a link.coupang.com/a/ short link")
+        if not ct.get("short_urls"):
+            content_problems.append("coupang_travel short_urls empty")
+        for k, v in (ct.get("short_urls") or {}).items():
+            if not str(v).startswith("https://link.coupang.com/a/"):
+                content_problems.append(f"coupang_travel short_urls[{k}] invalid: {v}")
+        if ct.get("partner_id") != "AF9948729":
+            content_problems.append("coupang_travel partner_id is not AF9948729")
+        if not ct.get("disclosure_ko"):
+            content_problems.append("coupang_travel disclosure_ko missing")
     if not AFF.get("disclosure_phrase_ko"):
         content_problems.append("affiliates.json disclosure_phrase_ko missing")
     home_html = (DIST / "index.html").read_text("utf-8")
@@ -576,6 +616,137 @@ def main() -> int:
         out(f"      - v2: {x}")
     failures += [f"v2: {x}" for x in content_problems]
 
+    # ------------------------------------------------------------ v3 checks
+    v3: list[str] = []
+    v3_pages = ["/ko/tools/", "/ko/tools/atlas/", "/ko/tools/calculators/", "/ko/tools/packing/"]
+    for u in v3_pages:
+        if not url_to_file(u).exists():
+            v3.append(f"required v3 page missing: {u}")
+    if not (DIST / "assets" / "tools.js").exists():
+        v3.append("dist/assets/tools.js missing")
+    src_json_path = DIST / "assets" / "images" / "sources.json"
+    img_meta: dict[str, dict] = {}
+    if not src_json_path.exists():
+        v3.append("assets/images/sources.json missing")
+    else:
+        im = json.loads(src_json_path.read_text("utf-8"))
+        recs = im.get("images", [])
+        if len(recs) < 20:
+            v3.append(f"sources.json has only {len(recs)} images (expected >= 20)")
+        for r in recs:
+            fp = DIST / "assets" / "images" / r["file"]
+            if not fp.exists():
+                v3.append(f"image missing in dist: {r['file']}")
+            elif fp.stat().st_size < 5000:
+                v3.append(f"image too small: {r['file']}")
+            if not r.get("source_page") or not r.get("license") or not r.get("author"):
+                v3.append(f"sources.json incomplete: {r.get('id')}")
+            img_meta[r["file"]] = r
+    img_re = re.compile(r"<img\b[^>]*>")
+    img_total = lazy_count = eager_count = 0
+    missing_alt, missing_img, missing_loading, non_self_img = [], [], [], []
+    for f in html_files:
+        raw = f.read_text("utf-8")
+        for tag in img_re.findall(raw):
+            img_total += 1
+            src = re.search(r'src="([^"]+)"', tag)
+            alt = re.search(r'\balt="([^"]*)"', tag)
+            loading = re.search(r'loading="(lazy|eager)"', tag)
+            if not alt:
+                missing_alt.append(f"{urls[f]}: {tag[:90]}")
+            if not loading:
+                missing_loading.append(f"{urls[f]}: {tag[:90]}")
+            elif loading.group(1) == "lazy":
+                lazy_count += 1
+            else:
+                eager_count += 1
+            if src and src.group(1).startswith("/"):
+                if not (DIST / src.group(1).lstrip("/")).exists():
+                    missing_img.append(f"{urls[f]}: {src.group(1)}")
+            elif src:
+                non_self_img.append(f"{urls[f]}: {src.group(1)[:80]}")
+            else:
+                missing_img.append(f"{urls[f]}: no src")
+    for x in (missing_alt[:5] + missing_img[:5] + missing_loading[:5] + non_self_img[:5]):
+        v3.append(x)
+    v3 += [f"img alt missing: {x}" for x in missing_alt[:5]]
+    v3 += [f"img src missing: {x}" for x in missing_img[:5]]
+    v3 += [f"img loading attr missing: {x}" for x in missing_loading[:5]]
+    v3 += [f"img not self-hosted: {x}" for x in non_self_img[:5]]
+    if img_total == 0:
+        v3.append("no <img> tags in site (photos not embedded)")
+    if 'class="home-hero-bg"' not in home_html or 'class="home-hero-bg" loading="eager"' not in home_html and 'hero-home.webp' not in home_html:
+        if 'home-hero-bg' not in home_html:
+            v3.append("home hero photo missing")
+    if not re.search(r'<img class="home-hero-bg"[^>]*loading="eager"', home_html):
+        v3.append("home hero photo is not loading=eager")
+    # v3 hero photos on hubs
+    for u in ("/en/seoul/", "/ko/tokyo/", "/ko/korea/"):
+        h = url_to_file(u).read_text("utf-8") if url_to_file(u).exists() else ""
+        if 'class="hero-photo"' not in h:
+            v3.append(f"{u} missing hero photo")
+    # OFF DAY. weekend hub
+    for must in ["OFF DAY.", "주말어때", "offday-hub", "offday-quick", "offday-badge",
+                 "link.coupang.com/a/", COUPANG_PHRASE]:
+        if must not in wk_html:
+            v3.append(f"/weekend/ missing '{must[:44]}'")
+    if wk_html.count('class="offday-btn"') < 5:
+        v3.append("/weekend/ offday quick buttons < 5")
+    # calculators
+    calc_html = url_to_file("/ko/tools/calculators/").read_text("utf-8") if url_to_file("/ko/tools/calculators/").exists() else ""
+    for cid in ("calc-power", "calc-liquid", "calc-passport", "calc-budget"):
+        if f'data-calc="{cid}"' not in calc_html:
+            v3.append(f"calculators page missing widget {cid}")
+        if f'data-copy="{cid}"' not in calc_html:
+            v3.append(f"calculators page missing copy button for {cid}")
+    # atlas
+    atlas_html = url_to_file("/ko/tools/atlas/").read_text("utf-8") if url_to_file("/ko/tools/atlas/").exists() else ""
+    if atlas_html.count("data-atlas-card") < 16:
+        v3.append(f"atlas cards {atlas_html.count('data-atlas-card')} < 16")
+    for q in ("한국 2구 그대로 꽂힘?", "수돗물 마셔도 됨?", "사전 전자입국", 'data-atlas-search'):
+        if q not in atlas_html:
+            v3.append(f"atlas page missing '{q}'")
+    # packing
+    pack_html = url_to_file("/ko/tools/packing/").read_text("utf-8") if url_to_file("/ko/tools/packing/").exists() else ""
+    if pack_html.count("data-packing-theme=") != 4:
+        v3.append(f"packing themes {pack_html.count('data-packing-theme=')} != 4")
+    for m in ("미완료만 보기", "data-pack-bar", "data-pack-hide-done", "data-pack-reset", "localStorage"):
+        if m not in pack_html:
+            v3.append(f"packing page missing '{m}'")
+    # Coupang Travel buttons + notice on required pages
+    for u in COUPANG_REQUIRED_PAGES:
+        fp = url_to_file(u)
+        if not fp.exists():
+            continue
+        h = fp.read_text("utf-8")
+        if "link.coupang.com/a/" not in h:
+            v3.append(f"{u} missing Coupang Travel button")
+        if COUPANG_PHRASE not in h:
+            v3.append(f"{u} missing Coupang Partners notice")
+        if "trip.coupang.com" not in h and "coupang" not in h.lower():
+            v3.append(f"{u} missing Coupang mention")
+    # no 'coming soon' remnants
+    soon = []
+    for f in page_files:
+        txt = f.read_text("utf-8")
+        for bad in ("준비 중", "현재 비활성", "매주 월요일 갱신 전", "coming soon"):
+            if bad in txt:
+                soon.append(f"{urls[f]}: '{bad}'")
+    for x in soon[:8]:
+        v3.append(f"coming-soon remnant: {x}")
+    # v3 screenshots (captured by qa_v3.py into work/tripgrid_v3_previews/)
+    shot_dir3 = ROOT.parent / "tripgrid_v3_previews"
+    v3_shots = ("home_desktop.png", "home_mobile.png", "korea_mobile.png", "atlas_desktop.png",
+                "calculators_desktop.png", "calculators_mobile.png", "packing_mobile.png", "weekend_mobile.png")
+    for shot in v3_shots:
+        sp = shot_dir3 / shot
+        if not sp.exists() or sp.stat().st_size < 10_000:
+            v3.append(f"v3 screenshot missing: tripgrid_v3_previews/{shot}")
+    out(f"[12] v3 checks: pages {len(v3_pages)} · photos {len(img_meta)} files / {img_total} <img> tags (lazy {lazy_count} · eager {eager_count}) · problems {len(v3)}")
+    for x in v3[:20]:
+        out(f"      - v3: {x}")
+    failures += [f"v3: {x}" for x in v3]
+
     # --------------------------------------------------------- summary table
     out("")
     out("Summary")
@@ -585,7 +756,8 @@ def main() -> int:
     out(f"  JSON-LD parse errors ......... {len(ld_errors)}")
     out(f"  Missing title/desc/canonical . {len(missing_title)} / {len(missing_desc)} / {len(missing_canon)}")
     out(f"  sitemap URLs ................. {len(locs)} (pages {len(page_files)})")
-    out(f"  Affiliate buttons ............ {sponsored_total} across {len(merchant_counts)} merchants")
+    out(f"  Affiliate buttons ............ {sponsored_total} across {len(merchant_counts)} merchants (incl. coupon: coupang_travel {merchant_counts.get('coupang_travel', 0)})")
+    out(f"  Real photos (WebP + sources) .. {len(img_meta)} files · {img_total} <img> tags")
     out(f"  RSS items .................... {rss_items} (pages {len(page_files)})")
     out(f"  FAILURES ..................... {len(failures)}")
     if warnings:

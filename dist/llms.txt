@@ -3,7 +3,7 @@
 > Honest, human-edited travel comparison guides: **Seoul in English** (for international visitors), **Tokyo in Korean** (for Korean travellers) and **Korea winter stays in Korean** — onsen, ski resorts, hotelcations, family stays and sunrise trips. One root domain, no subdomains, no invented live prices.
 
 - Site: https://gotripgrid.com/
-- Last updated: 2026-12-27
+- Last updated: 2026-12-28
 - Languages: English (Seoul) · 한국어 (Tokyo, Korea winter stays)
 - Contact: jaehwan8897@gmail.com
 
@@ -27,6 +27,11 @@
 - [Seoul travel guide (English)](https://gotripgrid.com/en/seoul/): best time to visit, where to stay, hotels, Incheon airport transfer, tours, eSIM, itineraries.
 - [도쿄 여행 가이드 (한국어)](https://gotripgrid.com/ko/tokyo/): 최적 시기, 숙소 지역, 호텔 비교, 나리타·하네다 교통, 투어, eSIM·면세, 3·4·5일 일정.
 - [국내 겨울·온천·호캉스 허브 (한국어)](https://gotripgrid.com/ko/korea/): 온천·스키·호캉스·아이 동반·해돋이 가이드 5편과 숙소 비교 카드 8곳.
+- [OFF DAY. 주말어때 픽 (한국어)](https://gotripgrid.com/weekend/): 이번·다음 주말 추천 6선, 주말 코스 3선, 바로가기 5개, 7곳 제휴 교차 비교.
+- [여행 도구 허브 (한국어)](https://gotripgrid.com/ko/tools/): 목적지 3초 비교 필터와 비교표·계산기·체크리스트.
+- [16개국 전압·콘센트·입국허가 3초 비교표](https://gotripgrid.com/ko/tools/atlas/): 한국 2구 그대로 꽂힘? 사전 전자입국 필수? 수돗물 마셔도 됨? 질문 필터.
+- [여행 계산기 4종](https://gotripgrid.com/ko/tools/calculators/): 보조배터리 Wh, 액체 100ml, 여권 만료일, 경비·환율 — 즉시 판정·해야 할 일·결과 복사.
+- [짐 싸기 체크리스트](https://gotripgrid.com/ko/tools/packing/): 일본·유럽·동남아·국내 겨울 53개 항목, localStorage 자동 저장, 미완료만 보기, 공식 출처 패널.
 - [한국어 허브](https://gotripgrid.com/ko/) · [English hub](https://gotripgrid.com/en/)
 - [가격 레이더](https://gotripgrid.com/price-radar/) · [일정 캘린더](https://gotripgrid.com/calendar/) · [주말 추천](https://gotripgrid.com/weekend/) · [숙소 비교 카드](https://gotripgrid.com/stays/)
 
@@ -162,13 +167,17 @@ D-30부터 출국일까지 체크리스트, 입국 준비, 취소·환불 규칙
 
 - [도쿄 출국 전 체크리스트, D-30에서 출국일까지](https://gotripgrid.com/ko/tokyo/pre-trip-checklist/): 도쿄 출국 전 체크리스트: 여권·Visit Japan Web·무비자, 무엇을 언제 예약할지, 호텔·항공·투어·티켓 취소·환불 규정, 긴급 연락처와 짐 싸기.
 
-## 국내 겨울 여행 — 허브와 도구
+## 국내 겨울 여행·여행 도구 — 허브와 도구
 
 - [2026년 12월 ~ 2027년 5월, 놓치면 아쉬운 일정](https://gotripgrid.com/calendar/): 2026년 12월~2027년 5월 공식 발표로 확인된 공휴일·연휴(신정 1/1~1/3, 설 2/6~2/9, 삼일절 2/27~3/1, 노동절 5/1~5/3, 어린이날 5/5, 부처님오신날 5/13)와 숙소 시즌·가격 레이더 D-day.
 - [국내 겨울 여행, 숙소부터 고르는 법](https://gotripgrid.com/ko/korea/): 동행·예산·이동 10초 비교 매트릭스로 국내 겨울 숙소를 고르고, 공개 확인된 주중·주말 요금과 연휴 D-day, 온천·호캉스·스키·키즈·해돋이 가이드 5편을 한곳에서 봅니다.
+- [출발 전 3초 도구 — 비교표, 계산기, 체크리스트](https://gotripgrid.com/ko/tools/): 출발 전 폰으로 꺼내 쓰는 여행 도구 3종: 16개국 전압·콘센트·입국허가·수질 3초 비교표, 보조배터리 Wh·액체 100ml·여권·경비 계산기 4종, 일본·유럽·동남아·국내 겨울 짐 싸기 체크리스트. 로그인 없이 브라우저에서 바로 작동합니다.
+- [16개국 전압·콘센트·입국허가 3초 비교표](https://gotripgrid.com/ko/tools/atlas/): 일본·대만·홍콩·중국·베트남·태국·싱가포르·말레이시아·프랑스·영국·스위스·체코·미국·캐나다·호주·UAE 16개국의 전압·콘센트·입국허가·사전 전자입국·팁·수돗물·결제를 질문 필터로 바로 거르는 3초 비교표.
+- [여행 계산기 4종 — 숫자만 넣으면 바로 판정](https://gotripgrid.com/ko/tools/calculators/): 보조배터리 mAh를 Wh로 바꿔 100Wh·160Wh 기준으로 판정, 액체 100ml 용기·1L 지퍼백 체크, 여권 만료일 6개월·3개월 판정, 여행 경비·환율 계산기. 숫자만 넣으면 즉시 통과/주의/반입불가 판정과 해야 할 일, 결과 복사까지.
+- [짐 싸기 체크리스트 4종 — 체크하면 자동 저장](https://gotripgrid.com/ko/tools/packing/): 일본·유럽·동남아·국내 겨울 4개 테마 짐 싸기 체크리스트 53개 항목. 체크하면 브라우저에 자동 저장되고 새로고침해도 유지, 미완료만 보기·진행률 바·규정 항목 공식 출처 패널 포함.
 - [수요일과 토요일, 1박 요금 차이부터 보세요](https://gotripgrid.com/price-radar/): 수요일(2027-01-06)과 토요일(2027-01-09) 1박 요금을 성인 2명·1실 같은 조건으로 비교한 국내 겨울 숙소 가격 레이더. 공개 확인된 값만 표시하며 확인 전인 곳은 예약처 확인으로 둡니다.
 - [국내 겨울 숙소 비교 카드 8곳](https://gotripgrid.com/stays/): 국내 겨울·온천·스키·호캉스·키즈 숙소 8곳을 위치·유형·공개 요금 상태·예약 전 확인 포인트로 정리한 비교 카드 모음. 공식 안내 대조 조사 · 미방문.
-- [이번 주말, 다음 주말 — 어디로 갈까](https://gotripgrid.com/weekend/): 이번 주말(12/26~27)과 다음 주말(1/2~3, 신정 연휴)에 맞는 국내 숙소 테마 추천. 스키·연말 온천·겨울 바다·해돋이·아이와 경주 — 공개 확인된 요금만 표시합니다.
+- [OFF DAY. 주말어때 — 이번 주말, 어디 갈까](https://gotripgrid.com/weekend/): OFF DAY. × TripGrid 주말 허브. 이번 주말(2027-01-02~03, 신정 연휴)과 다음 주말(01-09~10) 국내 숙소 테마 추천 6선, 주말 코스 3선, 바로가기 5개, 7곳 제휴 교차 비교. 실제 사진과 공개 확인된 요금만 표시합니다.
 
 ## 국내 겨울 여행 — 테마 가이드
 
@@ -197,7 +206,7 @@ D-30부터 출국일까지 체크리스트, 입국 준비, 취소·환불 규칙
 ## Site pages
 
 - [About](https://gotripgrid.com/about/): TripGrid is an independent travel comparison site for Seoul (English), Tokyo (Korean) and Korea winter stays (Korean): what we cover, how we check facts, what we have not visited, and what we refuse to do.
-- [Disclosure](https://gotripgrid.com/disclosure/): TripGrid's disclosure: LinkPrice travel partners (A100709656), the Coupang Partners (쿠팡 파트너스) travel slot and required Korean notice, how affiliate links are marked, and the notice for any future AdSense advertising.
+- [Disclosure](https://gotripgrid.com/disclosure/): TripGrid's disclosure: LinkPrice travel partners (A100709656), Coupang Partners (쿠팡 파트너스 · AF9948729) Coupang Travel links and the required Korean notice, how affiliate links are marked, and the notice for any future AdSense advertising.
 - [Terms](https://gotripgrid.com/terms/): TripGrid terms of use: the site provides travel information and comparisons only, prices and schedules can change, affiliate links are disclosed, and Korean law governs.
 - [Privacy](https://gotripgrid.com/privacy/): TripGrid's privacy policy: no accounts, no cookies set by the site, no analytics scripts; how hosting logs, affiliate networks (LinkPrice, Coupang Partners) and any future ads handle data.
 
