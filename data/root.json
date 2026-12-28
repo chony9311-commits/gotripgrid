@@ -1,43 +1,61 @@
 {
-  "title": "TripGrid — Honest Travel Guides: Seoul (EN) · Tokyo (KO) · Korea Winter Stays (KO)",
-  "description": "Independent, human-edited travel comparisons for Seoul (English), Tokyo (Korean) and Korea winter stays (Korean) — with real photos, a 16-country voltage & entry atlas, 4 travel calculators (power bank Wh, liquids, passport, budget), packing checklists and the OFF DAY. weekend hub. No fake ratings, no invented live prices.",
-  "h1": "Two cities. Zero fake ratings.",
-  "kicker": "Seoul · Tokyo · Korea winter stays · Independent travel comparisons",
-  "lede": "TripGrid breaks a trip into the decisions that actually cost you money — where to sleep, how to get in from the airport, what to book ahead — and compares them with honest, sourced figures instead of invented live prices. New in v3: real photos on every hub and stay card, a 16-country voltage·plug·entry atlas, 4 travel calculators (power bank Wh, liquids, passport, budget), packing checklists and the OFF DAY. weekend hub.",
-  "actions": [
+  "title": "TripGrid — 이번 주말·여행, 여기부터 비교 | 국내 온천·호캉스 숙소, 서울·도쿄 가이드",
+  "description": "공식 홈페이지 사진으로 먼저 훑는 국내 겨울 숙소 8곳(온천·스키·호캉스)과 서울·도쿄 여행 가이드, OFF DAY. 주말 추천, 16개국 전압·입국 비교표, 기내반입 계산기를 한곳에서 비교합니다. 확인한 요금만 숫자로 적습니다.",
+  "h1": "이번 주말·여행, 여기부터 비교",
+  "kicker": "국내 온천·호캉스 · 서울 · 도쿄 · 공식 사진으로 먼저 고르기",
+  "lede": "사진으로 먼저 훑고, 공식 안내로 확인한 요금만 골라 누르세요. 국내 숙소 8곳부터.",
+  "chips": [
     {
-      "label": "Start with Seoul (English)",
+      "label": "서울",
       "url": "/en/seoul/"
     },
     {
-      "label": "국내 겨울 여행 보기 (한국어)",
+      "label": "도쿄",
+      "url": "/ko/tokyo/"
+    },
+    {
+      "label": "국내 주말",
+      "url": "/weekend/"
+    },
+    {
+      "label": "온천/호캉스",
+      "url": "/ko/korea/onsen/"
+    },
+    {
+      "label": "16개국 표",
+      "url": "/ko/tools/atlas/"
+    },
+    {
+      "label": "계산기",
+      "url": "/ko/tools/calculators/"
+    }
+  ],
+  "actions": [
+    {
+      "label": "국내 숙소 사진으로 보기",
       "url": "/ko/korea/"
     },
     {
-      "label": "여행 도구 보기 (한국어)",
-      "url": "/ko/tools/"
-    },
-    {
-      "label": "OFF DAY. 주말어때 (한국어)",
-      "url": "/weekend/"
+      "label": "숙소 비교 카드 8곳",
+      "url": "/stays/"
     }
   ],
   "proof": [
-    "No invented prices — sourced figures or 'check the booking site'",
-    "No fake star ratings",
-    "Affiliate links always disclosed"
+    "확인하지 못한 가격은 숫자를 만들지 않습니다",
+    "별점·방문 후기 조작 없음",
+    "제휴 링크는 항상 고지합니다"
   ],
-  "panel_title": "The 8-area link web + Korea hub",
+  "panel_title": "8개 영역 링크 지도 + 국내 허브",
   "hubs_section": {
-    "eyebrow": "Choose your city",
-    "title": "Two hubs, one root domain",
-    "sub": "Same 8-area structure in both languages. No subdomains for Google and AI crawlers to get lost in."
+    "eyebrow": "도시별 가이드",
+    "title": "서울·도쿄·국내, 같은 구조로 비교",
+    "sub": "어느 도시든 8개 영역(개요 → 숙소 → 호텔 → 교통 → 투어 → eSIM·환전 → 일정 → 출발 전)이 같은 순서로 이어집니다."
   },
   "hubs": {
     "seoul": {
-      "lang_tag": "English · for international visitors",
-      "title": "Seoul, South Korea",
-      "sub": "Best time to visit, the four neighbourhoods worth comparing, Incheon airport transfers, DMZ & day trips, eSIM and 3–5 day plans.",
+      "lang_tag": "English · 해외 방문객용",
+      "title": "서울, 대한민국",
+      "sub": "가기 좋은 시기, 명동·홍대·강남·인사동 숙소 비교, 인천공항 교통, DMZ·당일치기, eSIM과 3~5일 일정.",
       "links": [
         "overview",
         "stay",
@@ -46,7 +64,7 @@
         "tours",
         "esim"
       ],
-      "cta": "Open the Seoul guide"
+      "cta": "서울 가이드 열기 (English)"
     },
     "tokyo": {
       "lang_tag": "한국어 · 한국인 여행자용",
@@ -64,52 +82,52 @@
     }
   },
   "method": {
-    "eyebrow": "The TripGrid method",
-    "title": "How we decide what goes on a page",
-    "sub": "Three rules keep the guides useful for travellers — and citable for search engines and AI assistants.",
+    "eyebrow": "TripGrid 원칙",
+    "title": "페이지에 무엇을 싣는지 정하는 세 가지 규칙",
+    "sub": "여행자에게 도움이 되고, 검색엔진과 AI 답변에 인용될 수 있는 기준입니다.",
     "items": [
       {
         "num": "01",
-        "title": "Facts with a date, estimates as estimates",
-        "x": "Official fares and ticket prices are checked against the operator and labelled with a date. Hotel price bands are editor estimates in local currency — never dressed up as live rates."
+        "title": "사실에는 날짜를, 추정은 추정으로",
+        "x": "공식 요금·입장료는 발표처와 대조해 날짜와 함께 표시합니다. 확인하지 못한 숙소 요금은 숫자를 만들지 않고 '가격 확인 전 · 예약처 확인'으로 둡니다."
       },
       {
         "num": "02",
-        "title": "Structure first, blog posts second",
-        "x": "Each city is built as an 8-area internal-link web (overview → stay → hotels → transit → tours → eSIM → itinerary → pre-trip). Every guide links to the next decision."
+        "title": "구조가 먼저, 블로그 글은 그다음",
+        "x": "도시마다 8개 영역(개요 → 숙소 → 호텔 → 교통 → 투어 → eSIM·환전 → 일정 → 출발 전)을 내부 링크로 잇습니다. 모든 페이지가 다음 결정으로 이어집니다."
       },
       {
         "num": "03",
-        "title": "Money on the table, not hidden",
-        "x": "Outbound booking links are affiliate links, marked rel=sponsored and disclosed on every page. We do not publish star ratings or aggregateRating markup, and no partner pays for a recommendation."
+        "title": "후기·별점은 만들지 않습니다",
+        "x": "현장 방문 후기가 아닌 공식 안내·공개 요금표 대조 조사임을 페이지마다 표시하고, 제휴 링크는 모두 광고/제휴 링크로 고지합니다."
       }
     ]
   },
   "areas_section": {
-    "eyebrow": "The 8 areas",
-    "title": "One itinerary-shaped structure, two cities",
-    "sub": "Every area has a landing page and a clear next step. Pick a language column and start anywhere."
+    "eyebrow": "8개 영역",
+    "title": "여행 동선 그대로, 두 도시",
+    "sub": "영역마다 대표 페이지와 다음 단계가 있습니다. 언어 열을 고르고 아무 데서나 시작하세요."
   },
   "faq": [
     {
-      "q": "What is TripGrid?",
-      "a": "TripGrid is an independent travel comparison site with two city hubs: Seoul in English for international visitors, and Tokyo in Korean for Korean travellers. Each hub covers eight planning areas, from the best time to visit to a pre-trip checklist, and links each decision to the next."
+      "q": "TripGrid는 어떤 사이트인가요?",
+      "a": "국내 겨울·온천·호캉스 숙소 8곳과 서울(영어)·도쿄(한국어) 여행 가이드를 한 도메인에 모은 여행 비교 사이트입니다. 사진으로 먼저 후보를 훑고, 공식 안내로 확인한 요금·위치·교통만 표시합니다."
     },
     {
-      "q": "Does TripGrid show live hotel prices?",
-      "a": "No. Hotels and tickets change price by date, so we show typical price bands marked as estimates and send you to the partner site to check the live rate for your dates. Official transport fares and admission fees are cited with a checked date where available."
+      "q": "숙소 사진은 어디서 가져왔나요?",
+      "a": "각 숙소의 공식 홈페이지에 공개된 외관·객실 사진을 출처 표기와 함께 사용합니다. 사진마다 sources.json에 출처 주소를 기록했고, 공식 사진을 확보한 숙소 카드에는 '공식 홈페이지 사진' 라벨을 붙였습니다."
     },
     {
-      "q": "How does TripGrid make money?",
-      "a": "Some outbound links are affiliate links. If you book through them, the partner may pay us a commission at no extra cost to you. Every page discloses this, and a commission never changes which neighbourhood, hotel tier or tour we recommend. There are no sponsored rankings."
+      "q": "실시간 호텔 가격을 보여주나요?",
+      "a": "아니요. 숙소 요금은 날짜마다 바뀌기 때문에 공식·공개 요금표에서 확인한 날짜와 조건의 값만 숫자로 적고, 확인하지 못한 곳은 '가격 확인 전 · 예약처 확인'으로 표시합니다. 실제 예약 가능 요금은 제휴 예약처에서 확인합니다."
     },
     {
-      "q": "Who writes and checks the guides?",
-      "a": "The TripGrid editorial team writes and checks every page. Fares, entry rules and opening hours are compared against official operator pages and marked with an updated date; anything that changes often is flagged so you confirm before paying."
+      "q": "영어로도 볼 수 있나요?",
+      "a": "네. 상단의 'EN English' 버튼과 영어 허브(/en/)에서 서울 가이드 24페이지를 볼 수 있습니다. 도쿄 가이드는 한국어(/ko/tokyo/)로 제공합니다."
     },
     {
-      "q": "Why one domain instead of separate subdomains for English and Korean?",
-      "a": "Splitting guides across subdomains dilutes internal links and search signals. TripGrid keeps every language and city path on one root domain — /en/seoul/ and /ko/tokyo/ — so the whole 8-area link web reinforces the same site."
+      "q": "쿠팡 트래블에서도 예약할 수 있나요?",
+      "a": "네. 교차 비교 박스의 쿠팡 트래블 버튼은 쿠팡 파트너스 단축 링크(lptag AF9948729)를 사용하며, 버튼 아래에 공정위 고지 문구가 함께 표시됩니다. 자세한 내용은 제휴 안내 페이지(/disclosure/)에 있습니다."
     }
   ]
 }

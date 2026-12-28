@@ -52,7 +52,7 @@ DEST_BY_ID = {d["id"]: d for d in DESTINATIONS}
 IMAGE_META = json.loads((ASSETS_DIR / "images" / "sources.json").read_text("utf-8"))
 IMAGES = {im["id"]: im for im in IMAGE_META["images"]}
 
-STAY_IMAGES = {s["slug"]: f"stay-{s['slug']}" for s in KOREA["stays"]}
+STAY_IMAGES = {s["slug"]: f"hotel-{s['slug']}" for s in KOREA["stays"]}
 GUIDE_IMAGES = {
     "/ko/korea/onsen/": "guide-onsen",
     "/ko/korea/winter-ski/": "guide-winter-ski",
@@ -175,6 +175,8 @@ def photo_img(im_id: str, lang: str = "ko", cls: str = "", eager: bool = False, 
 
 def photo_credit(im_id: str, lang: str = "ko") -> str:
     im = IMAGES[im_id]
+    if im.get("credit"):
+        return im["credit"] if lang == "ko" else (im.get("credit_en") or im["credit"])
     txt = ("Photo: Pexels · " if lang == "en" else "사진: Pexels · ") + im["author"]
     if im.get("illustrative"):
         txt += " · Atmosphere photo (not the property)" if lang == "en" else " · 분위기 예시 · 실제 숙소 사진 아님"
@@ -187,8 +189,21 @@ def illustrative_tag(lang: str = "ko") -> str:
     return '<span class="img-tag">분위기 예시 · 실제 숙소 사진 아님</span>'
 
 
+def official_tag(im: dict, lang: str = "ko") -> str:
+    if not im.get("official"):
+        return ""
+    label = im.get("official_tag") or ("Official hotel photo" if lang == "en" else "공식 홈페이지 사진")
+    if lang == "en" and im.get("official_tag"):
+        label = im.get("official_tag_en") or "Official hotel photo"
+    return f'<span class="img-tag img-tag--official">{esc(label)}</span>'
+
+
 def card_media(im_id: str, lang: str = "ko", cls: str = "card-img") -> str:
-    tag = illustrative_tag(lang) if IMAGES[im_id].get("illustrative") else ""
+    im = IMAGES[im_id]
+    if im.get("illustrative"):
+        tag = illustrative_tag(lang)
+    else:
+        tag = official_tag(im, lang)
     return f'<span class="{cls}">{photo_img(im_id, lang)}{tag}</span>'
 
 
@@ -401,8 +416,7 @@ L = {
         "area_word": "영역",
         "ad_tag": "제휴 안내",
         "ad_text": (
-            "이 페이지의 일부 링크는 제휴 링크입니다. 이를 통해 예약하시면 추가 비용 없이 저희가 수수료를 받을 수 있습니다. "
-            "실시간 가격을 사실처럼 표시하지 않으며, 가짜 별점도 만들지 않습니다. "
+            "일부 링크는 제휴 링크입니다. 예약 시 추가 비용 없이 수수료를 받을 수 있으며, 가짜 별점은 만들지 않습니다. "
             '<a href="/disclosure/">수익 구조 보기</a>'
         ),
         "how_we_make": "수익 구조 보기",
@@ -486,7 +500,7 @@ def topbar_html(lang: str, current_city: str | None) -> str:
         '<span class="sep" aria-hidden="true">·</span>'
         f'<a href="/ko/korea/">국내 여행</a>'
         '<span class="sep" aria-hidden="true">·</span>'
-        f'<a href="/en/" class="{en_cur.strip()}" hreflang="en">EN</a>'
+        f'<a href="/en/" class="{en_cur.strip()}" hreflang="en">EN English</a>'
         f'<a href="/ko/" class="{ko_cur.strip()}" hreflang="ko">한국어</a>'
         '<span class="sep" aria-hidden="true">·</span>'
         '<a href="/rss.xml">RSS</a>'
@@ -494,8 +508,9 @@ def topbar_html(lang: str, current_city: str | None) -> str:
     )
 
 
-def header_html(city: dict | None, kind: str, current_url: str | None = None) -> str:
-    lang = city["lang"] if city else ("ko" if (current_url or "").startswith("/ko/") else "en")
+def header_html(city: dict | None, kind: str, current_url: str | None = None, lang: str | None = None) -> str:
+    if lang is None:
+        lang = city["lang"] if city else ("ko" if (kind == "root" or (current_url or "").startswith("/ko/")) else "en")
     t = L[lang]
     cur = current_url or ""
 
@@ -1214,7 +1229,11 @@ def photocards_html(b: dict, lang: str = "ko") -> str:
     cards = []
     for it in b["items"]:
         im_id = it["img"]
-        tag = illustrative_tag(lang) if IMAGES[im_id].get("illustrative") else ""
+        im = IMAGES[im_id]
+        if im.get("illustrative"):
+            tag = illustrative_tag(lang)
+        else:
+            tag = official_tag(im, lang)
         cards.append(
             f'<a class="photo-card" href="{it["url"]}"><span class="photo-card-img">{photo_img(im_id, lang)}{tag}</span>'
             f'<span class="photo-card-body"><span class="photo-card-k">{esc(it["k"])}</span>'
@@ -1710,7 +1729,7 @@ def jsonld_for(page: dict, cities: dict, toc: list[dict]) -> dict:
             "url": canonical,
             "name": plain(page["h1"]),
             "description": plain(page["description"]),
-            "inLanguage": ["en", "ko"],
+            "inLanguage": page.get("lang", "ko"),
             "isPartOf": {"@id": website_id},
             "dateModified": page["updated"],
         })
@@ -1798,10 +1817,11 @@ def head_html(page: dict) -> str:
 def chrome_start(page: dict, cities: dict) -> str:
     lang = page["lang"]
     city = cities[page["city"]] if page.get("city") else None
-    parts = ['<body class="lang-%s kind-%s area-%s" id="top">' % (lang, page["kind"], page.get("area_key", "site"))]
+    vf = " visual-first" if page.get("url") in ("/ko/", "/ko/korea/", "/stays/", "/weekend/") else ""
+    parts = ['<body class="lang-%s kind-%s area-%s%s" id="top">' % (lang, page["kind"], page.get("area_key", "site"), vf)]
     parts.append(f'<a class="skip-link" href="#main">{esc(L[lang]["skip"])}</a>')
     parts.append(topbar_html(lang, city["city"] if city else None))
-    parts.append(header_html(city, page["kind"], page.get("url")))
+    parts.append(header_html(city, page["kind"], page.get("url"), page.get("lang")))
     if city and page["kind"] in ("hub", "area_index", "guide"):
         parts.append(area_nav_html(city, page["area"]))
     if page.get("crumbs"):
@@ -1837,31 +1857,56 @@ def render_content_page(page: dict, cities: dict) -> str:
 
 
 def render_root(root: dict, cities: dict) -> str:
-    lang = "en"
+    """TripGrid v3.1 — Korean-first visual home ('/'), miritip-style photo curation.
+
+    Keeps every v2/v3 home block (matrix, radar, dday, weekend, tools, xbox, FAQ) so the
+    English SEO pages (/en/seoul/, /en/tokyo/ ...) and the verify checks stay intact.
+    """
+    lang = "ko"
     L_ACTIVE["aff_note"] = L[lang]["aff_note"]
     L_ACTIVE["lang"] = lang
     page = {
-        "kind": "root", "lang": "en", "url": "/", "title": root["title"], "description": root["description"],
+        "kind": "root", "lang": "ko", "url": "/", "title": root["title"], "description": root["description"],
         "updated": LAST_UPDATED, "h1": root["h1"], "faq": root.get("faq", []), "crumbs": [],
     }
     page["jsonld"] = jsonld_for(page, cities, [])
     head = head_html(page)
     chrome = chrome_start(page, cities)
-    t = L["en"]
+    t = L["ko"]
 
     seoul, tokyo = cities["seoul"], cities["tokyo"]
     total_pages = len(seoul["all_pages"]) + len(tokyo["all_pages"])
-    # hero panel nodes from Seoul areas
-    nodes = "".join(
-        f'<div class="web-node"><span class="n">AREA {a["area"]:02d}</span>'
-        f'<span class="t">{esc(a["label_short"])}</span><span class="s">{esc(a["desc"])}</span></div>'
-        for a in seoul["areas"]
+
+    chips = "".join(
+        f'<a class="home-chip" href="{attr(c["url"])}">{esc(c["label"])}</a>'
+        for c in root.get("chips", [])
     )
     actions = "".join(
-        f'<a class="{"btn-primary" if i == 0 else "btn-ghost"}" href="{a["url"]}">{esc(a["label"])} <span aria-hidden="true">→</span></a>'
+        f'<a class="{"btn-primary" if i == 0 else "btn-ghost"}" href="{attr(a["url"])}">{esc(a["label"])} <span aria-hidden="true">→</span></a>'
         for i, a in enumerate(root["actions"])
     )
     proof = "".join(f"<li>{esc(p)}</li>" for p in root["proof"])
+
+    # --- official hotel photo cards (8 stays) — the first content block after the hero ---
+    official_cards = []
+    for s in V2_STAYS:
+        im_id = STAY_IMAGES[s["slug"]]
+        official_cards.append(
+            f'<a class="photo-card" href="/stays/{s["slug"]}/">'
+            f'<span class="photo-card-img">{photo_img(im_id, "ko")}{official_tag(IMAGES[im_id], "ko")}</span>'
+            f'<span class="photo-card-body"><span class="photo-card-k">{esc(s["region"])} · {esc(s["type"])}</span>'
+            f'<h3>{esc(s["name"])}</h3>'
+            f'<p class="photo-card-price">{esc(stay_price_short(s))}</p>'
+            f'<span class="photo-card-cta">숙소 카드 보기 <span aria-hidden="true">→</span></span></span></a>'
+        )
+    official_grid = '<div class="photo-cards photo-cards--official">' + "".join(official_cards) + "</div>"
+
+    # hero link web (kept from v2/v3)
+    nodes = "".join(
+        f'<div class="web-node"><span class="n">AREA {a["area"]:02d}</span>'
+        f'<span class="t">{esc(a["label_short"])}</span><span class="s">{esc(a["desc"])}</span></div>'
+        for a in tokyo["areas"]
+    )
 
     def hub_card(info: dict, key: str) -> str:
         h = root["hubs"][key]
@@ -1869,11 +1914,11 @@ def render_root(root: dict, cities: dict) -> str:
         links = []
         for k in h["links"]:
             a = area_dict(cities, info["city"], k)
-            links.append(f'<li><a href="{a["index_url"]}"><span class="n">{a["area"]:02d}</span><span>{esc(a["label_short"] if info["lang"] == "en" else a["label_short"])}</span></a></li>')
+            links.append(f'<li><a href="{a["index_url"]}"><span class="n">{a["area"]:02d}</span><span>{esc(a["label_short"])}</span></a></li>')
         stats = (
-            f'<div class="hub-card-stats"><span><b data-tween>{len(info["all_pages"])}</b>{"pages" if info["lang"] == "en" else "페이지"}</span>'
-            f'<span><b data-tween>8</b>{"areas" if info["lang"] == "en" else "영역"}</span>'
-            f'<span><b>{"EN" if info["lang"] == "en" else "KO"}</b>{"language" if info["lang"] == "en" else "언어"}</span></div>'
+            f'<div class="hub-card-stats"><span><b data-tween>{len(info["all_pages"])}</b>페이지</span>'
+            f'<span><b data-tween>8</b>영역</span>'
+            f'<span><b>{"EN" if info["lang"] == "en" else "KO"}</b>언어</span></div>'
         )
         return (
             f'<article class="{cls}">'
@@ -1913,8 +1958,7 @@ def render_root(root: dict, cities: dict) -> str:
         '<div class="wrap offday-band-in">'
         '<div class="offday-band-copy"><span class="offday-badge">🌿 ' + esc(offday["badge"]) + '</span>'
         '<h2>이번 주말, 3초 만에 정하기</h2>'
-        '<p>OFF DAY.에서 온 주말 나들이를 위한 5개 바로가기 + 실제 사진의 주말 코스·숙소 카드. '
-        '이번·다음 주말 추천, 겨울 온천·호캉스, 설 연휴 D-day까지 한 번에.</p>'
+        '<p>OFF DAY.에서 온 주말 나들이 5개 바로가기 + 주말 코스·숙소 카드. 이번·다음 주말 추천, 겨울 온천·호캉스, 설 연휴 D-day까지 한 번에.</p>'
         '<div class="offday-band-actions"><a class="offday-band-cta" href="/weekend/">OFF DAY. 주말어때 허브 열기 <span aria-hidden="true">→</span></a>'
         '<a class="offday-band-ghost" href="/ko/tools/atlas/">16개국 전압·입국 표</a>'
         '<a class="offday-band-ghost" href="/ko/tools/calculators/">기내반입 계산기</a></div></div>'
@@ -1923,10 +1967,10 @@ def render_root(root: dict, cities: dict) -> str:
     )
 
     photo_dest = photocards_html({"items": [
-        {"img": "card-seoul", "k": "Seoul · English", "t": "서울 24페이지 가이드", "x": "최적 시기·숙소 지역·호텔·인천 공항 교통·투어·eSIM·3~5일 일정.", "url": "/en/seoul/", "cta": "Seoul guide"},
-        {"img": "card-tokyo", "k": "Tokyo · 한국어", "t": "도쿄 24페이지 가이드", "x": "최적 시기·숙소·호텔 비교·나리타·하네다 교통·투어·eSIM·면세.", "url": "/ko/tokyo/", "cta": "도쿄 가이드"},
+        {"img": "card-tokyo", "k": "도쿄 · 한국어", "t": "도쿄 24페이지 가이드", "x": "최적 시기·숙소·호텔 비교·나리타·하네다 교통·투어·eSIM·면세.", "url": "/ko/tokyo/", "cta": "도쿄 가이드"},
         {"img": "card-korea", "k": "국내 겨울 · 한국어", "t": "온천·스키·호캉스·해돋이", "x": "가이드 5편 + 숙소 비교 카드 8곳 + 주중·주말 가격 레이더.", "url": "/ko/korea/", "cta": "국내 허브"},
         {"img": "card-weekend", "k": "OFF DAY. 주말어때", "t": "이번 주말 나들이", "x": "주말 코스·숙소 카드 6선, 설 연휴 D-day, 7곳 제휴 교차 비교.", "url": "/weekend/", "cta": "주말어때 픽"},
+        {"img": "card-seoul", "k": "Seoul · English", "t": "서울 24페이지 가이드", "x": "Best time, stay areas, hotels, Incheon transfers, tours, eSIM, 3–5 day plans.", "url": "/en/seoul/", "cta": "Seoul guide (EN)"},
     ]}, "ko")
 
     tool_cards = "".join(
@@ -1947,56 +1991,69 @@ def render_root(root: dict, cities: dict) -> str:
         ]:
             lis.append(f'<li><a href="{url}">{esc(label)}<span class="lang-tag{tagcls}">{tag}</span></a></li>')
         cols.append(
-            f'<div class="home-area-col"><h3><span class="n">{a_en["area"]:02d}</span>{esc(a_en["label_short"])} / {esc(a_ko["label_short"])}</h3>'
+            f'<div class="home-area-col"><h3><span class="n">{a_ko["area"]:02d}</span>{esc(a_ko["label_short"])} / {esc(a_en["label_short"])}</h3>'
             f'<ul>{"".join(lis)}</ul></div>'
         )
 
     faq = faq_html(page)
     root_cross = (
-        '<section class="xbox" aria-label="Pick a city and start">'
-        '<div class="xbox-head"><div><span class="eyebrow">Start planning</span><h2 class="xbox-title">Pick a city and start</h2></div>'
-        '<p class="xbox-sub">Each hub opens the same 8-area link web in its language.</p></div>'
+        '<section class="xbox" aria-label="도시를 고르고 시작하기">'
+        '<div class="xbox-head"><div><span class="eyebrow">Start planning</span><h2 class="xbox-title">도시를 고르고 시작하기</h2></div>'
+        '<p class="xbox-sub">국내·도쿄는 한국어로, 서울은 영어로 같은 8개 영역 구조를 이어 갑니다.</p></div>'
         '<div class="xbox-grid">'
-        f'<a class="xbox-item" href="{seoul["hub_url"]}"><span class="xbox-k">English · 서울</span><span class="xbox-t">Seoul travel guide</span><span class="xbox-note">Best time, neighbourhoods, hotels, Incheon transfers, tours, eSIM, 3–5 day plans.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
-        f'<a class="xbox-item" href="{tokyo["hub_url"]}"><span class="xbox-k">한국어 · 도쿄</span><span class="xbox-t">도쿄 여행 가이드</span><span class="xbox-note">최적 시기, 숙소 지역, 호텔, 나리타·하네다 교통, 투어, eSIM·면세, 3·4·5일 일정.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
-        '<a class="xbox-item" href="/ko/korea/"><span class="xbox-k">한국어 · 국내</span><span class="xbox-t">국내 겨울·온천·호캉스</span><span class="xbox-note">온천·스키·호캉스·키즈·해돋이 가이드 5편, 숙소 카드 8곳, 가격 레이더·일정 캘린더.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
+        f'<a class="xbox-item" href="{tokyo["hub_url"]}"><span class="xbox-k">한국어 · 도쿄</span><span class="xbox-t">도쿄 여행 가이드 24페이지</span><span class="xbox-note">최적 시기, 숙소 지역, 호텔, 나리타·하네다 교통, 투어, eSIM·면세, 3·4·5일 일정.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
+        '<a class="xbox-item" href="/ko/korea/"><span class="xbox-k">한국어 · 국내</span><span class="xbox-t">국내 겨울·온천·호캉스</span><span class="xbox-note">온천·스키·호캉스·키즈·해돋이 가이드 5편, 공식 사진 숙소 카드 8곳, 가격 레이더·일정 캘린더.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
         '<a class="xbox-item" href="/weekend/"><span class="xbox-k">OFF DAY. 주말어때</span><span class="xbox-t">이번 주말 나들이 허브</span><span class="xbox-note">주말 코스·숙소 카드 6선, 바로가기 5개, 7곳 제휴 교차 비교.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
-        '<a class="xbox-item" href="/ko/tools/"><span class="xbox-k">여행 도구</span><span class="xbox-t">16개국 비교표 · 계산기 4종 · 짐싸기</span><span class="xbox-note">전압·입국·수질 3초 비교표, 보조배터리·액체·여권·경비 계산기, 체크리스트.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
-        '<a class="xbox-item" href="/disclosure/"><span class="xbox-k">Transparency</span><span class="xbox-t">Disclosure & future ads</span><span class="xbox-note">LinkPrice partners, Coupang Partners (AF9948729) and the AdSense notice — no fake ratings, no invented live prices.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
+        '<a class="xbox-item" href="/ko/tools/"><span class="xbox-k">여행 도구 · 한국어</span><span class="xbox-t">16개국 비교표 · 계산기 4종 · 짐싸기</span><span class="xbox-note">전압·입국·수질 3초 비교표, 보조배터리·액체·여권·경비 계산기, 체크리스트.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
+        f'<a class="xbox-item" href="{seoul["hub_url"]}"><span class="xbox-k">English · 서울</span><span class="xbox-t">Seoul travel guide (EN)</span><span class="xbox-note">Best time, neighbourhoods, hotels, Incheon transfers, tours, eSIM, 3–5 day plans.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
+        '<a class="xbox-item" href="/en/"><span class="xbox-k">EN English hub</span><span class="xbox-t">All English guides</span><span class="xbox-note">Seoul guide in English, plus price radar, calendar and weekend picks.</span><span class="xbox-arrow" aria-hidden="true">→</span></a>'
         '</div></section>'
     )
+    hero_img_alt = img_alt("hero-home", "ko")
     return (
         f"{head}\n{chrome}\n"
         '<main id="main" class="home-main">\n'
-        '<section class="home-hero">'
-        f'<img class="home-hero-bg" src="/assets/images/hero-home.webp" alt="{attr(img_alt("hero-home", "en"))}" width="1400" height="788" loading="eager" fetchpriority="high" decoding="async">'
+        '<section class="home-hero home-hero--ko">'
+        f'<img class="home-hero-bg" src="/assets/images/hero-home.webp" alt="{attr(hero_img_alt)}" width="1400" height="788" loading="eager" fetchpriority="high" decoding="async">'
         '<span class="home-hero-shade" aria-hidden="true"></span>'
         '<div class="wrap home-hero-in">'
-        f'<div><p class="home-kicker">{esc(root["kicker"])}</p><h1 class="home-title">{root["h1"]}</h1>'
-        f'<p class="home-lede">{inline(root["lede"])}</p>'
-        f'<div class="home-actions">{actions}</div><ul class="home-proof">{proof}</ul>'
-        f'<p class="photo-credit photo-credit--hero">{esc(photo_credit("hero-home", "en"))}</p></div>'
-        f'<aside class="home-panel" aria-label="8-area site map"><p class="home-panel-title"><span>{esc(root["panel_title"])}</span><span>{total_pages} city pages</span></p>'
+        '<div class="home-hero-copy">'
+        '<div class="home-hero-top">'
+        f'<p class="home-kicker">{esc(root["kicker"])}</p>'
+        '<a class="home-en-btn" href="/en/" hreflang="en">EN English <span aria-hidden="true">→</span></a>'
+        '</div>'
+        f'<h1 class="home-title">{esc(root["h1"])}</h1>'
+        f'<p class="home-lede">{esc(root["lede"])}</p>'
+        f'<nav class="home-chips" aria-label="빠른 이동">{chips}</nav>'
+        f'<div class="home-actions">{actions}</div>'
+        f'<ul class="home-proof">{proof}</ul>'
+        f'<p class="photo-credit photo-credit--hero">{esc(photo_credit("hero-home", "ko"))}</p>'
+        '</div>'
+        f'<aside class="home-panel" aria-label="8-area site map"><p class="home-panel-title"><span>{esc(root["panel_title"])}</span><span>{total_pages} pages</span></p>'
         f'<div class="web-map">{nodes}</div>'
-        f'<div class="web-legend"><span><b>1</b> root domain · no subdomains</span><span><b>8</b> areas × 2 cities</span><span><b>0</b> fake ratings</span></div></aside>'
+        '<div class="web-legend"><span><b>1</b> 대표 도메인 · 서브도메인 없음</span><span><b>8</b> 영역 × 2 도시</span><span><b>0</b> 가짜 별점</span></div></aside>'
         "</div></section>\n"
-        f'<div class="wrap"><div class="disclosure-strip home-disclosure"><span class="tag">{esc(t["ad_tag"])}</span><span>{t["ad_text"]}</span></div></div>\n'
+        '<div class="wrap"><div class="disclosure-strip home-disclosure"><span class="tag">광고/제휴 링크</span><span>일부 링크는 제휴 링크입니다. 예약 시 추가 비용 없이 수수료를 받을 수 있으며, 가짜 별점은 만들지 않습니다. <a href="/disclosure/">제휴·광고 안내</a></span></div></div>\n'
+        f'<section class="home-section home-section--official" id="official-stays"><div class="wrap">'
+        f'<div class="section-head"><div><p class="eyebrow">공식 사진으로 먼저 보기</p><h2>이번 겨울 국내 숙소 8곳</h2></div>'
+        f'<p>각 숙소 공식 홈페이지에 공개된 사진입니다(출처는 <a href="/assets/images/sources.json">sources.json</a>). <a href="/stays/">숙소 비교 카드 전체 →</a></p></div>'
+        f'{official_grid}</div></section>\n'
         f'{offday_teaser}\n'
         f'<section class="home-section" id="photo-dest"><div class="wrap">'
-        f'<div class="section-head"><div><p class="eyebrow">실사 사진으로 먼저 보기 · Photo guide</p><h2>어디로 갈까 — 사진으로 먼저 고르기</h2></div>'
-        f'<p>모든 사진은 Pexels 라이선스 실사 사진입니다(출처는 <a href="/assets/images/sources.json">sources.json</a>). <a href="/weekend/">OFF DAY. 주말어때 →</a></p></div>'
+        f'<div class="section-head"><div><p class="eyebrow">사진으로 먼저 보기 · Photo guide</p><h2>어디로 갈까 — 사진으로 먼저 고르기</h2></div>'
+        f'<p>지역 카드는 Pexels 라이선스 실사 사진이고, 숙소 카드는 각 숙소 공식 홈페이지 사진입니다. <a href="/assets/images/sources.json">sources.json</a> · <a href="/weekend/">OFF DAY. 주말어때 →</a></p></div>'
         f'{photo_dest}</div></section>\n'
         f'<section class="home-section" id="tools"><div class="wrap">'
         f'<div class="section-head"><div><p class="eyebrow">여행 준비 3초 도구 · Tools</p><h2>출발 전 폰으로 꺼내 쓰는 도구 3종</h2></div>'
         f'<p>비교표·계산기·체크리스트는 로그인 없이 브라우저에서 바로 작동합니다. <a href="/ko/tools/">도구 허브 →</a></p></div>'
         f'<div class="tool-grid">{tool_cards}</div></div></section>\n'
         f'<section class="home-section" id="destfilter"><div class="wrap">'
-        f'<div class="section-head"><div><p class="eyebrow">목적지 3초 비교 · When & Where</p><h2>어디로 갈지, 칩 하나로 3초 만에 거르기</h2></div>'
+        f'<div class="section-head"><div><p class="eyebrow">목적지 3초 비교 · When &amp; Where</p><h2>어디로 갈지, 칩 하나로 3초 만에 거르기</h2></div>'
         f'<p>권역·비행시간·무비자·예산·추천 시즌을 누르면 카드가 바로 걸러집니다. <a href="/ko/tools/atlas/">16개국 전압·입국 표 →</a></p></div>'
         f'{destfilter_html({"groups": ["region", "flight", "visa", "budget", "season"]}, "ko")}</div></section>\n'
         f'<section class="home-section home-section--matrix" id="quick-matrix"><div class="wrap">'
         f'<div class="section-head"><div><p class="eyebrow">10초 비교 · Companion · Budget · Mobility</p><h2>동행·예산·이동으로 10초 만에 고르기</h2></div>'
-        f'<p>Who you travel with, budget and how you move — pick a row and open the stay card. Only sourced figures appear as numbers.</p></div>'
+        f'<p>동행·예산·이동을 고르면 어울리는 숙소 카드로 바로 이어집니다. 확인된 값만 숫자로 적었습니다.</p></div>'
         f'{matrix_html({"lang": "ko"}, "ko")}</div></section>\n'
         f'<section class="home-section" id="radar"><div class="wrap">'
         f'<div class="section-head"><div><p class="eyebrow">가격 레이더 · Weekday vs Saturday</p><h2>수요일과 토요일, 1박 요금 차이</h2></div>'
@@ -2024,7 +2081,7 @@ def render_root(root: dict, cities: dict) -> str:
         f'<section class="home-section" id="start"><div class="wrap">{root_cross}</div></section>\n'
         f'<section class="home-section" id="faq-home"><div class="wrap wrap-narrow">{faq}</div></section>\n'
         "</main>\n"
-        f'{footer_html(cities, "en")}\n</body>\n</html>\n'
+        f'{footer_html(cities, "ko")}\n</body>\n</html>\n'
     )
 
 
@@ -2631,6 +2688,21 @@ def build_tools_pages() -> list[dict]:
     return out
 
 
+def official_photocards_block() -> list[dict]:
+    """8 official hotel photo cards for the Korean hubs (/ko/, /ko/korea/)."""
+    items = []
+    for s in V2_STAYS:
+        items.append({
+            "img": STAY_IMAGES[s["slug"]],
+            "k": f'{s["region"]} · {s["type"]}',
+            "t": s["name"],
+            "x": stay_price_short(s),
+            "url": f'/stays/{s["slug"]}/',
+            "cta": "숙소 카드 보기",
+        })
+    return items
+
+
 def build_v2_pages(cities: dict) -> list[dict]:
     out: list[dict] = []
 
@@ -2640,6 +2712,9 @@ def build_v2_pages(cities: dict) -> list[dict]:
                "item_list": [("국내 겨울·온천·호캉스", "/ko/korea/"), ("도쿄 여행 가이드", "/ko/tokyo/"),
                              ("가격 레이더", "/price-radar/"), ("일정 캘린더", "/calendar/"), ("주말 추천", "/weekend/")],
                "item_list_name": "TripGrid 한국어 허브 페이지"})
+    ko["hero_compact"] = True
+    ko["sections"] = [{"t": "h2", "id": "official-stays", "x": "공식 사진으로 먼저 보기 — 국내 숙소 8곳"},
+                      {"t": "photocards", "items": official_photocards_block()}] + list(ko["sections"])
     out.append(ko)
     en = dict(V2_PAGES["en_hub"])
     en.update({"kind": "lang_hub", "lang": "en", "updated": AS_OF, "crumbs": [("Home", "/"), ("English", None)],
@@ -2655,6 +2730,11 @@ def build_v2_pages(cities: dict) -> list[dict]:
                             + [(g["nav_label"], g["url"]) for g in V2_GUIDES]
                             + [(s["name"], f"/stays/{s['slug']}/") for s in V2_STAYS],
                "item_list_name": "국내 겨울 여행 가이드·숙소"})
+    kh["hero_compact"] = True
+    kh["sections"] = [
+        {"t": "h2", "id": "official-stays", "x": "공식 사진으로 먼저 보기 — 국내 겨울 숙소 8곳"},
+        {"t": "photocards", "items": official_photocards_block()},
+    ] + list(kh["sections"])
     out.append(kh)
 
     # guides
@@ -2670,6 +2750,12 @@ def build_v2_pages(cities: dict) -> list[dict]:
                "crumbs": CR_KOREA + [("숙소 비교 카드", None)],
                "item_list": [(s["name"], f"/stays/{s['slug']}/") for s in V2_STAYS],
                "item_list_name": "국내 겨울 숙소 비교 카드 8곳"})
+    si["hero_compact"] = True
+    sec = list(si["sections"])
+    _i = next(j for j, b in enumerate(sec) if b.get("t") == "staycards")
+    _h2 = sec[_i - 1] if _i > 0 and sec[_i - 1].get("t") == "h2" else None
+    _rest = [b for j, b in enumerate(sec) if j != _i and not (_h2 is not None and j == _i - 1)]
+    si["sections"] = ([_h2] if _h2 else []) + [sec[_i]] + _rest
     out.append(si)
 
     # stays
@@ -2696,8 +2782,8 @@ def build():
     pages, cities, areas_by_city, root, policies = load_data()
 
     # root + policy pseudo pages
-    root_page = {"kind": "root", "lang": "en", "url": "/", "title": root["title"], "description": root["description"],
-                 "updated": LAST_UPDATED, "h1": root["h1"], "faq": root.get("faq", []), "crumbs": [], "nav_label": "Home"}
+    root_page = {"kind": "root", "lang": "ko", "url": "/", "title": root["title"], "description": root["description"],
+                 "updated": LAST_UPDATED, "h1": root["h1"], "faq": root.get("faq", []), "crumbs": [], "nav_label": "홈"}
     policy_pages = []
     for p in policies["pages"]:
         pg = dict(p)

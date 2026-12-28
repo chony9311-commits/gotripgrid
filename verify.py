@@ -251,7 +251,7 @@ def main() -> int:
                 bad_canon.append(f"{label} -> {pp.canonical} (want {want})")
         # language — /ko/* plus Korean root-level v2 pages are Korean; everything else is English
         KO_PREFIXES = ("/ko/", "/price-radar/", "/calendar/", "/weekend/", "/stays/")
-        want_lang = "ko" if u.startswith(KO_PREFIXES) else "en"
+        want_lang = "ko" if (u == "/" or u.startswith(KO_PREFIXES)) else "en"
         if pp.html_lang != want_lang:
             lang_issues.append(f"{label}: lang={pp.html_lang} want {want_lang}")
         if pp.h1 != 1 and u != "/404.html":
@@ -683,7 +683,7 @@ def main() -> int:
     # v3 hero photos on hubs
     for u in ("/en/seoul/", "/ko/tokyo/", "/ko/korea/"):
         h = url_to_file(u).read_text("utf-8") if url_to_file(u).exists() else ""
-        if 'class="hero-photo"' not in h:
+        if 'class="hero-photo' not in h:
             v3.append(f"{u} missing hero photo")
     # OFF DAY. weekend hub
     for must in ["OFF DAY.", "주말어때", "offday-hub", "offday-quick", "offday-badge",
