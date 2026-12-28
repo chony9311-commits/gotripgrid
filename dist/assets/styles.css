@@ -1487,3 +1487,14 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); bord
   body.visual-first .crumbs { font-size: 11.5px; }
   body.visual-first .prose h2, body.visual-first .section-title { margin-top: 24px; font-size: 1.25rem; }
 }
+
+/* v3.1 — keep touch targets >= 44px on mobile while slimming gaps */
+@media (max-width: 760px) {
+  .main-nav a { min-height: 44px; padding: 0 10px; display: inline-flex; align-items: center; }
+  .home-chip { min-height: 44px; padding: 8px 12px; }
+  .home-en-btn { min-height: 44px; padding: 8px 12px; }
+  .home-hero--ko .btn-primary, .home-hero--ko .btn-ghost { min-height: 44px; padding: 10px 14px; }
+  .offday-band-cta, .offday-band-ghost { min-height: 44px; }
+  .chip { min-height: 44px; }
+  .jump-link { min-height: 44px; }
+}
